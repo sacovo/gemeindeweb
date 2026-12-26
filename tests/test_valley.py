@@ -61,3 +61,13 @@ def test_the_route_knows_every_stop_in_order():
     assert [p["stop"] for p in way["path"] if "stop" in p] == list(STOPS)
     waters = [p["water"] for p in way["path"]]
     assert waters == sorted(waters) and waters[-1] <= len(way["water"]) - 1
+
+
+def test_the_about_page_links_to_it_only_if_it_exists(client, valley):
+    url = valley()
+    assert f'href="{url}"' in client.get(reverse("about")).content.decode()
+    assert f'href="{url}"' not in client.get(reverse("home")).content.decode()
+    site = SiteConfig.load()
+    site.modules = []
+    site.save()
+    assert f'href="{url}"' not in client.get(reverse("about")).content.decode()

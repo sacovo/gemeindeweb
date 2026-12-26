@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% block title %}Über {% if site.original_url %}den Prototyp{% else %}diese Demo{% endif %}{% endblock %}
+{% extends "base.html" %}{% load view3d %}{% block title %}Über {% if site.original_url %}den Prototyp{% else %}diese Demo{% endif %}{% endblock %}
 {% block h1 %}Über {% if site.original_url %}diesen Prototyp{% else %}diese Demo{% endif %}{% endblock %}
 {% block content %}<div class="prose"><p class="lead">So könnte eine Gemeindewebsite aussehen, die mit freier Software gebaut ist.</p>
 {% if site.original_url %}<p>Diese Seite gehört nicht zur Gemeinde und wurde nicht von ihr beauftragt. Verbindlich ist nur die offizielle Website: <a href="{{ site.original_url }}">{{ site.original_url }}</a>.</p>
@@ -6,5 +6,6 @@
 {% else %}<p>{{ site.name }} gibt es nicht. Personen, Preise, Termine und Mitteilungen sind erfunden, auch wenn sie echt aussehen. {% if site.example_place and "votes" in modules %}Echt sind die eidgenössischen und kantonalen Abstimmungsresultate; sie stammen von der Gemeinde {{ site.example_place }}. {% endif %}Verwenden Sie nichts davon als Auskunft. Jede Nacht wird die Demo neu geladen.</p>
 <h2 id="ende">Warum führt ein Knopf hierher?</h2><p>In einer echten Gemeinde geht es an dieser Stelle weiter zum Portal des Kantons, zu einem Formular oder zu einem Dokument. Die Demo hat keine solchen Anschlüsse.</p>{% endif %}
 <h2>Wie ist das entstanden?</h2><p>Am 26. Dezember 2026. Für die erste Version brauchten KI-Agenten rund zwei Stunden und ein Mensch etwa 15 Minuten, die Module kamen am selben Tag dazu. Der Mensch hat Ziele gesetzt und entschieden, die Agenten haben recherchiert, programmiert, gestaltet und geprüft.</p>
-<h2>Was fehlt noch?</h2><p>Vor allem Prüfungen durch Menschen: Tests mit Einwohnerinnen und Einwohnern, auch mit Screenreadern, eine unabhängige Prüfung der Sicherheit und rechtliche Abklärungen. Dazu Inhalte, für die in der Gemeinde jemand zuständig ist.</p>
+{% valley_link as tal %}{% if tal %}<h2>Und für sehr mutige Gemeinden?</h2><p>Es gibt eine <a href="{{ tal }}">zweite Startseite als Flug durch das Tal</a>, vom Gletscher bis ins Dorf, im Licht der aktuellen Uhrzeit. Suche und Aufgaben sind dieselben. Sie lädt mindestens 1,4 MB, deutlich mehr als die übrigen Seiten.</p>
+{% endif %}<h2>Was fehlt noch?</h2><p>Vor allem Prüfungen durch Menschen: Tests mit Einwohnerinnen und Einwohnern, auch mit Screenreadern, eine unabhängige Prüfung der Sicherheit und rechtliche Abklärungen. Dazu Inhalte, für die in der Gemeinde jemand zuständig ist.</p>
 <h2>Selber nutzen</h2><p>Der <a href="{{ source_url }}">Code ist öffentlich</a> und steht unter der Lizenz EUPL 1.2. Jede Gemeinde kann ihn nutzen, und jede Firma kann ihn betreiben und betreuen.</p></div>{% endblock %}

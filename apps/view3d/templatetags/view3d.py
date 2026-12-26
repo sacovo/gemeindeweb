@@ -1,6 +1,7 @@
 from datetime import date
 
 from django import template
+from django.urls import reverse
 
 from apps.core.models import SiteConfig
 from apps.core.modules import is_enabled
@@ -33,3 +34,11 @@ def metres(number):
 def isodate(text):
     day = date.fromisoformat(text)
     return f"{day.day}.{day.month}.{day.year}"
+
+
+@register.simple_tag
+def valley_link():
+    """Address of the start page «Tal», or nothing if this website has none."""
+    from apps.view3d.landing import terrain
+
+    return reverse("valley") if terrain() else ""

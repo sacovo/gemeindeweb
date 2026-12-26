@@ -17,14 +17,21 @@ from .flights import flight
 from .views import SCRIPT_BYTES, example_label
 
 
+def terrain():
+    """The data and the route through it, or None: then there is no such page."""
+    manifest = data.current(SiteConfig.load().bfs_number) if is_enabled("view3d") else None
+    way = flight(manifest["bfs"]) if manifest else None
+    return (manifest, way) if way else None
+
+
 @require_safe
 @module_required("view3d")
 def valley(request):
     site = SiteConfig.load()
-    manifest = data.current(site.bfs_number)
-    way = flight(manifest["bfs"]) if manifest else None
-    if not way:
+    found = terrain()
+    if not found:
         raise Http404
+    manifest, way = found
     base = reverse("view3d_file", args=[manifest["bfs"], manifest["version"], "x"])[:-1]
     zone = current_zone(request)
     vote_day = latest_vote_day() if is_enabled("votes") else None
