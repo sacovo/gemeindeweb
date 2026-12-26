@@ -158,6 +158,10 @@ class CollectionDateAdmin(ContentAdmin):
             return ["date", "waste_type", "zone", "note"]
         return super().get_readonly_fields(request, obj)
 
+    def has_change_schedule_permission(self, request, object_id=None):
+        # A name like "waste.change_schedule" makes Unfold ask the database at start, before migrate has run.
+        return request.user.has_perm("waste.change_schedule")
+
     def has_delete_permission(self, request, obj=None):
         if obj and obj.schedule_id:
             return False
@@ -185,7 +189,7 @@ class CollectionDateAdmin(ContentAdmin):
     @action(
         description="Wegen Feiertag verschieben",
         icon="event_repeat",
-        permissions=["waste.change_schedule"],
+        permissions=["change_schedule"],
         dialog={
             "title": "Sammeltag verschieben",
             "description": "Erstellt oder aktualisiert die Ausnahme im Sammelplan.",

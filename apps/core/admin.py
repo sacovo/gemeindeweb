@@ -101,7 +101,7 @@ class SiteConfigAdmin(ModelAdmin):
         description="Notfallmeldung ändern",
         icon="warning",
         variant=ActionVariant.WARNING,
-        permissions=["core.change_siteconfig"],
+        permissions=["change"],
         dialog={
             "title": "Notfallmeldung",
             "description": "Erscheint sofort zuoberst auf jeder Seite; leer lassen zum Aufheben.",

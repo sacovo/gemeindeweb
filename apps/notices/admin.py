@@ -230,7 +230,7 @@ class NoticeAdmin(ContentAdmin):
         description="Jetzt veröffentlichen",
         icon="publish",
         variant=ActionVariant.SUCCESS,
-        permissions=["notices.change_notice"],
+        permissions=["change"],
         dialog={
             "title": "Mitteilung veröffentlichen",
             "description": "Die Mitteilung wird gemäss Publikations- und Ablaufdatum sichtbar.",
@@ -258,7 +258,7 @@ class NoticeAdmin(ContentAdmin):
         description="Zurückziehen",
         icon="unpublished",
         variant=ActionVariant.WARNING,
-        permissions=["notices.change_notice"],
+        permissions=["change"],
         dialog={
             "title": "Mitteilung zurückziehen",
             "description": "Die Mitteilung wird sofort als Entwurf gespeichert und von der Website entfernt.",
