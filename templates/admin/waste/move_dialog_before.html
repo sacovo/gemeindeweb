@@ -1,0 +1,9 @@
+{% if collection_date %}
+    <div class="rounded-default border border-base-200 bg-base-50 px-3 py-2.5 text-sm dark:border-base-700 dark:bg-base-900">
+        <span class="font-medium text-important">{{ collection_date.waste_type.name }}</span>
+        <span class="text-subtle">
+            · {% if collection_date.zone %}{{ collection_date.zone.name }}{% else %}Ganze Gemeinde{% endif %}
+            · {% if existing %}ursprünglich {{ existing.original_date|date:"d.m.Y" }}, aktuell {{ collection_date.date|date:"d.m.Y" }}{% else %}{{ collection_date.date|date:"d.m.Y" }}{% endif %}.
+        </span>
+    </div>
+{% endif %}

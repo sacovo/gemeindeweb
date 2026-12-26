@@ -1,0 +1,6 @@
+{% if status_banner %}
+    <div class="admin-status-strip admin-status-strip--{{ status_banner.variant|default:'warning' }}">
+        {% include "unfold/helpers/label.html" with text=status_banner.label variant=status_banner.variant %}
+        <span>{{ status_banner.text }}</span>
+    </div>
+{% endif %}

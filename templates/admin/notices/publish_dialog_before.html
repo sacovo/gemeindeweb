@@ -1,0 +1,8 @@
+{% if notice %}
+    <div class="rounded-default border border-base-200 bg-base-50 px-3 py-2.5 text-sm dark:border-base-700 dark:bg-base-900">
+        <span class="font-medium text-important">{{ notice.title }}</span>
+        <span class="text-subtle">
+            · öffentlich ab {{ notice.published_on|date:"d.m.Y" }}{% if notice.public_until %} bis {{ notice.public_until|date:"d.m.Y" }}{% endif %}{% if notice.deadline %} · Frist bis {{ notice.deadline|date:"d.m.Y" }}{% endif %}{% if notice.contains_personal_data %} · mit Personendaten{% endif %}.
+        </span>
+    </div>
+{% endif %}

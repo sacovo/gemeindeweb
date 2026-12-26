@@ -8,8 +8,13 @@ from apps.core.models import HtmlField
 
 
 class ArticleQuerySet(models.QuerySet):
-    def published(self):
-        return self.filter(published_on__lte=timezone.localdate())
+    def published(self, today=None):
+        today = today or timezone.localdate()
+        return self.filter(published_on__lte=today)
+
+    def scheduled(self, today=None):
+        today = today or timezone.localdate()
+        return self.filter(published_on__gt=today)
 
 
 class Article(models.Model):
@@ -27,6 +32,10 @@ class Article(models.Model):
 
     def __str__(self):
         return self.title
+
+    def publication_status(self, today=None):
+        today = today or timezone.localdate()
+        return "oeffentlich" if self.published_on and self.published_on <= today else "geplant"
 
     def get_absolute_url(self):
         return reverse("article", args=[self.pk])

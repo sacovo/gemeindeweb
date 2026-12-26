@@ -10,10 +10,24 @@ from apps.core.models import HtmlField
 
 
 class NoticeQuerySet(models.QuerySet):
-    def public(self):
+    def public(self, today=None):
         """The only way public pages may read notices. Does not rely on a running worker."""
-        today = timezone.localdate()
+        today = today or timezone.localdate()
         return self.filter(is_published=True, published_on__lte=today).filter(
+            Q(public_until=None) | Q(public_until__gte=today)
+        )
+
+    def expired(self, today=None):
+        today = today or timezone.localdate()
+        return self.filter(public_until__lt=today)
+
+    def drafts(self, today=None):
+        today = today or timezone.localdate()
+        return self.filter(is_published=False).filter(Q(public_until=None) | Q(public_until__gte=today))
+
+    def scheduled(self, today=None):
+        today = today or timezone.localdate()
+        return self.filter(is_published=True, published_on__gt=today).filter(
             Q(public_until=None) | Q(public_until__gte=today)
         )
 
@@ -63,6 +77,9 @@ class Notice(models.Model):
         return self.title
 
     def clean(self):
+        if self.kind != self.Kind.BUILDING:
+            # The form hides these fields for other kinds. Leftovers would still be public.
+            self.applicant = self.display_place = ""
         if self.kind == self.Kind.BUILDING:
             missing = {
                 f: "Bei Baugesuchen vorgeschrieben."
@@ -80,6 +97,17 @@ class Notice(models.Model):
 
     def get_absolute_url(self):
         return reverse("notice", args=[self.pk])
+
+    def publication_status(self, today=None):
+        """Matches NoticeQuerySet.public(), .drafts(), .scheduled(), and .expired()."""
+        today = today or timezone.localdate()
+        if self.public_until and self.public_until < today:
+            return "abgelaufen"
+        if not self.is_published:
+            return "entwurf"
+        if self.published_on and self.published_on > today:
+            return "geplant"
+        return "oeffentlich"
 
     @property
     def days_left(self):
