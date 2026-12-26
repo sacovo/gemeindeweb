@@ -2,4 +2,4 @@
 {% block crumbs %}<p class="crumbs"><a href="{% url 'living' %}">Leben in {{ site.name }}</a> / <a href="{% url 'events' %}">Veranstaltungen</a></p>{% endblock %}
 {% block h1 %}{{ event }}{% endblock %}
 {% block band %}<div class="deadline">{{ event.starts_on|dateblock }}<div><p><strong>{{ event.starts_on|date:"l, j. F Y" }}</strong></p>{% if event.ends_on and event.ends_on != event.starts_on %}<p>bis {{ event.ends_on|date:"l, j. F Y" }}</p>{% endif %}{% if event.location %}<p>{{ event.location }}</p>{% endif %}</div></div>{% endblock %}
-{% block content %}{% if event.organiser %}<p>Veranstalter: {{ event.organiser }}</p>{% endif %}<div class="prose">{{ event.description|rich }}</div>{% if event.source_url %}<p><a href="{{ event.source_url }}">Weitere Angaben auf {{ event.source_url|host }}</a></p>{% endif %}{% endblock %}
+{% block content %}{% if event.organiser %}<p>Veranstalter: {{ event.organiser }}</p>{% endif %}<div class="prose">{{ event.description|rich }}</div>{% if event.source_url %}<p><a href="{{ event.source_url|target }}">Weitere Angaben auf {{ event.source_url|host }}</a></p>{% endif %}{% endblock %}

@@ -1,27 +1,80 @@
 {
  "zones": [
   {
-   "name": "Dorf"
+   "name": "Dorf",
+   "description": "Zentrum, Mühlequartier, Bahnhof"
   },
   {
-   "name": "Berg"
+   "name": "Berg",
+   "description": "Sonnenhang, Weiler Oberhof"
   }
  ],
  "types": [
   {
    "name": "Kehricht",
+   "description": "<p>Stellen Sie Säcke mit Gebührenmarke am Abfuhrtag bis 7 Uhr an die Strasse, nicht am Vorabend.</p><p>Marken gibt es am Schalter und in den Läden im Dorf.</p>",
    "is_collected": true,
-   "keywords": "Abfall, Müll",
-   "description": "<p>Stellen Sie Säcke mit Gebührenmarke am Abfuhrtag bis 7 Uhr an die Strasse.</p>"
+   "keywords": "Abfall, Müll, Güsel, Abfallsack"
   },
   {
-   "name": "Altpapier",
+   "name": "Grüngut",
+   "description": "<p>In den Grüncontainer gehören Rasenschnitt, Laub und Rüstabfälle. Plastik und Katzensand gehören nicht hinein.</p>",
    "is_collected": true,
-   "description": "<p>Bündeln Sie Papier und stellen Sie es bis 7 Uhr an die Strasse.</p>"
+   "keywords": "Kompost, Garten, Rasen, Laub"
+  },
+  {
+   "name": "Altpapier und Karton",
+   "description": "<p>Bündeln Sie Papier und Karton getrennt und stellen Sie beides bis 7 Uhr an die Strasse.</p><p>Die Sammlung machen Vereine aus dem Dorf. Der Erlös geht an sie.</p>",
+   "is_collected": true,
+   "keywords": "Zeitungen, Schachteln, Papier"
+  },
+  {
+   "name": "Sperrgut",
+   "description": "<p>Kleben Sie pro 10 Kilo eine Marke auf. Einzelne Stücke dürfen höchstens 2 Meter lang sein.</p>",
+   "is_collected": true,
+   "keywords": "Möbel, Matratze, Sofa"
+  },
+  {
+   "name": "Glas",
+   "description": "<p>Nach Farben getrennt in die Container an der Sammelstelle. Deckel vorher entfernen.</p>",
+   "is_collected": false,
+   "keywords": "Flaschen, Altglas"
+  },
+  {
+   "name": "Metall und Dosen",
+   "description": "<p>Alu, Dosen und kleine Metallteile nimmt die Sammelstelle an.</p>",
+   "is_collected": false,
+   "keywords": "Alu, Büchsen, Kapseln"
+  },
+  {
+   "name": "PET-Flaschen",
+   "description": "<p>Geben Sie PET-Getränkeflaschen in einem Laden zurück.</p>",
+   "is_collected": false,
+   "keywords": "Plastikflaschen"
+  },
+  {
+   "name": "Elektrogeräte",
+   "description": "<p>Geschäfte, die solche Geräte verkaufen, nehmen alte kostenlos zurück. Auch die Sammelstelle nimmt sie an.</p>",
+   "is_collected": false,
+   "keywords": "Computer, Fernseher, Handy, Elektroschrott"
   },
   {
    "name": "Batterien",
-   "description": "<p>Geben Sie Batterien in einer Verkaufsstelle zurück.</p>"
+   "description": "<p>Geben Sie Batterien in einer Verkaufsstelle zurück. Sie gehören nie in den Kehricht.</p>",
+   "is_collected": false,
+   "keywords": "Akku"
+  },
+  {
+   "name": "Kleider und Schuhe",
+   "description": "<p>Sauber und in einem Sack in den Container beim Werkhof.</p>",
+   "is_collected": false,
+   "keywords": "Textilien"
+  },
+  {
+   "name": "Farben und Chemikalien",
+   "description": "<p>Bringen Sie Reste verschlossen in die Apotheke oder an den Sammeltag beim Werkhof. Nie in den Abfluss giessen.</p>",
+   "is_collected": false,
+   "keywords": "Gift, Medikamente, Lack, Sonderabfall"
   }
  ],
  "schedules": [
@@ -29,25 +82,48 @@
    "type": "kehricht",
    "zone": "dorf",
    "weekday": 1,
-   "from": -30,
+   "from": -14,
    "to": 365
   },
   {
    "type": "kehricht",
    "zone": "berg",
    "weekday": 4,
-   "from": -30,
+   "from": -14,
+   "to": 365
+  },
+  {
+   "type": "sperrgut",
+   "zone": "dorf",
+   "weekday": 1,
+   "from": -14,
+   "to": 365
+  },
+  {
+   "type": "sperrgut",
+   "zone": "berg",
+   "weekday": 4,
+   "from": -14,
+   "to": 365
+  },
+  {
+   "type": "gruengut",
+   "weekday": 2,
+   "from": -14,
    "to": 365
   }
  ],
  "dates": [
   {
-   "type": "altpapier",
+   "type": "altpapier-und-karton",
    "on": [
-    9,
-    44,
-    79
-   ]
+    "6 sa",
+    "34 sa",
+    "62 sa",
+    "90 sa",
+    "118 sa"
+   ],
+   "note": "gesammelt vom Turnverein"
   }
  ]
 }

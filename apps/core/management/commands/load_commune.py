@@ -5,7 +5,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
-from django.db import transaction
+from django.db import connection, transaction
 from django.utils import timezone
 from django.utils.text import slugify
 
@@ -19,10 +19,18 @@ from apps.search.models import Synonym
 from apps.services.models import Service, Topic
 from apps.waste.models import CollectionDate, Schedule, WasteType, Zone
 
+WEEKDAYS = ["mo", "di", "mi", "do", "fr", "sa", "so"]
+
 
 def to_date(value):
-    """ISO date, or a number of days relative to today for examples."""
-    return timezone.localdate() + timedelta(days=value) if isinstance(value, int) else date.fromisoformat(value)
+    """ISO date, or relative to today for examples: 12, or "12 sa" for the first Saturday from then on."""
+    if isinstance(value, int):
+        return timezone.localdate() + timedelta(days=value)
+    days, _, weekday = value.partition(" ")
+    if weekday:
+        day = timezone.localdate() + timedelta(days=int(days))
+        return day + timedelta(days=(WEEKDAYS.index(weekday) - day.weekday()) % 7)
+    return date.fromisoformat(value)
 
 
 def to_slug(text):
@@ -34,12 +42,15 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("folder")
+        parser.add_argument("--reset", action="store_true", help="Delete all content first. Page addresses stay.")
 
-    def handle(self, folder, **options):
+    def handle(self, folder, reset=False, **options):
         self.folder = Path(folder)
         if not (self.folder / "site.json").exists():
             raise CommandError(f"{folder}/site.json not found")
         with transaction.atomic():
+            if reset:
+                self.delete_content()
             for step in (
                 "site",
                 "departments",
@@ -56,6 +67,14 @@ class Command(BaseCommand):
                 getattr(self, step)(self.read("topics" if step == "topic_details" else step))
         engine.rebuild()
         self.stdout.write(self.style.SUCCESS(f"{SiteConfig.load()} geladen"))
+
+    def delete_content(self):
+        """Numbering starts again as well, so that links to a demo survive its nightly reset."""
+        models = [Department, Topic, Service, Zone, WasteType, Session, Business, Notice, Article, Event]
+        tables = ", ".join(connection.ops.quote_name(m._meta.db_table) for m in [*models, Synonym, LegacyRedirect])
+        with connection.cursor() as cursor:
+            cursor.execute("SET CONSTRAINTS ALL IMMEDIATE")
+            cursor.execute(f"TRUNCATE {tables}, core_siteconfig, core_openinghours RESTART IDENTITY CASCADE")
 
     def read(self, name):
         path = self.folder / f"{name}.json"

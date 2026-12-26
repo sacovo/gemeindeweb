@@ -25,15 +25,9 @@ while ss -ltnH "sport = :$port" | grep -q . || grep -qs "^PORT=$port$" "$(dirnam
 git -C "$main" worktree add -b "$name" "$path" "${3:-main}"
 grep -vE '^(PORT|COMPOSE_PROJECT_NAME)=' "$main/.env" >"$path/.env"
 printf 'PORT=%s\nCOMPOSE_PROJECT_NAME=gemeindeweb-%s\n' "$port" "$name" >>"$path/.env"
-demo=demo/musterwil
-if [[ -d $main/demo/wohlen ]]; then
-  cp -r "$main/demo/wohlen" "$path/demo/"
-  demo=demo/wohlen
-fi
-
 cd "$path"
 docker compose up -d --build --quiet-pull
 docker compose exec -T web python manage.py migrate --verbosity 0
-docker compose exec -T web python manage.py load_commune "$demo"
+docker compose exec -T web python manage.py load_commune demo/musterwil
 echo "Folder: $path"
 echo "Site:   http://localhost:$port"

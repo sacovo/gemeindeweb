@@ -123,6 +123,8 @@
                                                         {% include "unfold/helpers/label.html" with text=dashboard_politics.missing_docs_count variant="warning" size="md" %}
                                                         <span>Geschäfte ohne Dokumente</span>
                                                     </a>
+                                                {% elif not dashboard_politics.business_count %}
+                                                    <span class="text-subtle">Noch keine Geschäfte zugeteilt.</span>
                                                 {% else %}
                                                     <span class="text-subtle">Alle Geschäfte dieser Sitzung haben Dokumente.</span>
                                                 {% endif %}
@@ -158,7 +160,7 @@
                                                                 <a href="{% url 'admin:waste_collectiondate_change' col.pk %}" class="font-medium text-important hover:underline truncate">{{ col.waste_type.name }}</a>
                                                                 <span class="text-xs text-subtle truncate">{% if col.zone %}{{ col.zone.name }}{% else %}Ganze Gemeinde{% endif %}</span>
                                                             </div>
-                                                            {% if col.note %}
+                                                            {% if col.note and col.schedule_id %}
                                                                 {% include "unfold/helpers/label.html" with text="Verschoben" variant="warning" size="md" %}
                                                             {% endif %}
                                                         </li>

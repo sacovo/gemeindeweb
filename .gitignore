@@ -4,8 +4,9 @@ staticfiles/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
-# Content of a real commune: do not publish without its consent
-demo/wohlen/
+# Content of real communes stays private. Only the fictional one is public
+/demo/*
+!/demo/musterwil/
 # Private notes and letters. History becomes public with the code, so they stay out of it
 /docs/
 # Design tool output

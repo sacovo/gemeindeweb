@@ -16,7 +16,7 @@
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 {% if site.emergency_message %}<section class="bar alarm" aria-label="Notfallmeldung"><div class="wrap"><p>{{ site.emergency_message }}</p></div></section>{% endif %}
-{% if site.is_prototype %}<aside class="bar" aria-label="Hinweis"><div class="wrap"><p>Prototyp, keine offizielle Website. {% if site.original_url %}<a href="{{ site.original_url }}">Zur offiziellen Website</a> · {% endif %}<a href="{% url 'about' %}">Was ist das?</a></p></div></aside>{% endif %}
+{% if site.is_prototype %}<aside class="bar" aria-label="Hinweis"><div class="wrap"><p>{% if site.original_url %}Prototyp, keine offizielle Website. <a href="{{ site.original_url }}">Zur offiziellen Website</a> · {% else %}Demo: {{ site.name }} ist erfunden. {% endif %}<a href="{% url 'about' %}">Was ist das?</a></p></div></aside>{% endif %}
 <header class="wrap head">
 <a class="brand" href="{% url 'home' %}">{{ site.name }}<small>{{ site.full_name }}</small></a>
 <a class="search-link" href="{% url 'search' %}">Suche</a>
@@ -44,5 +44,5 @@
 <p class="opening{% if opening.open %} yes{% endif %}">{{ opening.text }}</p>
 {% regroup hours by get_weekday_display as days %}
 <table><caption class="vh">Öffnungszeiten</caption>{% for day in days %}<tr><th scope="row">{{ day.grouper }}</th><td>{% for h in day.list %}{{ h.opens|time:"H.i" }}–{{ h.closes|time:"H.i" }}{% if not forloop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}</table></section>
-</div><div class="wrap"><ul class="legal"><li><a href="{% url 'accessibility' %}">Barrierefreiheit</a></li><li><a href="{% url 'privacy' %}">Datenschutz</a></li>{% if site.is_prototype %}<li><a href="{% url 'about' %}">Über den Prototyp</a></li>{% endif %}</ul></div></footer>
+</div><div class="wrap"><ul class="legal"><li><a href="{% url 'accessibility' %}">Barrierefreiheit</a></li><li><a href="{% url 'privacy' %}">Datenschutz</a></li>{% if site.is_prototype %}<li><a href="{% url 'about' %}">Über {% if site.original_url %}den Prototyp{% else %}diese Demo{% endif %}</a></li>{% endif %}<li><a href="{{ source_url }}">Quellcode</a></li></ul></div></footer>
 </body></html>

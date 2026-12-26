@@ -119,6 +119,7 @@ def dashboard_callback(request, context):
             missing_summary_count = qs.filter(Q(summary="") | Q(summary__isnull=True)).count()
         politics_data = {
             "next_session": next_session,
+            "business_count": next_session.business.count() if next_session else 0,
             "missing_docs_count": missing_docs_count,
             "missing_summary_count": missing_summary_count,
             "can_view_businesses": can_view_businesses(request),

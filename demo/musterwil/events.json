@@ -1,8 +1,51 @@
 [
  {
   "title": "Dorfmarkt",
-  "starts_on": 12,
+  "starts_on": "9 sa",
   "ends_on": null,
-  "location": "Dorfplatz"
+  "location": "Dorfplatz",
+  "description": "<p>Gemüse, Brot, Käse und Handwerk aus der Region. Von 8 bis 13 Uhr.</p>"
+ },
+ {
+  "title": "Geschichten für Kinder ab 3 Jahren",
+  "starts_on": "4 mi",
+  "ends_on": null,
+  "location": "Bibliothek",
+  "description": "<p>Wir lesen vor und basteln. Beginn um 15 Uhr, ohne Anmeldung.</p>"
+ },
+ {
+  "title": "Reparatur-Café",
+  "starts_on": "20 sa",
+  "ends_on": null,
+  "location": "Werkhof",
+  "description": "<p>Freiwillige reparieren mit Ihnen Lampen, Toaster, Kleider und Velos. Von 10 bis 15 Uhr.</p>"
+ },
+ {
+  "title": "Konzert der Musikgesellschaft",
+  "starts_on": "27 sa",
+  "ends_on": null,
+  "location": "Mehrzweckhalle",
+  "description": "<p>Beginn um 20 Uhr, Kollekte.</p>"
+ },
+ {
+  "title": "Café International",
+  "starts_on": "11 do",
+  "ends_on": null,
+  "location": "Pfarreiheim",
+  "description": "<p>Deutsch üben, Leute kennenlernen, Fragen stellen. Von 14 bis 16 Uhr.</p>"
+ },
+ {
+  "title": "Waldputztag",
+  "starts_on": "48 sa",
+  "ends_on": null,
+  "location": "Treffpunkt Waldhütte",
+  "description": "<p>Handschuhe und Suppe gibt es von uns. Von 9 bis 12 Uhr.</p>"
+ },
+ {
+  "title": "Ausstellung: Musterwil vor 100 Jahren",
+  "starts_on": -20,
+  "ends_on": 60,
+  "location": "Gemeindehaus, Eingangshalle",
+  "description": "<p>Fotos und Karten aus dem Dorfarchiv, offen während der Schalterzeiten.</p>"
  }
 ]

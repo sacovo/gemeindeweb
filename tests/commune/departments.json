@@ -1,0 +1,17 @@
+[
+ {
+  "name": "Einwohnerdienste",
+  "phone": "+41 00 000 00 01",
+  "email": "einwohnerdienste@example.org"
+ },
+ {
+  "name": "Bauverwaltung",
+  "phone": "+41 00 000 00 02",
+  "email": "bau@example.org"
+ },
+ {
+  "name": "Sozialdienst",
+  "phone": "+41 00 000 00 03",
+  "email": "sozialdienst@example.org"
+ }
+]

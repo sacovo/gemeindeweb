@@ -1,0 +1,98 @@
+[
+ {
+  "title": "Umzug melden",
+  "summary": "Zuzug, Wegzug oder Umzug innerhalb der Gemeinde melden Sie online.",
+  "action": "external",
+  "action_url": "https://www.eumzug.swiss/",
+  "department": "einwohnerdienste",
+  "topics": [
+   "umzug"
+  ],
+  "keywords": "Adressänderung, neue Adresse",
+  "top_position": 1
+ },
+ {
+  "title": "Wohnsitz bestätigen lassen",
+  "summary": "Die Bescheinigung zeigt, seit wann Sie hier wohnen.",
+  "requirements": "Pass oder ID",
+  "cost": "20 Franken",
+  "duration": "Sofort am Schalter",
+  "action": "contact",
+  "department": "einwohnerdienste",
+  "topics": [
+   "ausweise",
+   "umzug"
+  ],
+  "keywords": "Wohnsitzbestätigung",
+  "top_position": 2
+ },
+ {
+  "title": "Baugesuch einreichen",
+  "summary": "Für Neubauten, Umbauten und viele kleinere Vorhaben brauchen Sie eine Bewilligung.",
+  "requirements": "Unterschriebenes Formular\nSituationsplan\nBaupläne",
+  "action": "contact",
+  "department": "bauverwaltung",
+  "topics": [
+   "bauen"
+  ],
+  "top_position": 3
+ },
+ {
+  "title": "Betreibungsauszug bestellen",
+  "summary": "Der Auszug zeigt, ob gegen Sie Betreibungen laufen.",
+  "action": "external",
+  "action_url": "https://example.org/betreibungsauszug",
+  "button_label": "Auszug online bestellen",
+  "department": "einwohnerdienste",
+  "topics": [
+   "ausweise",
+   "geld"
+  ],
+  "keywords": "Betreibungsregister, Wohnungssuche",
+  "top_position": 4,
+  "routes": [
+   {
+    "kind": "online",
+    "note": "Sie erhalten den Auszug als PDF.",
+    "cost": "15 Franken",
+    "duration": "2 Arbeitstage"
+   },
+   {
+    "kind": "counter",
+    "note": "Sie nehmen den Auszug gleich mit.",
+    "requirements": "Pass oder ID",
+    "cost": "17 Franken",
+    "duration": "Sofort"
+   }
+  ]
+ },
+ {
+  "title": "Sozialhilfe beantragen",
+  "summary": "Der Sozialdienst prüft mit Ihnen, welche Hilfe möglich ist.",
+  "action": "contact",
+  "department": "sozialdienst",
+  "topics": [
+   "geld"
+  ]
+ },
+ {
+  "title": "Betreibung einleiten",
+  "summary": "Mit dem Betreibungsbegehren fordern Sie Geld ein.",
+  "action": "pdf",
+  "action_url": "https://example.org/betreibungsbegehren.pdf",
+  "department": "einwohnerdienste",
+  "topics": [
+   "geld"
+  ]
+ },
+ {
+  "title": "Todesfall melden",
+  "summary": "Rufen Sie uns an. Wir helfen Ihnen bei den nächsten Schritten.",
+  "action": "contact",
+  "department": "einwohnerdienste",
+  "topics": [
+   "todesfall"
+  ],
+  "keywords": "gestorben"
+ }
+]

@@ -3,51 +3,111 @@
   "name": "Umzug",
   "intro": "Zuziehen, umziehen oder wegziehen",
   "department": "einwohnerdienste",
-  "keywords": "zügeln, neue Wohnung",
+  "keywords": "zügeln, neue Wohnung, anmelden",
   "steps": [
    {
     "title": "Umzug innert 14 Tagen melden",
     "text": "Das gilt auch, wenn Sie in Musterwil bleiben.",
     "service": "umzug-melden"
    }
+  ],
+  "groups": [
+   {
+    "name": "Ich ziehe um",
+    "services": [
+     "umzug-melden",
+     "parkkarte-kaufen",
+     "hund-anmelden"
+    ]
+   },
+   {
+    "name": "Ich suche eine Wohnung",
+    "services": [
+     "betreibungsauszug",
+     "wohnsitz-bestaetigen-lassen",
+     "steuern-berechnen"
+    ]
+   }
   ]
  },
  {
-  "name": "Ausweise",
-  "intro": "Bestätigungen und Nachweise",
-  "department": "einwohnerdienste"
+  "name": "Ausweise und Bescheinigungen",
+  "slug": "ausweise",
+  "intro": "ID, Wohnsitz, Betreibungsauszug",
+  "department": "einwohnerdienste",
+  "keywords": "Dokument, Nachweis, Bestätigung"
+ },
+ {
+  "name": "Steuern",
+  "intro": "Steuererklärung, Fristen und Zahlungen",
+  "department": "steueramt",
+  "keywords": "Steuerrechnung",
+  "groups": [
+   {
+    "name": "Ich fülle die Steuererklärung aus",
+    "services": [
+     "steuererklaerung-ausfuellen",
+     "frist-fuer-die-steuererklaerung-verlaengern"
+    ]
+   },
+   {
+    "name": "Ich habe eine Rechnung erhalten",
+    "services": [
+     "steuern-in-raten-bezahlen"
+    ]
+   },
+   {
+    "name": "Ich möchte vergleichen",
+    "services": [
+     "steuern-berechnen"
+    ]
+   }
+  ]
  },
  {
   "name": "Geldsorgen",
   "slug": "geld",
-  "intro": "Hilfe bei Schulden und Betreibung",
+  "intro": "Hilfe bei Schulden, Sozialhilfe und Betreibung",
   "department": "sozialdienst",
-  "keywords": "Schulden, kein Geld, Mahnung, Rechnung nicht bezahlen",
+  "keywords": "Schulden, kein Geld, Mahnung, Rechnung nicht bezahlen, Betreibung erhalten",
   "steps": [
    {
     "title": "Das Geld reicht nicht zum Leben?",
-    "text": "Der Sozialdienst berät Sie kostenlos.",
+    "text": "Rufen Sie den Sozialdienst an. Das Gespräch ist kostenlos und vertraulich.",
     "service": "sozialhilfe-beantragen",
     "department": "sozialdienst"
+   },
+   {
+    "title": "Die Rechnungen wachsen Ihnen über den Kopf?",
+    "text": "In der Budgetberatung schaffen wir zusammen Übersicht.",
+    "service": "budgetberatung-vereinbaren"
+   },
+   {
+    "title": "Sie können die Steuern nicht bezahlen?",
+    "text": "Beantragen Sie Raten, bevor die Frist abläuft.",
+    "service": "steuern-in-raten-bezahlen"
    }
   ],
   "groups": [
    {
-    "name": "Ich habe Schulden",
+    "name": "Ich habe Schulden oder zu wenig Geld",
     "services": [
-     "sozialhilfe-beantragen"
+     "sozialhilfe-beantragen",
+     "budgetberatung-vereinbaren",
+     "steuern-in-raten-bezahlen"
     ]
    },
    {
     "name": "Ich brauche einen Nachweis",
     "services": [
-     "betreibungsauszug-bestellen"
+     "betreibungsauszug"
     ]
    },
    {
     "name": "Jemand schuldet mir Geld",
     "services": [
-     "betreibung-einleiten"
+     "betreibung-einleiten",
+     "betreibung-fortsetzen"
     ]
    }
   ]
@@ -55,24 +115,93 @@
  {
   "name": "Todesfall",
   "intro": "Was zuerst zu tun ist",
-  "department": "einwohnerdienste",
-  "keywords": "gestorben, Beerdigung, Bestattung",
+  "department": "bestattungsamt",
+  "keywords": "gestorben, verstorben, Beerdigung, Bestattung, Erbe",
   "steps": [
    {
     "title": "Jemand ist zu Hause gestorben",
-    "text": "Rufen Sie zuerst eine Ärztin oder einen Arzt."
+    "text": "Rufen Sie zuerst die Hausärztin oder den Hausarzt an."
    },
    {
-    "title": "Danach: Einwohnerdienste anrufen",
-    "text": "Wir besprechen mit Ihnen die nächsten Schritte.",
+    "title": "Jemand ist im Spital oder Heim gestorben",
+    "text": "Das Personal hilft Ihnen bei den ersten Schritten."
+   },
+   {
+    "title": "Danach: Bestattungsamt anrufen",
+    "text": "Wir sprechen mit Ihnen über Bestattung, Termine und Unterlagen.",
     "service": "todesfall-melden",
-    "department": "einwohnerdienste"
+    "department": "bestattungsamt"
+   }
+  ],
+  "groups": [
+   {
+    "name": "Jemand ist gestorben",
+    "services": [
+     "todesfall-melden",
+     "todesurkunde-bestellen"
+    ]
+   },
+   {
+    "name": "Ich sorge selbst vor",
+    "services": [
+     "bestattungswuensche-festhalten"
+    ]
    }
   ]
  },
  {
+  "name": "Familie und Schule",
+  "slug": "familie",
+  "intro": "Geburt, Heirat, Kindergarten und Betreuung",
+  "department": "schulverwaltung",
+  "keywords": "Kinder, Baby, Hochzeit"
+ },
+ {
   "name": "Bauen",
   "intro": "Baugesuche und Bewilligungen",
-  "department": "bauverwaltung"
+  "department": "bauverwaltung",
+  "keywords": "Haus, Umbau",
+  "steps": [
+   {
+    "title": "Zuerst fragen, dann planen",
+    "text": "Ein Anruf klärt, ob Sie ein Baugesuch brauchen oder ob eine Meldung reicht.",
+    "department": "bauverwaltung"
+   }
+  ],
+  "groups": [
+   {
+    "name": "Ich plane ein Bauvorhaben",
+    "services": [
+     "baugesuch-einreichen",
+     "kleine-bauvorhaben-melden",
+     "ersatz-einer-heizung-melden"
+    ]
+   },
+   {
+    "name": "Ich brauche Platz auf der Strasse",
+    "services": [
+     "strasse-oder-trottoir-benuetzen"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Unterwegs",
+  "slug": "mobilitaet",
+  "intro": "Parkieren, Strassen und Schäden",
+  "department": "werkhof",
+  "keywords": "Auto, Velo, Verkehr"
+ },
+ {
+  "name": "Sicherheit",
+  "intro": "Fundbüro, Feuerwehr und Schäden",
+  "department": "gemeindekanzlei",
+  "keywords": "Notfall"
+ },
+ {
+  "name": "Freizeit",
+  "intro": "Räume, Bibliothek und Mitmachen",
+  "department": "gemeindekanzlei",
+  "keywords": "Verein, Fest"
  }
 ]

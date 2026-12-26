@@ -1,7 +1,32 @@
 [
  {
-  "title": "Neue Website für Musterwil",
-  "published_on": -2,
-  "body": "<p>Willkommen auf der Beispielseite.</p>"
+  "title": "Mühlestrasse für sechs Wochen gesperrt",
+  "published_on": -1,
+  "body": "<p>Der Werkhof ersetzt die Wasserleitung zwischen Bahnhof und Dorfplatz.</p><p>Zu Fuss und mit dem Velo kommen Sie durch. Der Bus hält in dieser Zeit an der Schulgasse.</p>"
+ },
+ {
+  "title": "Einladung zur Gemeindeversammlung",
+  "published_on": -9,
+  "body": "<p>An der nächsten Versammlung geht es um das Budget, die Mehrzweckhalle und Tempo 30 auf der Schulgasse.</p><p>Stimmberechtigt sind alle Schweizerinnen und Schweizer ab 18 Jahren, die in Musterwil wohnen. Gäste sind willkommen.</p>"
+ },
+ {
+  "title": "Trinkwasser: Qualität weiterhin gut",
+  "published_on": -17,
+  "body": "<p>Alle Proben erfüllen die Vorgaben. Das Wasser ist mittelhart und stammt zu zwei Dritteln aus eigenen Quellen.</p>"
+ },
+ {
+  "title": "Bibliothek öffnet neu auch am Samstag",
+  "published_on": -24,
+  "body": "<p>Die Bibliothek ist neu am Samstag von 9 bis 12 Uhr offen. Freiwillige helfen beim Betrieb mit.</p>"
+ },
+ {
+  "title": "Zwei neue Lernende im Gemeindehaus",
+  "published_on": -45,
+  "body": "<p>Zwei junge Menschen haben ihre Lehre bei der Gemeinde begonnen. Sie arbeiten zuerst am Schalter der Einwohnerdienste.</p>"
+ },
+ {
+  "title": "Solaranlage auf dem Werkhof liefert Strom",
+  "published_on": -70,
+  "body": "<p>Die neue Anlage deckt rund die Hälfte des Stroms, den Werkhof und Sammelstelle brauchen.</p>"
  }
 ]

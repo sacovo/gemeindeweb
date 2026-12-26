@@ -3,6 +3,7 @@ from itertools import groupby
 from urllib.parse import urlsplit
 
 from django import template
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import escape, format_html
 from django.utils.safestring import mark_safe
@@ -51,6 +52,12 @@ def tel(phone):
 def phone_links(text):
     """Swiss phone numbers in plain text become links."""
     return mark_safe(PHONE.sub(lambda m: f'<a href="{tel(m[0])}">{m[0]}</a>', escape(text)))
+
+
+@register.filter
+def target(url):
+    """Addresses at example.org stand for systems the demo does not have, and lead to an explanation."""
+    return reverse("about") + "#ende" if urlsplit(url).hostname == "example.org" else url
 
 
 @register.filter

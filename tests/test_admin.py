@@ -460,3 +460,11 @@ def test_topic_and_site_forms_still_work_together(admin_client, commune):
 
     for path in (f"services/topic/{Topic.objects.first().pk}/change/", "core/siteconfig/1/change/"):
         assert admin_client.get(f"/admin/{path}").status_code == 200
+
+
+def test_overview_only_calls_real_moves_moved(admin_client):
+    waste_type = WasteType.objects.create(name="Altpapier", slug="altpapier")
+    soon = timezone.localdate() + timedelta(days=2)
+    CollectionDate.objects.create(waste_type=waste_type, date=soon, note="gesammelt vom Turnverein")
+    page = admin_client.get("/admin/").content.decode()
+    assert "Altpapier" in page and "verschoben" not in page.lower().replace("sammeltag verschieben", "")

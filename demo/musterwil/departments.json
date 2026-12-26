@@ -2,16 +2,71 @@
  {
   "name": "Einwohnerdienste",
   "phone": "+41 00 000 00 01",
-  "email": "einwohnerdienste@example.org"
+  "email": "einwohnerdienste@example.org",
+  "address": "Dorfstrasse 1, 0000 Musterwil",
+  "description": "<p>Wir führen das Einwohnerregister, stellen Bescheinigungen aus und sind oft die erste Anlaufstelle am Schalter.</p>"
  },
  {
-  "name": "Bauverwaltung",
+  "name": "Gemeindekanzlei",
   "phone": "+41 00 000 00 02",
-  "email": "bau@example.org"
+  "email": "kanzlei@example.org",
+  "address": "Dorfstrasse 1, 0000 Musterwil",
+  "description": "<p>Wir bereiten die Geschäfte des Gemeinderats vor, organisieren Wahlen und Abstimmungen und veröffentlichen die amtlichen Mitteilungen.</p>"
+ },
+ {
+  "name": "Steueramt",
+  "phone": "+41 00 000 00 03",
+  "email": "steueramt@example.org",
+  "address": "Dorfstrasse 1, 0000 Musterwil",
+  "description": "<p>Wir beantworten Fragen zur Steuererklärung, zu Rechnungen und zu Ratenzahlungen.</p>"
  },
  {
   "name": "Sozialdienst",
-  "phone": "+41 00 000 00 03",
-  "email": "sozialdienst@example.org"
+  "phone": "+41 00 000 00 04",
+  "email": "sozialdienst@example.org",
+  "address": "Dorfstrasse 1, 0000 Musterwil",
+  "description": "<p>Wir beraten Sie bei Geldsorgen, Konflikten in der Familie und anderen schwierigen Situationen. Das Gespräch ist kostenlos und vertraulich.</p>"
+ },
+ {
+  "name": "Bauverwaltung",
+  "phone": "+41 00 000 00 05",
+  "email": "bau@example.org",
+  "address": "Dorfstrasse 1, 0000 Musterwil",
+  "description": "<p>Wir prüfen Baugesuche und kümmern uns um Strassen, Wasser und Abwasser.</p>"
+ },
+ {
+  "name": "Betreibungsamt",
+  "phone": "+41 00 000 00 06",
+  "email": "betreibungsamt@example.org",
+  "address": "Dorfstrasse 1, 0000 Musterwil",
+  "description": "<p>Wir stellen Betreibungsauszüge aus und führen Betreibungen durch.</p>"
+ },
+ {
+  "name": "Bestattungsamt",
+  "phone": "+41 00 000 00 07",
+  "email": "bestattungsamt@example.org",
+  "address": "Dorfstrasse 1, 0000 Musterwil",
+  "description": "<p>Wir begleiten Angehörige nach einem Todesfall und organisieren die Bestattung.</p>"
+ },
+ {
+  "name": "Schulverwaltung",
+  "phone": "+41 00 000 00 08",
+  "email": "schule@example.org",
+  "address": "Dorfstrasse 1, 0000 Musterwil",
+  "description": "<p>Wir melden Kinder für Kindergarten und Schule an und koordinieren die Tagesstrukturen.</p>"
+ },
+ {
+  "name": "Werkhof",
+  "phone": "+41 00 000 00 09",
+  "email": "werkhof@example.org",
+  "address": "Kiesweg 8, 0000 Musterwil",
+  "description": "<p>Wir unterhalten Strassen und Anlagen und betreiben die Sammelstelle.</p>"
+ },
+ {
+  "name": "Bibliothek",
+  "phone": "+41 00 000 00 10",
+  "email": "bibliothek@example.org",
+  "address": "Schulgasse 3, 0000 Musterwil",
+  "description": "<p>Bücher, Spiele und Filme für alle, dazu ein ruhiger Ort zum Arbeiten.</p>"
  }
 ]

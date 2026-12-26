@@ -1,0 +1,22 @@
+{
+ "sessions": [
+  {
+   "title": "Gemeindeversammlung",
+   "date": 40,
+   "time": "20:00",
+   "location": "Mehrzweckhalle"
+  }
+ ],
+ "business": [
+  {
+   "number": "1",
+   "title": "Budget",
+   "kind": "Antrag",
+   "date": -5,
+   "summary": "<p>Der Gemeinderat beantragt, das Budget zu genehmigen.</p>",
+   "sessions": [
+    40
+   ]
+  }
+ ]
+}

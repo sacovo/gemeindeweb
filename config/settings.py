@@ -16,6 +16,10 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 SITE_PASSWORD = os.environ.get("SITE_PASSWORD", "")
+# A public demo runs without the admin, and starts afresh every night.
+ADMIN_ENABLED = os.environ.get("ADMIN_ENABLED", "1") == "1"
+DEMO_FOLDER = os.environ.get("DEMO_FOLDER", "")
+SOURCE_URL = os.environ.get("SOURCE_URL", "https://github.com/sacovo/gemeindeweb")
 
 INSTALLED_APPS = [
     "unfold",
@@ -97,6 +101,12 @@ CELERY_BEAT_SCHEDULE = {
     "waste-dates": {"task": "apps.waste.tasks.extend_calendars", "schedule": crontab(minute=0, hour=3, day_of_week=1)},
     "rebuild-search": {"task": "apps.search.tasks.rebuild", "schedule": crontab(minute=30, hour=3)},
 }
+
+if DEMO_FOLDER:
+    CELERY_BEAT_SCHEDULE["reset-demo"] = {
+        "task": "apps.core.tasks.reset_demo",
+        "schedule": crontab(minute=1, hour=0),
+    }
 
 LOGIN_REDIRECT_URL = "/admin/"
 

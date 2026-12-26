@@ -80,7 +80,7 @@ def test_unpublished_service_leaves_search(commune, django_capture_on_commit_cal
 
 def test_loading_twice_does_not_duplicate(commune):
     before = [m.objects.count() for m in indexed_models()]
-    call_command("load_commune", "demo/musterwil", verbosity=0)
+    call_command("load_commune", "tests/commune", verbosity=0)
     assert [m.objects.count() for m in indexed_models()] == before
 
 

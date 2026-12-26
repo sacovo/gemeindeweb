@@ -1,0 +1,53 @@
+{
+ "zones": [
+  {
+   "name": "Dorf"
+  },
+  {
+   "name": "Berg"
+  }
+ ],
+ "types": [
+  {
+   "name": "Kehricht",
+   "is_collected": true,
+   "keywords": "Abfall, Müll",
+   "description": "<p>Stellen Sie Säcke mit Gebührenmarke am Abfuhrtag bis 7 Uhr an die Strasse.</p>"
+  },
+  {
+   "name": "Altpapier",
+   "is_collected": true,
+   "description": "<p>Bündeln Sie Papier und stellen Sie es bis 7 Uhr an die Strasse.</p>"
+  },
+  {
+   "name": "Batterien",
+   "description": "<p>Geben Sie Batterien in einer Verkaufsstelle zurück.</p>"
+  }
+ ],
+ "schedules": [
+  {
+   "type": "kehricht",
+   "zone": "dorf",
+   "weekday": 1,
+   "from": -30,
+   "to": 365
+  },
+  {
+   "type": "kehricht",
+   "zone": "berg",
+   "weekday": 4,
+   "from": -30,
+   "to": 365
+  }
+ ],
+ "dates": [
+  {
+   "type": "altpapier",
+   "on": [
+    9,
+    44,
+    79
+   ]
+  }
+ ]
+}

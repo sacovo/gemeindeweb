@@ -1,98 +1,458 @@
 [
  {
   "title": "Umzug melden",
-  "summary": "Zuzug, Wegzug oder Umzug innerhalb der Gemeinde melden Sie online.",
+  "summary": "Zuzug, Wegzug oder Umzug innerhalb der Gemeinde melden Sie online oder am Schalter.",
+  "department": "einwohnerdienste",
+  "topics": [
+   "umzug"
+  ],
   "action": "external",
-  "action_url": "https://www.eumzug.swiss/",
-  "department": "einwohnerdienste",
-  "topics": [
-   "umzug"
-  ],
-  "keywords": "Adressänderung, neue Adresse",
-  "top_position": 1
- },
- {
-  "title": "Wohnsitz bestätigen lassen",
-  "summary": "Die Bescheinigung zeigt, seit wann Sie hier wohnen.",
-  "requirements": "Pass oder ID",
-  "cost": "20 Franken",
-  "duration": "Sofort am Schalter",
-  "action": "contact",
-  "department": "einwohnerdienste",
-  "topics": [
-   "ausweise",
-   "umzug"
-  ],
-  "keywords": "Wohnsitzbestätigung",
-  "top_position": 2
- },
- {
-  "title": "Baugesuch einreichen",
-  "summary": "Für Neubauten, Umbauten und viele kleinere Vorhaben brauchen Sie eine Bewilligung.",
-  "requirements": "Unterschriebenes Formular\nSituationsplan\nBaupläne",
-  "action": "contact",
-  "department": "bauverwaltung",
-  "topics": [
-   "bauen"
-  ],
-  "top_position": 3
+  "action_url": "https://example.org/umzug",
+  "button_label": "Umzug online melden",
+  "top_position": 1,
+  "keywords": "Adressänderung, neue Adresse, zügeln, anmelden, abmelden",
+  "routes": [
+   {
+    "kind": "online",
+    "note": "Sie melden sich am alten und am neuen Ort in einem Schritt.",
+    "cost": "Zuzug 20 Franken, sonst kostenlos",
+    "duration": "10 Minuten",
+    "requirements": "Angaben zur Krankenkasse\nMietvertrag oder Kaufvertrag als Foto oder PDF"
+   },
+   {
+    "kind": "counter",
+    "note": "Kommen Sie mit allen Personen vorbei, die einziehen und volljährig sind.",
+    "cost": "Zuzug 20 Franken, sonst kostenlos",
+    "duration": "15 Minuten",
+    "requirements": "Pass, ID oder Ausländerausweis\nKrankenkassenkarte\nMietvertrag oder Kaufvertrag"
+   }
+  ]
  },
  {
   "title": "Betreibungsauszug bestellen",
-  "summary": "Der Auszug zeigt, ob gegen Sie Betreibungen laufen.",
-  "action": "external",
-  "action_url": "https://example.org/betreibungsauszug",
-  "button_label": "Auszug online bestellen",
-  "department": "einwohnerdienste",
+  "summary": "Der Auszug zeigt, ob gegen Sie Betreibungen laufen. Vermieterinnen und Vermieter verlangen ihn oft.",
+  "department": "betreibungsamt",
   "topics": [
    "ausweise",
    "geld"
   ],
-  "keywords": "Betreibungsregister, Wohnungssuche",
-  "top_position": 4,
+  "action": "portal",
+  "action_url": "https://example.org/betreibungsauszug",
+  "button_label": "Auszug online bestellen",
+  "top_position": 2,
+  "keywords": "Betreibungsregister, Betreibungsregisterauszug, Wohnungssuche",
+  "slug": "betreibungsauszug",
   "routes": [
    {
     "kind": "online",
     "note": "Sie erhalten den Auszug als PDF.",
-    "cost": "15 Franken",
+    "cost": "18 Franken",
     "duration": "2 Arbeitstage"
    },
    {
     "kind": "counter",
     "note": "Sie nehmen den Auszug gleich mit.",
-    "requirements": "Pass oder ID",
     "cost": "17 Franken",
-    "duration": "Sofort"
+    "duration": "5 Minuten",
+    "requirements": "Pass oder ID"
    }
   ]
  },
  {
+  "title": "Wohnsitz bestätigen lassen",
+  "summary": "Die Bescheinigung zeigt, seit wann Sie in Musterwil wohnen.",
+  "department": "einwohnerdienste",
+  "topics": [
+   "ausweise",
+   "umzug"
+  ],
+  "action": "portal",
+  "action_url": "https://example.org/wohnsitz",
+  "top_position": 3,
+  "button_label": "Bescheinigung bestellen",
+  "keywords": "Wohnsitzbestätigung, Wohnsitzbescheinigung",
+  "routes": [
+   {
+    "kind": "online",
+    "note": "Sie erhalten die Bescheinigung per Post.",
+    "cost": "20 Franken",
+    "duration": "3 Arbeitstage"
+   },
+   {
+    "kind": "counter",
+    "note": "Sie nehmen die Bescheinigung gleich mit.",
+    "cost": "20 Franken",
+    "duration": "5 Minuten",
+    "requirements": "Pass oder ID"
+   }
+  ]
+ },
+ {
+  "title": "Steuererklärung ausfüllen",
+  "summary": "Sie füllen die Steuererklärung online aus und reichen sie elektronisch ein.",
+  "department": "steueramt",
+  "topics": [
+   "steuern"
+  ],
+  "action": "portal",
+  "action_url": "https://example.org/steuererklaerung",
+  "top_position": 4,
+  "button_label": "Steuererklärung öffnen",
+  "keywords": "Steuern, Formular",
+  "requirements": "Zugangscode aus dem Brief des Steueramts\nLohnausweis\nBelege für Abzüge",
+  "cost": "Kostenlos"
+ },
+ {
+  "title": "Frist für die Steuererklärung verlängern",
+  "summary": "Reicht die Zeit nicht, beantragen Sie online mehr Zeit.",
+  "department": "steueramt",
+  "topics": [
+   "steuern"
+  ],
+  "action": "portal",
+  "action_url": "https://example.org/frist",
+  "top_position": 5,
+  "button_label": "Mehr Zeit beantragen",
+  "keywords": "Fristverlängerung, Fristerstreckung",
+  "cost": "Kostenlos",
+  "duration": "Antwort sofort"
+ },
+ {
+  "title": "Baugesuch einreichen",
+  "summary": "Für Neubauten, Umbauten und viele kleinere Vorhaben brauchen Sie eine Bewilligung.",
+  "department": "bauverwaltung",
+  "topics": [
+   "bauen"
+  ],
+  "action": "portal",
+  "action_url": "https://example.org/baugesuch",
+  "top_position": 6,
+  "button_label": "Baugesuch eingeben",
+  "keywords": "Baubewilligung, bauen, Umbau, Wintergarten",
+  "requirements": "Situationsplan\nBaupläne im Massstab 1:100\nBeschrieb des Vorhabens",
+  "duration": "Rund drei Monate",
+  "description": "<p>Unsicher, ob Ihr Vorhaben eine Bewilligung braucht? Rufen Sie an, bevor Sie Pläne zeichnen lassen.</p>"
+ },
+ {
+  "title": "Parkkarte kaufen",
+  "summary": "Mit der Parkkarte parkieren Sie in der blauen Zone ohne Zeitlimite.",
+  "department": "einwohnerdienste",
+  "topics": [
+   "umzug",
+   "mobilitaet"
+  ],
+  "action": "external",
+  "action_url": "https://example.org/parkkarte",
+  "top_position": 7,
+  "button_label": "Parkkarte kaufen",
+  "keywords": "parkieren, blaue Zone, Auto, Anwohnerparkkarte",
+  "cost": "30 Franken pro Monat",
+  "duration": "Sofort gültig",
+  "requirements": "Kontrollschild des Autos"
+ },
+ {
+  "title": "Etwas verloren oder gefunden",
+  "summary": "Suchen Sie im Fundbüro nach verlorenen Sachen oder geben Sie Gefundenes ab.",
+  "department": "einwohnerdienste",
+  "topics": [
+   "sicherheit"
+  ],
+  "action": "external",
+  "action_url": "https://example.org/fundbuero",
+  "top_position": 8,
+  "button_label": "Im Fundbüro suchen",
+  "keywords": "Fundbüro, Schlüssel, Portemonnaie, verloren",
+  "slug": "fundbuero"
+ },
+ {
+  "title": "Identitätskarte bestellen",
+  "summary": "Die ID beantragen Sie persönlich am Schalter.",
+  "department": "einwohnerdienste",
+  "topics": [
+   "ausweise"
+  ],
+  "action": "contact",
+  "requirements": "Aktuelles Passfoto\nAlte ID oder Verlustanzeige\nBei Kindern: ein Elternteil mit Ausweis",
+  "cost": "Erwachsene 70 Franken, Kinder 35 Franken",
+  "duration": "Rund 10 Arbeitstage",
+  "keywords": "ID, Ausweis, Personalausweis"
+ },
+ {
+  "title": "Heimatausweis bestellen",
+  "summary": "Sie brauchen ihn, wenn Sie unter der Woche in einer anderen Gemeinde wohnen.",
+  "department": "einwohnerdienste",
+  "topics": [
+   "ausweise"
+  ],
+  "action": "portal",
+  "action_url": "https://example.org/heimatausweis",
+  "cost": "25 Franken",
+  "duration": "3 Arbeitstage",
+  "keywords": "Wochenaufenthalt, Zweitwohnsitz"
+ },
+ {
+  "title": "Hund anmelden",
+  "summary": "Melden Sie einen Hund an, der neu bei Ihnen lebt.",
+  "department": "einwohnerdienste",
+  "topics": [
+   "umzug"
+  ],
+  "action": "form",
+  "action_url": "https://example.org/hund",
+  "button_label": "Hund anmelden",
+  "cost": "120 Franken pro Jahr",
+  "requirements": "Nummer des Mikrochips\nHeimtierausweis",
+  "keywords": "Hundesteuer, Haustier"
+ },
+ {
+  "title": "Steuern in Raten bezahlen",
+  "summary": "Können Sie eine Rechnung nicht auf einmal bezahlen, vereinbaren wir Raten.",
+  "department": "steueramt",
+  "topics": [
+   "steuern",
+   "geld"
+  ],
+  "action": "portal",
+  "action_url": "https://example.org/raten",
+  "button_label": "Raten beantragen",
+  "cost": "Kostenlos, Verzugszins möglich",
+  "duration": "5 Arbeitstage",
+  "keywords": "Ratenzahlung, Abzahlung, Steuerschulden"
+ },
+ {
+  "title": "Steuern berechnen",
+  "summary": "Schätzen Sie, wie viel Steuern Sie in Musterwil bezahlen.",
+  "department": "steueramt",
+  "topics": [
+   "steuern",
+   "umzug"
+  ],
+  "action": "external",
+  "action_url": "https://example.org/steuerrechner",
+  "keywords": "Steuerfuss, Steuerrechner"
+ },
+ {
   "title": "Sozialhilfe beantragen",
   "summary": "Der Sozialdienst prüft mit Ihnen, welche Hilfe möglich ist.",
-  "action": "contact",
   "department": "sozialdienst",
   "topics": [
    "geld"
-  ]
+  ],
+  "action": "contact",
+  "keywords": "kein Geld, Unterstützung, Sozialamt",
+  "requirements": "Ausweis\nMietvertrag\nKontoauszüge der letzten drei Monate\nWenn vorhanden: Lohnabrechnungen",
+  "cost": "Kostenlos",
+  "description": "<p>Bringen Sie mit, was Sie haben. Fehlende Unterlagen klären wir gemeinsam.</p>"
+ },
+ {
+  "title": "Budgetberatung vereinbaren",
+  "summary": "Wir gehen mit Ihnen Einnahmen, Ausgaben und Schulden durch.",
+  "department": "sozialdienst",
+  "topics": [
+   "geld"
+  ],
+  "action": "contact",
+  "keywords": "Schuldenberatung, Schulden, Budget",
+  "cost": "Kostenlos",
+  "duration": "Termin innert einer Woche"
  },
  {
   "title": "Betreibung einleiten",
-  "summary": "Mit dem Betreibungsbegehren fordern Sie Geld ein.",
-  "action": "pdf",
-  "action_url": "https://example.org/betreibungsbegehren.pdf",
-  "department": "einwohnerdienste",
+  "summary": "Mit einem Betreibungsbegehren fordern Sie Geld ein, das Ihnen jemand schuldet.",
+  "department": "betreibungsamt",
   "topics": [
    "geld"
-  ]
+  ],
+  "action": "pdf",
+  "action_url": "https://example.org/betreibungsbegehren.pdf",
+  "keywords": "Betreibungsbegehren, Schuldner, Rechnung nicht bezahlt"
+ },
+ {
+  "title": "Betreibung fortsetzen",
+  "summary": "So geht es weiter, wenn nach dem Zahlungsbefehl nicht bezahlt wurde.",
+  "department": "betreibungsamt",
+  "topics": [
+   "geld"
+  ],
+  "action": "pdf",
+  "action_url": "https://example.org/fortsetzungsbegehren.pdf",
+  "keywords": "Fortsetzungsbegehren"
+ },
+ {
+  "title": "Kleine Bauvorhaben melden",
+  "summary": "Für Gartenhaus, Sitzplatz oder Zaun reicht oft eine Meldung.",
+  "department": "bauverwaltung",
+  "topics": [
+   "bauen"
+  ],
+  "action": "form",
+  "action_url": "https://example.org/kleinvorhaben",
+  "button_label": "Vorhaben melden",
+  "keywords": "Gartenhaus, Zaun, Sitzplatz, Meldeverfahren",
+  "duration": "Antwort innert 10 Arbeitstagen"
+ },
+ {
+  "title": "Ersatz einer Heizung melden",
+  "summary": "Melden Sie eine neue Heizung, bevor Sie sie einbauen lassen.",
+  "department": "bauverwaltung",
+  "topics": [
+   "bauen"
+  ],
+  "action": "pdf",
+  "action_url": "https://example.org/heizung.pdf",
+  "keywords": "Wärmepumpe, Ölheizung, Feuerungsanlage"
+ },
+ {
+  "title": "Strasse oder Trottoir benützen",
+  "summary": "Für Gerüst, Mulde oder Fest auf öffentlichem Grund brauchen Sie eine Bewilligung.",
+  "department": "bauverwaltung",
+  "topics": [
+   "bauen",
+   "mobilitaet"
+  ],
+  "action": "form",
+  "action_url": "https://example.org/strasse",
+  "button_label": "Bewilligung beantragen",
+  "keywords": "Gerüst, Mulde, Strassenfest, Umzugswagen",
+  "cost": "Ab 40 Franken",
+  "duration": "5 Arbeitstage"
+ },
+ {
+  "title": "Kind für den Kindergarten anmelden",
+  "summary": "Kinder, die bis Ende Juli vier Jahre alt werden, beginnen im August.",
+  "department": "schulverwaltung",
+  "topics": [
+   "familie"
+  ],
+  "action": "form",
+  "action_url": "https://example.org/kindergarten",
+  "button_label": "Kind anmelden",
+  "keywords": "Einschulung, Schule, Kindergarten",
+  "requirements": "Geburtsschein oder Familienausweis\nImpfausweis",
+  "cost": "Kostenlos"
+ },
+ {
+  "title": "Mittagstisch und Betreuung buchen",
+  "summary": "Ihr Kind isst in der Schule oder wird vor und nach dem Unterricht betreut.",
+  "department": "schulverwaltung",
+  "topics": [
+   "familie"
+  ],
+  "action": "external",
+  "action_url": "https://example.org/betreuung",
+  "button_label": "Betreuung buchen",
+  "keywords": "Tagesstruktur, Hort, Mittagessen, Kinderbetreuung",
+  "cost": "Je nach Einkommen 8 bis 28 Franken pro Mittag"
+ },
+ {
+  "title": "Geburt eines Kindes",
+  "summary": "Das Spital meldet die Geburt. Wir erklären, was danach kommt.",
+  "department": "einwohnerdienste",
+  "topics": [
+   "familie"
+  ],
+  "action": "contact",
+  "keywords": "Baby, Schwangerschaft, Geburtsurkunde",
+  "description": "<p>Nach der Geburt erhalten Sie Post von uns: mit Angaben zu Krankenkasse, Familienzulagen und Mütter- und Väterberatung.</p>"
+ },
+ {
+  "title": "Heiraten in Musterwil",
+  "summary": "Reservieren Sie einen Termin im Trauzimmer oder in der alten Mühle.",
+  "department": "einwohnerdienste",
+  "topics": [
+   "familie"
+  ],
+  "action": "contact",
+  "keywords": "Hochzeit, Trauung, Ehe",
+  "requirements": "Pass oder ID von beiden\nBescheinigung über den Wohnsitz",
+  "cost": "Trauzimmer kostenlos, alte Mühle 250 Franken"
  },
  {
   "title": "Todesfall melden",
-  "summary": "Rufen Sie uns an. Wir helfen Ihnen bei den nächsten Schritten.",
-  "action": "contact",
-  "department": "einwohnerdienste",
+  "summary": "Rufen Sie uns an. Wir besprechen mit Ihnen die nächsten Schritte.",
+  "department": "bestattungsamt",
   "topics": [
    "todesfall"
   ],
-  "keywords": "gestorben"
+  "action": "contact",
+  "keywords": "gestorben, verstorben, Beerdigung",
+  "requirements": "Ärztliche Todesbescheinigung\nAusweis der verstorbenen Person\nWenn vorhanden: Familienausweis"
+ },
+ {
+  "title": "Bestattungswünsche festhalten",
+  "summary": "Schreiben Sie auf, wie Sie bestattet werden möchten, und hinterlegen Sie es bei uns.",
+  "department": "bestattungsamt",
+  "topics": [
+   "todesfall"
+  ],
+  "action": "pdf",
+  "action_url": "https://example.org/bestattungswuensche.pdf",
+  "cost": "Kostenlos",
+  "keywords": "Vorsorge, Beerdigung, Grab"
+ },
+ {
+  "title": "Todesurkunde bestellen",
+  "summary": "Banken, Versicherungen und Behörden verlangen oft eine Urkunde.",
+  "department": "bestattungsamt",
+  "topics": [
+   "todesfall"
+  ],
+  "action": "portal",
+  "action_url": "https://example.org/todesurkunde",
+  "cost": "30 Franken",
+  "duration": "5 Arbeitstage",
+  "keywords": "Todesschein"
+ },
+ {
+  "title": "Schaden an Strasse oder Beleuchtung melden",
+  "summary": "Melden Sie Schlaglöcher, defekte Lampen und verschmutzte Plätze.",
+  "department": "werkhof",
+  "topics": [
+   "sicherheit",
+   "mobilitaet"
+  ],
+  "action": "form",
+  "action_url": "https://example.org/schaden",
+  "button_label": "Schaden melden",
+  "keywords": "Schlagloch, Lampe, Strassenlampe, Abfall, Graffiti"
+ },
+ {
+  "title": "Raum oder Turnhalle mieten",
+  "summary": "Mehrzweckhalle, Turnhalle und Sitzungszimmer für Vereine und Private.",
+  "department": "gemeindekanzlei",
+  "topics": [
+   "freizeit"
+  ],
+  "action": "external",
+  "action_url": "https://example.org/raeume",
+  "button_label": "Freie Räume ansehen",
+  "keywords": "Saal, Fest, Geburtstag, Verein, Turnhalle",
+  "cost": "Ab 60 Franken, für Vereine aus dem Dorf kostenlos"
+ },
+ {
+  "title": "Bibliotheksabo lösen",
+  "summary": "Mit dem Abo leihen Sie Bücher, Spiele und Filme aus.",
+  "department": "bibliothek",
+  "topics": [
+   "freizeit"
+  ],
+  "action": "form",
+  "action_url": "https://example.org/bibliothek",
+  "button_label": "Abo lösen",
+  "cost": "Erwachsene 30 Franken pro Jahr, bis 18 Jahre kostenlos",
+  "keywords": "Bücher, lesen, Bibliothek"
+ },
+ {
+  "title": "Bei der Feuerwehr mitmachen",
+  "summary": "Wir suchen Frauen und Männer ab 18 Jahren. Vorkenntnisse brauchen Sie keine.",
+  "department": "gemeindekanzlei",
+  "topics": [
+   "sicherheit",
+   "freizeit"
+  ],
+  "action": "form",
+  "action_url": "https://example.org/feuerwehr",
+  "button_label": "Interesse melden",
+  "keywords": "Feuerwehr, freiwillig"
  }
 ]

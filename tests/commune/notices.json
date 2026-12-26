@@ -1,0 +1,41 @@
+[
+ {
+  "kind": "baugesuch",
+  "title": "Neubau Velounterstand",
+  "applicant": "Beispiel Immobilien AG, Musterstrasse 1, Musterwil",
+  "location": "Beispielweg 4, Parzelle 0001",
+  "display_place": "Gemeindehaus, Planung und Bau",
+  "published_on": -12,
+  "contains_personal_data": true,
+  "public_until": 48,
+  "body": "<p>Einwendungen sind während der Auflagefrist schriftlich und mit Antrag und Begründung beim Gemeinderat einzureichen.</p>"
+ },
+ {
+  "kind": "baugesuch",
+  "title": "Wärmepumpe, Aussenaufstellung",
+  "applicant": "Familie Beispiel, Beispielweg 9, Musterwil",
+  "location": "Beispielweg 9, Parzelle 0002",
+  "display_place": "Gemeindehaus, Planung und Bau",
+  "published_on": -4,
+  "contains_personal_data": true,
+  "public_until": 56,
+  "body": "<p>Einwendungen sind während der Auflagefrist schriftlich und mit Antrag und Begründung beim Gemeinderat einzureichen.</p>"
+ },
+ {
+  "kind": "verkehr",
+  "title": "Tempo 30 im Beispielquartier",
+  "location": "Beispielquartier",
+  "published_on": -6,
+  "deadline": 24,
+  "contains_personal_data": false,
+  "body": "<p>Der Gemeinderat hat im Beispielquartier Tempo 30 verfügt. Gegen die Verfügung kann innert 30 Tagen Einsprache erhoben werden.</p>"
+ },
+ {
+  "kind": "beschluss",
+  "title": "Beschlüsse der Beispielsitzung",
+  "published_on": -10,
+  "deadline": 20,
+  "contains_personal_data": false,
+  "body": "<p>Die Beschlüsse unterstehen dem fakultativen Referendum.</p>"
+ }
+]

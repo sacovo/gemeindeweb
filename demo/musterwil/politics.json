@@ -2,20 +2,153 @@
  "sessions": [
   {
    "title": "Gemeindeversammlung",
-   "date": 40,
+   "date": "38 mi",
+   "time": "20:00",
+   "location": "Mehrzweckhalle"
+  },
+  {
+   "title": "Informationsabend zur Mehrzweckhalle",
+   "date": "17 do",
+   "time": "19:30",
+   "location": "Aula Schulhaus"
+  },
+  {
+   "title": "Gemeindeversammlung",
+   "date": "200 mi",
+   "time": "20:00",
+   "location": "Mehrzweckhalle"
+  },
+  {
+   "title": "Gemeindeversammlung",
+   "date": "-150 mi",
    "time": "20:00",
    "location": "Mehrzweckhalle"
   }
  ],
  "business": [
   {
-   "number": "1",
-   "title": "Budget",
+   "number": "108",
+   "title": "Budget und Steuerfuss",
    "kind": "Antrag",
-   "date": -5,
-   "summary": "<p>Der Gemeinderat beantragt, das Budget zu genehmigen.</p>",
+   "date": "-9 mo",
+   "summary": "<p>Der Gemeinderat beantragt, das Budget zu genehmigen und den Steuerfuss unverändert zu lassen. Geplant ist ein kleiner Überschuss.</p>",
    "sessions": [
-    40
+    "38 mi"
+   ],
+   "documents": [
+    {
+     "title": "Budget im Überblick (PDF)",
+     "url": "https://example.org/budget-kurz.pdf"
+    },
+    {
+     "title": "Budget mit allen Konten (PDF)",
+     "url": "https://example.org/budget.pdf"
+    }
+   ]
+  },
+  {
+   "number": "107",
+   "title": "Sanierung der Mehrzweckhalle",
+   "kind": "Kredit",
+   "date": "-9 mo",
+   "summary": "<p>Dach und Heizung sind über 40 Jahre alt. Der Gemeinderat beantragt 1,85 Millionen Franken für die Sanierung und eine Solaranlage.</p>",
+   "sessions": [
+    "38 mi"
+   ],
+   "documents": [
+    {
+     "title": "Bericht zur Sanierung (PDF)",
+     "url": "https://example.org/halle.pdf"
+    }
+   ]
+  },
+  {
+   "number": "106",
+   "title": "Tempo 30 auf der Schulgasse",
+   "kind": "Antrag",
+   "date": "-16 mo",
+   "summary": "<p>Eltern haben mit 212 Unterschriften mehr Sicherheit auf dem Schulweg verlangt. Der Gemeinderat beantragt Tempo 30 und zwei neue Fussgängerstreifen.</p>",
+   "sessions": [
+    "38 mi"
+   ],
+   "documents": [
+    {
+     "title": "Bericht zur Verkehrssicherheit (PDF)",
+     "url": "https://example.org/schulgasse.pdf"
+    }
+   ]
+  },
+  {
+   "number": "105",
+   "title": "Neue Website der Gemeinde",
+   "kind": "Kredit",
+   "date": "-23 mo",
+   "summary": "<p>Die heutige Website ist auf dem Handy schwer zu bedienen. Der Gemeinderat beantragt, sie mit freier Software zu erneuern, die auch andere Gemeinden nutzen können.</p>",
+   "sessions": [
+    "38 mi"
+   ],
+   "documents": [
+    {
+     "title": "Antrag und Kostenvergleich (PDF)",
+     "url": "https://example.org/website.pdf"
+    }
+   ]
+  },
+  {
+   "number": "104",
+   "title": "Mehr Schatten auf dem Dorfplatz",
+   "kind": "Anfrage",
+   "date": "-40 mo",
+   "summary": "<p>Eine Einwohnerin fragt, ob auf dem Dorfplatz Bäume gepflanzt werden können. Der Gemeinderat prüft drei Standorte.</p>",
+   "sessions": [],
+   "documents": []
+  },
+  {
+   "number": "103",
+   "title": "Jahresrechnung",
+   "kind": "Antrag",
+   "date": "-190 mo",
+   "summary": "<p>Die Rechnung schliesst mit einem Überschuss von 214'000 Franken ab. Die Versammlung hat sie genehmigt.</p>",
+   "sessions": [
+    "-150 mi"
+   ],
+   "documents": [
+    {
+     "title": "Jahresrechnung (PDF)",
+     "url": "https://example.org/rechnung.pdf"
+    }
+   ]
+  },
+  {
+   "number": "102",
+   "title": "Wärmeverbund Mühlequartier",
+   "kind": "Kredit",
+   "date": "-190 mo",
+   "summary": "<p>Zwölf Häuser sollen gemeinsam mit Holz aus dem Gemeindewald geheizt werden. Die Versammlung hat dem Kredit zugestimmt.</p>",
+   "sessions": [
+    "-150 mi"
+   ],
+   "documents": [
+    {
+     "title": "Projektbeschrieb (PDF)",
+     "url": "https://example.org/waerme.pdf"
+    }
+   ]
+  },
+  {
+   "number": "101",
+   "title": "Protokoll der letzten Versammlung",
+   "kind": "Protokoll",
+   "date": "-150 mi",
+   "summary": "<p>Alle Beschlüsse der letzten Gemeindeversammlung im Wortlaut.</p>",
+   "sessions": [
+    "-150 mi"
+   ],
+   "documents": [
+    {
+     "title": "Protokoll (PDF)",
+     "url": "https://example.org/protokoll.pdf"
+    }
    ]
   }
  ]

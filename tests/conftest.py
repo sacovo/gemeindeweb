@@ -14,4 +14,9 @@ def _settings(settings):
 
 @pytest.fixture
 def commune(db):
-    call_command("load_commune", "demo/musterwil", verbosity=0)
+    call_command("load_commune", "tests/commune", verbosity=0)
+
+
+@pytest.fixture
+def demo(db):
+    call_command("load_commune", "demo/musterwil", reset=True, verbosity=0)

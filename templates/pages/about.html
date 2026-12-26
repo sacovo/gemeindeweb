@@ -1,6 +1,10 @@
-{% extends "base.html" %}{% block title %}Über den Prototyp{% endblock %}
-{% block h1 %}Über diesen Prototyp{% endblock %}
+{% extends "base.html" %}{% block title %}Über {% if site.original_url %}den Prototyp{% else %}diese Demo{% endif %}{% endblock %}
+{% block h1 %}Über {% if site.original_url %}diesen Prototyp{% else %}diese Demo{% endif %}{% endblock %}
 {% block content %}<div class="prose"><p class="lead">So könnte eine Gemeindewebsite aussehen, die mit freier Software gebaut ist.</p>
-<p>Diese Seite gehört nicht zur Gemeinde und wurde nicht von ihr beauftragt. Verbindlich ist nur die offizielle Website{% if site.original_url %}: <a href="{{ site.original_url }}">{{ site.original_url }}</a>{% endif %}.</p>
-<ul><li>Dienstleistungen, Sammeltage, Sitzungen und Geschäfte beruhen auf öffentlichen Angaben. Sie können veraltet oder unvollständig sein.</li><li>Alle amtlichen Mitteilungen sind erfunden.</li><li>Namen von Mitarbeitenden wurden weggelassen.</li></ul>
-<p>Der Code steht unter der Open-Source-Lizenz EUPL 1.2. Jede Gemeinde kann ihn nutzen, und jede Firma kann ihn betreiben und betreuen.</p></div>{% endblock %}
+{% if site.original_url %}<p>Diese Seite gehört nicht zur Gemeinde und wurde nicht von ihr beauftragt. Verbindlich ist nur die offizielle Website: <a href="{{ site.original_url }}">{{ site.original_url }}</a>.</p>
+<p>Alle amtlichen Mitteilungen sind erfunden. Die übrigen Angaben können veraltet oder unvollständig sein.</p>
+{% else %}<p>{{ site.name }} gibt es nicht. Personen, Preise, Termine und Mitteilungen sind erfunden, auch wenn sie echt aussehen. Verwenden Sie nichts davon als Auskunft. Jede Nacht wird die Demo neu geladen.</p>
+<h2 id="ende">Warum führt ein Knopf hierher?</h2><p>In einer echten Gemeinde geht es an dieser Stelle weiter zum Portal des Kantons, zu einem Formular oder zu einem Dokument. Die Demo hat keine solchen Anschlüsse.</p>{% endif %}
+<h2>Wie ist das entstanden?</h2><p>In rund zwei Stunden Arbeit von KI-Agenten und etwa 15 Minuten eines Menschen, am 26. Dezember 2026. Der Mensch hat Ziele gesetzt und entschieden, die Agenten haben recherchiert, programmiert, gestaltet und geprüft.</p>
+<h2>Was fehlt noch?</h2><p>Für den echten Einsatz braucht es unter anderem eine Anmeldung mit zweitem Faktor, die Freigabe durch eine zweite Person, signierte Publikationen, Online-Formulare und Tests mit Menschen, die auf Barrierefreiheit angewiesen sind.</p>
+<h2>Selber nutzen</h2><p>Der <a href="{{ source_url }}">Code ist öffentlich</a> und steht unter der Lizenz EUPL 1.2. Jede Gemeinde kann ihn nutzen, und jede Firma kann ihn betreiben und betreuen.</p></div>{% endblock %}

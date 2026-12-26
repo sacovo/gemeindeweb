@@ -2,7 +2,7 @@
 {% block crumbs %}<p class="crumbs"><a href="{% url 'services' %}">Dienstleistungen</a>{% if topic %} / <a href="{{ topic.get_absolute_url }}">{{ topic }}</a>{% endif %}</p>{% endblock %}
 {% block h1 %}{{ service }}{% endblock %}
 {% block band %}{% if service.summary %}<p class="lead">{{ service.summary }}</p>{% endif %}
-<div class="action">{% if service.button %}<a class="button" href="{{ service.action_url }}">{{ service.button }}</a><p>{% if service.action == "pdf" %}Von{% else %}Weiter auf{% endif %} {{ service.action_url|host }}{% if service.action_cost %}<br>Kosten: {{ service.action_cost }}{% endif %}</p>
+<div class="action">{% if service.button %}<a class="button" href="{{ service.action_url|target }}">{{ service.button }}</a><p>{% if service.action == "pdf" %}Von{% else %}Weiter auf{% endif %} {{ service.action_url|host }}{% if service.action_cost %}<br>Kosten: {{ service.action_cost }}{% endif %}</p>
 {% elif service.by_phone %}{% firstof service.department.phone site.phone as phone %}<a class="button" href="{{ phone|tel }}">{{ phone }} anrufen</a>{% if service.department %}<p>{{ service.department }}</p>{% endif %}
 {% else %}<p><strong>Persönlich am Schalter</strong></p><p class="opening{% if opening.open %} yes{% endif %}">{{ opening.text }}</p>{% endif %}</div>{% endblock %}
 {% block content %}{% with routes=service.routes.all %}<div class="with-aside{% if not routes and not service.requirement_list and not service.details and not service.duration %} bare{% endif %}"><div class="body">
