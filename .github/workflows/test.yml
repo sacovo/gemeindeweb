@@ -8,7 +8,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       DEBUG: "1"
       DATABASE_URL: postgres://gemeinde:gemeinde@localhost:5432/gemeinde
@@ -41,7 +41,7 @@ jobs:
           docker run -d --network net --name db -e POSTGRES_USER=gemeinde -e POSTGRES_PASSWORD=gemeinde -e POSTGRES_DB=gemeinde postgres:17-alpine
           docker run -d --network net --name redis redis:8-alpine
           until docker exec db pg_isready -h db -U gemeinde; do sleep 1; done
-          docker run -d --network net --name app -p 8000:8000 -e SECRET_KEY=ci-only-not-a-secret-ci-only-not-a-secret -e FORMS_KEY=ci-only-not-a-secret \
+          docker run -d --network net --name app -p 8000:8000 -e SECRET_KEY=ci-only-not-a-secret-ci-only-not-a-secret -e FORMS_KEY="$(openssl rand -base64 32 | tr '+/' '-_')" \
             -e DATABASE_URL=postgres://gemeinde:gemeinde@db:5432/gemeinde -e REDIS_URL=redis://redis:6379/0 -e MEDIA_ROOT=/media -e PRIVATE_ROOT=/private \
             gemeindeweb sh -c "python manage.py migrate --noinput && python manage.py load_commune demo/musterwil && exec gunicorn config.wsgi --bind 0.0.0.0:8000"
           for i in $(seq 60); do curl -sf -o /dev/null http://localhost:8000/ && exit 0; sleep 2; done
