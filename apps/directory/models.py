@@ -33,5 +33,5 @@ class Department(models.Model):
             "title": self.name,
             "summary": self.phone,
             "body": self.description,
-            "boost": 0.15,
+            "boost": 0.5,
         }

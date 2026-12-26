@@ -1,3 +1,11 @@
-{% extends "base.html" %}{% block title %}{{ topic }}{% endblock %}
-{% block content %}<p class="crumbs"><a href="{% url 'services' %}">Dienstleistungen</a></p><h1>{{ topic }}</h1>
-{% if topic.intro %}<p class="lead">{{ topic.intro }}</p>{% endif %}{% include "services/_list.html" %}{% endblock %}
+{% extends "base.html" %}{% load ui %}{% block title %}{{ topic }}{% endblock %}{% block description %}{{ topic.intro }}{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'services' %}">Dienstleistungen</a></p>{% endblock %}
+{% block h1 %}{{ topic }}{% endblock %}
+{% block band %}{% if topic.intro %}<p class="lead">{{ topic.intro }}</p>{% endif %}{% endblock %}
+{% block content %}<div class="with-aside"><div>
+{% if steps %}<section class="first" aria-labelledby="zuerst"><h2 id="zuerst">Zuerst</h2>
+<ul>{% for s in steps %}<li><h3>{{ s.title }}</h3>{% if s.text %}<p>{{ s.text }}</p>{% endif %}
+{% if s.service or s.phone or s.department.phone %}<p class="actions">{% if s.phone %}<a href="{{ s.phone|tel }}">{{ s.phone }} anrufen</a>{% endif %}{% if s.service.is_published %}<a href="{{ s.service.get_absolute_url }}?thema={{ topic.slug }}">{{ s.service }}</a>{% endif %}{% if s.department.phone %}<span>{{ s.department }}: <a href="{{ s.department.phone|tel }}">{{ s.department.phone }}</a></span>{% endif %}</p>{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+{% for g in groups %}<section><h2>{{ g.name }}</h2>{% include "services/_list.html" with services=g.shown %}</section>{% endfor %}
+{% if rest %}<section>{% if groups %}<h2>Weitere Dienstleistungen</h2>{% elif steps %}<h2>Dienstleistungen</h2>{% else %}<h2 class="vh">Dienstleistungen</h2>{% endif %}{% include "services/_list.html" with services=rest %}</section>{% endif %}
+</div>{% include "_contact.html" with department=topic.department %}</div>{% endblock %}

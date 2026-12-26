@@ -15,7 +15,8 @@ def article(request, pk):
 
 def events(request):
     page = Paginator(Event.objects.starting(), 25).get_page(request.GET.get("seite"))
-    return render(request, "news/events.html", {"page": page, "running": Event.objects.running()})
+    context = {"page": page, "rows": [e.agenda_row for e in page], "running": Event.objects.running()}
+    return render(request, "news/events.html", context)
 
 
 def event(request, pk):

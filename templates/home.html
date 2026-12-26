@@ -4,10 +4,7 @@
 {% block main %}
 <section class="hero"><div class="wrap">
 <h1>Was möchten Sie erledigen?</h1>
-<div class="searchbox"><form action="{% url 'search' %}" role="search">
-<label class="vh" for="q">Suche</label>
-<input id="q" name="q" type="search" autocomplete="off" placeholder="z. B. Umzug" hx-get="{% url 'search' %}" hx-trigger="input changed delay:250ms" hx-target="#suchvorschlaege" hx-sync="this:replace">
-<button>Suchen</button></form><div id="suchvorschlaege" aria-live="polite"></div></div>
+{% include "_searchbox.html" with placeholder="z. B. Umzug" %}
 <h2 class="vh">Häufig gebraucht</h2>
 <ul class="tasks">{% for s in top_services %}<li><a href="{{ s.get_absolute_url }}">{{ s.title }}</a></li>{% endfor %}
 <li><a href="{% url 'waste' %}">Abfuhrdaten nachschauen</a></li>
@@ -15,11 +12,11 @@
 </div></section>
 <div class="wrap cols">
 <section aria-labelledby="ansteht"><h2 id="ansteht">Was ansteht</h2>
-<ol class="agenda">{% for i in agenda %}<li>{{ i.date|dateblock }}<div><p class="kind">{{ i.kind }}</p><a href="{{ i.url }}">{{ i.title }}</a>{% if i.meta %}<p class="muted">{{ i.meta }}</p>{% endif %}</div></li>{% empty %}<li>Im Moment nichts.</li>{% endfor %}</ol>
-<p><a href="{% url 'waste' %}">Alle Sammeltage</a> · <a href="{% url 'events' %}">Alle Veranstaltungen</a> · <a href="{% url 'notices' %}">Alle Fristen</a></p></section>
-<section aria-labelledby="neu"><h2 id="neu">Aktuelles</h2>
-<ul class="list">{% for a in articles %}<li><a href="{{ a.get_absolute_url }}">{{ a.title }}</a><p class="muted">{{ a.published_on|date:"j. F Y" }}</p></li>{% endfor %}</ul>
-<p><a href="{% url 'articles' %}">Alle Neuigkeiten</a></p>
-<h2>Themen</h2>
+{% agenda agenda kinds=True %}
+<ul class="more"><li><a href="{% url 'waste' %}">Alle Sammeltage</a></li><li><a href="{% url 'events' %}">Alle Veranstaltungen</a></li><li><a href="{% url 'notices' %}">Alle Fristen</a></li></ul></section>
+<div><section aria-labelledby="themen"><h2 id="themen">Themen</h2>
 <ul class="plain">{% for t in topics %}<li><a href="{{ t.get_absolute_url }}">{{ t.name }}</a></li>{% endfor %}</ul></section>
+<section aria-labelledby="neu"><h2 id="neu">Aktuelles</h2>
+<ul class="list">{% for a in articles %}<li><p class="meta">{{ a.published_on|date:"j. F Y" }}</p><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></li>{% endfor %}</ul>
+<p><a href="{% url 'articles' %}">Alle Neuigkeiten</a></p></section></div>
 </div>{% endblock %}

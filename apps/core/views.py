@@ -33,41 +33,17 @@ def next_collection(zone):
 
 def agenda(zone, limit=7):
     """What is coming up, across all departments, in one list."""
-    today = timezone.localdate()
-    items = []
     collection = next_collection(zone)
-    if collection:
-        items.append(collection)
-    for n in Notice.objects.public().filter(deadline__gte=today).order_by("deadline")[:3]:
-        items.append(
-            {
-                "date": n.deadline,
-                "kind": "Frist",
-                "title": n.title,
-                "meta": f"{n.get_kind_display()}, Frist läuft ab",
-                "url": n.get_absolute_url(),
-            }
-        )
-    for s in Session.objects.upcoming()[:1]:
-        items.append(
-            {
-                "date": timezone.localdate(s.starts_at),
-                "kind": "Politik",
-                "title": s.title,
-                "meta": f"{timezone.localtime(s.starts_at):%H.%M} Uhr, {s.location}".rstrip(", "),
-                "url": s.get_absolute_url(),
-            }
-        )
-    for e in Event.objects.starting()[:3]:
-        items.append(
-            {
-                "date": e.starts_on,
-                "kind": "Veranstaltung",
-                "title": e.title,
-                "meta": e.location,
-                "url": e.get_absolute_url(),
-            }
-        )
+    deadlines = Notice.objects.public().filter(deadline__gte=timezone.localdate()).order_by("deadline")[:3]
+    items = [
+        *([collection] if collection else []),
+        *(
+            {**n.agenda_row, "kind": "Frist", "meta": f"{n.get_kind_display()}, {n.time_left.replace('Noch', 'noch')}"}
+            for n in deadlines
+        ),
+        *(s.agenda_row for s in Session.objects.upcoming()[:1]),
+        *(e.agenda_row for e in Event.objects.starting()[:3]),
+    ]
     return sorted(items, key=lambda i: i["date"])[:limit]
 
 
@@ -78,10 +54,10 @@ def home(request):
         "home.html",
         {
             "is_home": True,
-            "top_services": Service.objects.published().filter(top_position__isnull=False).order_by("top_position")[:8],
+            "top_services": Service.objects.top()[:8],
             "agenda": agenda(zone),
             "zone": zone,
-            "topics": Topic.objects.all(),
+            "topics": Topic.objects.in_use(),
             "articles": Article.objects.published()[:4],
         },
     )
@@ -89,11 +65,13 @@ def home(request):
 
 def living(request):
     zone = current_zone(request)
-    return render(
-        request,
-        "living.html",
-        {"collection": next_collection(zone), "zone": zone, "events": Event.objects.starting()[:8]},
-    )
+    collection = next_collection(zone)
+    context = {
+        "collection_rows": [collection] if collection else [],
+        "zone": zone,
+        "events": [e.agenda_row for e in Event.objects.starting()[:8]],
+    }
+    return render(request, "living.html", context)
 
 
 def theme(request):

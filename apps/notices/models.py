@@ -85,6 +85,33 @@ class Notice(models.Model):
     def days_left(self):
         return (self.deadline - timezone.localdate()).days if self.deadline else None
 
+    @property
+    def time_left(self):
+        days = self.days_left
+        if days is None:
+            return ""
+        if days < 0:
+            return "Frist abgelaufen"
+        return {0: "Frist endet heute", 1: "Noch 1 Tag"}.get(days, f"Noch {days} Tage")
+
+    @property
+    def takes_objections(self):
+        return self.kind == self.Kind.BUILDING and self.days_left is not None and self.days_left >= 0
+
+    @property
+    def deadline_label(self):
+        return "Einwendungen bis" if self.kind == self.Kind.BUILDING else "Frist bis"
+
+    @property
+    def agenda_row(self):
+        return {
+            "date": self.deadline,
+            "kind": self.get_kind_display(),
+            "title": self.title,
+            "meta": self.time_left,
+            "url": self.get_absolute_url(),
+        }
+
     def search_document(self):
         if not type(self).objects.public().filter(pk=self.pk).exists():
             return None

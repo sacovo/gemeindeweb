@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% block title %}Barrierefreiheit{% endblock %}
-{% block content %}<h1>Barrierefreiheit</h1><div class="prose"><p class="lead">Alle sollen diese Website nutzen können. Ziel ist der Standard WCAG 2.2, Stufe AA.</p>
+{% block h1 %}Barrierefreiheit{% endblock %}
+{% block content %}<div class="prose"><p class="lead">Alle sollen diese Website nutzen können. Ziel ist der Standard WCAG 2.2, Stufe AA.</p>
 <p>Die Seiten werden automatisch geprüft. Tests mit Screenreadern und mit betroffenen Menschen stehen noch aus, ebenso eine unabhängige Prüfung.</p>
 <h2>Bekannte Lücken</h2><ul><li>Verlinkte PDF-Dokumente stammen von anderen Websites und sind oft nicht barrierefrei.</li><li>Inhalte in Leichter Sprache und Gebärdensprache fehlen.</li></ul>
 <h2>Etwas funktioniert nicht?</h2><p>Schreiben Sie uns, welche Seite betroffen ist und welches Hilfsmittel Sie nutzen.{% if site.is_prototype %} Beim Prototyp ist das die Person, von der Sie den Zugang haben.{% else %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</p></div>{% endblock %}

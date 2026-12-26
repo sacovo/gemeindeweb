@@ -1,0 +1,4 @@
+<div class="cols even">{% if top_services %}<section aria-labelledby="oft"><h2 id="oft">Häufig gebraucht</h2>
+<ul class="list">{% for s in top_services %}<li><a href="{{ s.get_absolute_url }}">{{ s.title }}</a></li>{% endfor %}<li><a href="{% url 'waste' %}">Abfuhrdaten nachschauen</a></li></ul></section>{% endif %}
+{% if topics %}<section aria-labelledby="themen"><h2 id="themen">Themen</h2>
+<ul class="list">{% for t in topics %}<li><a href="{{ t.get_absolute_url }}">{{ t.name }}</a>{% if t.intro %}<p class="meta">{{ t.intro }}</p>{% endif %}</li>{% endfor %}</ul></section>{% endif %}</div>

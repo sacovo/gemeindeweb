@@ -25,9 +25,11 @@ class HoursInline(TabularInline):
 @admin.register(SiteConfig)
 class SiteConfigAdmin(ModelAdmin):
     inlines = [HoursInline]
+    autocomplete_fields = ["building_department"]
     fieldsets = [
         (None, {"fields": ["name", "full_name", "tagline", "accent", "council_name"]}),
         ("Kontakt", {"fields": ["address", "city", "phone", "email"]}),
+        ("Baugesuche", {"fields": ["objection_authority", "building_department"]}),
         ("Links", {"fields": ["portal_url", "original_url"]}),
         ("Betrieb", {"fields": ["emergency_message", "is_prototype"]}),
     ]

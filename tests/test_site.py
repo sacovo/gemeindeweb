@@ -8,7 +8,7 @@ from django.test import Client
 from apps.core.models import LegacyRedirect, SiteConfig
 from apps.news.models import Article
 from apps.search.engine import indexed_models, search
-from apps.services.models import Service
+from apps.services.models import Service, Topic
 
 pytestmark = pytest.mark.django_db
 
@@ -57,6 +57,8 @@ def test_every_page_works(client, commune):
         ("Baugesuhc", "Baugesuch einreichen"),
         ("WOHNSITZBESTÄTIGUNG", "Wohnsitz bestätigen lassen"),
         ("müll", "Kehricht"),
+        ("beerdigung", "Todesfall"),
+        ("kein geld", "Geldsorgen"),
     ],
 )
 def test_search_finds_everyday_words(commune, query, expected):
@@ -121,12 +123,33 @@ def test_admin_opens(admin_client, commune):
         "",
         "services/service/",
         "services/service/add/",
+        "services/topic/add/",
         "waste/schedule/",
         "notices/notice/add/",
         "politics/business/",
         "core/siteconfig/1/change/",
     ):
         assert admin_client.get(f"/admin/{path}").status_code == 200, path
+
+
+def test_editors_can_change_steps_and_groups(admin_client, commune):
+    topic = Topic.objects.get(slug="geld")
+    url = f"/admin/services/topic/{topic.pk}/change/"
+    form = admin_client.get(url).context["adminform"].form
+    data = {k: v if v is not None else "" for k, v in form.initial.items()}
+    step, groups = topic.steps.get(), list(topic.groups.all())
+    data |= {"steps-TOTAL_FORMS": 1, "steps-INITIAL_FORMS": 1, "groups-TOTAL_FORMS": 3, "groups-INITIAL_FORMS": 3}
+    data |= {
+        "steps-0-id": step.pk,
+        "steps-0-topic": topic.pk,
+        "steps-0-title": "Rufen Sie uns an",
+        "steps-0-position": 0,
+    }
+    for i, group in enumerate(groups):
+        data |= {f"groups-{i}-id": group.pk, f"groups-{i}-topic": topic.pk, f"groups-{i}-name": group.name}
+        data |= {f"groups-{i}-position": i, f"groups-{i}-services": [s.pk for s in group.services.all()]}
+    assert admin_client.post(url, data).status_code == 302
+    assert "Rufen Sie uns an" in admin_client.get(topic.get_absolute_url()).content.decode()
 
 
 def test_endless_series_does_not_block_the_home_page(client, commune):
@@ -149,3 +172,105 @@ def test_short_words_do_not_match_by_accident(commune):
     Article.objects.create(title="Bäume und Hecken")
     rebuild()
     assert not search("Hund")
+
+
+def test_debt_leads_to_the_topic_and_not_to_an_event(commune):
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from apps.news.models import Event
+    from apps.search.engine import rebuild
+
+    day = timezone.localdate() + timedelta(days=5)
+    Event.objects.create(title="Julia Muster - Schuldig", starts_on=day)
+    Event.objects.create(title="Umzug der Fasnacht", starts_on=day)
+    Article.objects.create(title="Schulden der Gemeinde sinken")
+    Service.objects.create(title="Kind für die Schule anmelden", slug="schule")
+    rebuild()
+    found = [r.title for r in search("schulden")]
+    assert found[0] == "Geldsorgen" and "Kind für die Schule anmelden" not in found
+    kinds = [r.kind for r in search("umzug")]
+    assert kinds.index("Veranstaltung") > max(kinds.index("Dienstleistung"), kinds.index("Thema"))
+
+
+def test_an_exact_event_title_still_wins_over_a_passing_mention(commune):
+    from django.utils import timezone
+
+    from apps.news.models import Event
+    from apps.search.engine import rebuild
+
+    Event.objects.create(title="Laternenfest", starts_on=timezone.localdate())
+    rebuild()
+    assert search("Laternenfest")[0].title == "Laternenfest"
+
+
+@pytest.mark.parametrize("query", ["", "xyzqwk"])
+def test_empty_search_offers_a_way_on(client, commune, query):
+    body = client.get("/suche/", {"q": query}).content.decode()
+    assert "Umzug melden" in body and "/dienstleistungen/thema/geld/" in body
+
+
+def test_topic_shows_first_steps_and_groups(client, commune):
+    topic = Topic.objects.get(slug="geld")
+    body = client.get(topic.get_absolute_url()).content.decode()
+    order = ["Zuerst", "Das Geld reicht nicht", "tel:+41000000003", "Ich habe Schulden", "Jemand schuldet mir Geld"]
+    assert [body.index(text) for text in order] == sorted(body.index(text) for text in order)
+    assert "Weitere Dienstleistungen" not in body
+    extra = Service.objects.create(title="Budgetberatung", slug="budget")
+    extra.topics.add(topic)
+    hidden = Service.objects.get(slug="betreibung-einleiten")
+    hidden.is_published = False
+    hidden.save()
+    body = client.get(topic.get_absolute_url()).content.decode()
+    assert "Weitere Dienstleistungen" in body and "Budgetberatung" in body
+    assert "Jemand schuldet mir Geld" not in body
+
+
+def test_service_shows_each_way_with_its_own_price(client, commune):
+    body = client.get("/dienstleistungen/betreibungsauszug-bestellen/").content.decode()
+    assert "Auszug online bestellen" in body and "Kosten: 15 Franken" in body
+    assert body.index("Am Schalter") < body.index("Pass oder ID") < body.index("17 Franken")
+
+
+def test_service_keeps_the_topic_people_came_from(client, commune):
+    path = "/dienstleistungen/betreibungsauszug-bestellen/"
+    crumbs = {
+        q: re.search('class="crumbs">(.*?)</p>', client.get(path + q).content.decode())[1] for q in ("", "?thema=geld")
+    }
+    assert "thema/ausweise/" in crumbs[""] and "thema/geld/" in crumbs["?thema=geld"]
+    assert client.get(path + "?thema=gibt-es-nicht").status_code == 200
+
+
+def test_service_with_nothing_but_a_title_is_complete(client, commune):
+    service = Service.objects.create(title="Hund anmelden", slug="hund")
+    body = client.get(service.get_absolute_url()).content.decode()
+    assert "tel:+41000000000" in body and "So geht es" not in body and "Fragen?" in body
+
+
+@pytest.mark.parametrize(
+    "now,text",
+    [
+        ("2027-03-01 10:00", "Jetzt offen bis 11.30 Uhr"),
+        ("2027-03-01 12:00", "Geschlossen, öffnet heute um 14.00 Uhr"),
+        ("2027-03-01 20:00", "Geschlossen, öffnet morgen um 09.00 Uhr"),
+        ("2027-03-05 20:00", "Geschlossen, öffnet am Montag um 09.00 Uhr"),
+    ],
+)
+def test_opening_status_names_the_next_time(commune, now, text):
+    from datetime import datetime
+
+    from django.utils import timezone
+
+    moment = timezone.make_aware(datetime.fromisoformat(now))
+    assert SiteConfig.load().opening_status(moment)["text"] == text
+
+
+def test_no_opening_hours_is_fine(db):
+    assert SiteConfig.load().opening_status()["text"] == "Zurzeit geschlossen"
+
+
+def test_phone_numbers_in_text_become_links_and_html_stays_text():
+    from apps.core.templatetags.ui import phone_links
+
+    assert phone_links("<b> +41 62 835 19 28") == '&lt;b&gt; <a href="tel:+41628351928">+41 62 835 19 28</a>'

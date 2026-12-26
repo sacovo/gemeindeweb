@@ -1,7 +1,8 @@
 {% extends "base.html" %}{% load ui %}{% block title %}Leben in {{ site.name }}{% endblock %}
-{% block content %}<h1>Leben in {{ site.name }}</h1><div class="cols even"><section aria-labelledby="v"><h2 id="v">Veranstaltungen</h2>
-<ol class="agenda">{% for e in events %}<li>{{ e.starts_on|dateblock }}<div><a href="{{ e.get_absolute_url }}">{{ e.title }}</a><p class="muted">{% if e.ends_on and e.ends_on != e.starts_on %}Bis {{ e.ends_on|date:"j. F Y" }}{% if e.location %}, {% endif %}{% endif %}{{ e.location }}</p></div></li>{% empty %}<li>Keine Veranstaltungen erfasst.</li>{% endfor %}</ol>
+{% block h1 %}Leben in {{ site.name }}{% endblock %}
+{% block content %}<div class="cols even"><section aria-labelledby="v"><h2 id="v">Veranstaltungen</h2>
+{% agenda events empty="Keine Veranstaltungen erfasst." %}
 <p><a href="{% url 'events' %}">Alle Veranstaltungen</a></p></section>
 <section aria-labelledby="e"><h2 id="e">Entsorgung</h2>
-{% if collection %}<h3>Nächste Abfuhr{% if zone %} in {{ zone }}{% endif %}</h3><ol class="agenda"><li>{{ collection.date|dateblock }}<div><strong>{{ collection.title }}</strong><p class="muted">{{ collection.meta }}</p></div></li></ol>{% endif %}
+{% if collection_rows %}<h3>Nächste Abfuhr{% if zone %} in {{ zone }}{% endif %}</h3>{% agenda collection_rows years=False %}{% endif %}
 <ul class="plain"><li><a href="{% url 'waste' %}#tage">Alle Sammeltage und Zonen</a></li><li><a href="{% url 'waste' %}#was">Was gehört wohin?</a></li></ul></section></div>{% endblock %}

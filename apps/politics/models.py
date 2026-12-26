@@ -39,6 +39,22 @@ class Session(models.Model):
     def local_date(self):
         return timezone.localdate(self.starts_at)
 
+    @property
+    def is_past(self):
+        return self.starts_at < timezone.now() - timedelta(hours=3)
+
+    @property
+    def agenda_row(self):
+        time = f"{timezone.localtime(self.starts_at):%H.%M} Uhr"
+        return {
+            "date": self.local_date,
+            "kind": "Politik",
+            "title": self.title,
+            "meta": f"{time}, {self.location}" if self.location else time,
+            "note": "Abgesagt" if self.is_cancelled else "",
+            "url": self.get_absolute_url(),
+        }
+
     def search_document(self):
         return {
             "kind": "Politik",

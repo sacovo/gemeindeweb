@@ -1,0 +1,4 @@
+{% load ui %}{% for year, rows in groups %}{% if year %}<p class="year">{{ year }}</p>{% endif %}
+<ol class="agenda{% if lead and forloop.first %} lead-first{% endif %}"{% if year %} aria-label="{{ year }}"{% endif %}>{% for r in rows %}<li>{{ r.date|dateblock }}<div>{% if kinds and r.kind %}<p class="meta">{{ r.kind }}</p>{% endif %}
+{% if r.url %}<a href="{{ r.url }}">{{ r.title }}</a>{% else %}<strong>{{ r.title }}</strong>{% endif %}
+{% if r.meta or r.note %}<p class="meta">{{ r.meta }}{% if r.meta and r.note %}, {% endif %}{% if r.note %}<strong>{{ r.note }}</strong>{% endif %}</p>{% endif %}</div></li>{% endfor %}</ol>{% empty %}<p>{{ empty }}</p>{% endfor %}

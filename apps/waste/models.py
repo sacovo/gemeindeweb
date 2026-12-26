@@ -43,10 +43,10 @@ class WasteType(models.Model):
         return {
             "kind": "Entsorgung",
             "title": self.name,
-            "summary": "Richtig entsorgen",
+            "summary": "Wird zu Hause abgeholt" if self.is_collected else "So entsorgen Sie es richtig",
             "body": self.description,
             "keywords": self.keywords,
-            "boost": 0.25,
+            "boost": 0.9,
         }
 
 
@@ -129,3 +129,13 @@ class CollectionDate(models.Model):
 
     def __str__(self):
         return f"{self.date:%d.%m.%Y} {self.waste_type}"
+
+    @property
+    def agenda_row(self):
+        return {
+            "date": self.date,
+            "title": self.waste_type.name,
+            "meta": self.zone.name if self.zone else "Ganze Gemeinde",
+            "note": self.note,
+            "url": self.waste_type.get_absolute_url(),
+        }

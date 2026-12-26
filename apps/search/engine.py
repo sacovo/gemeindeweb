@@ -4,7 +4,7 @@ from operator import or_
 
 from django.apps import apps
 from django.contrib.postgres.search import SearchQuery, SearchRank, SearchVector, TrigramWordSimilarity
-from django.db.models import F, FloatField, Q, Value
+from django.db.models import Case, F, FloatField, Q, Value, When
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 from django.utils.html import strip_tags
@@ -83,7 +83,7 @@ def search(text, limit=30):
         or_, (SearchQuery(" & ".join(f"{w}:*" for w in v), search_type="raw", config="german") for v in variants)
     )
     # Short words look alike too easily ("Hund" and "und"), so typos are only forgiven in longer ones.
-    tolerance = 0.55 if len(max(variants[0], key=len)) > 5 else 0.85
+    tolerance = 0.6 if len(max(variants[0], key=len)) > 5 else 0.85
     similarity = TrigramWordSimilarity(fold(" ".join(variants[0])), "folded")
     today = timezone.localdate()
     return list(
@@ -92,6 +92,8 @@ def search(text, limit=30):
             similarity=similarity, rank=Coalesce(SearchRank(F("vector"), query), Value(0.0), output_field=FloatField())
         )
         .filter(Q(vector=query) | Q(similarity__gte=tolerance))
-        .annotate(score=F("rank") + F("similarity") * 0.6 + F("boost"))
+        # A word that only looks alike ("Schulden" and "Schule") benefits less from the kind of page.
+        .annotate(weight=Case(When(vector=query, then=F("boost")), default=F("boost") * 0.6, output_field=FloatField()))
+        .annotate(score=F("rank") + F("similarity") * 0.6 + F("weight"))
         .order_by("-score", F("date").desc(nulls_last=True))[:limit]
     )

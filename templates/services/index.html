@@ -1,7 +1,9 @@
-{% extends "base.html" %}{% block title %}Dienstleistungen{% endblock %}
-{% block content %}<h1>Dienstleistungen</h1>
-<h2>Nach Thema</h2><ul class="plain columns">{% for t in topics %}{% if t.count %}<li><a href="{{ t.get_absolute_url }}">{{ t.name }}</a> <span class="muted">({{ t.count }})</span></li>{% endif %}{% endfor %}</ul>
-<h2 id="az">Von A bis Z</h2>
-<p>{% if online %}{{ total }} online verfügbar. <a href="{% url 'services' %}#az">Alle anzeigen</a>{% else %}{{ total }} insgesamt. <a href="?online=1#az">Nur online verfügbare</a>{% endif %}</p>
-<nav aria-label="Buchstaben"><ul class="letters">{% for letter, items in groups %}<li><a href="#buchstabe-{{ letter }}">{{ letter }}</a></li>{% endfor %}</ul></nav>
-{% for letter, services in groups %}<h3 id="buchstabe-{{ letter }}">{{ letter }}</h3>{% include "services/_list.html" %}{% endfor %}{% endblock %}
+{% extends "base.html" %}{% load ui django_htmx %}{% block head %}{% htmx_script %}{% endblock %}{% block title %}Dienstleistungen{% endblock %}
+{% block h1 %}Dienstleistungen{% endblock %}
+{% block band %}{% include "_searchbox.html" with placeholder="z. B. Parkkarte" %}{% endblock %}
+{% block content %}<section aria-labelledby="themen"><h2 id="themen">Worum geht es?</h2>
+<ul class="topics">{% for t in topics %}<li><a href="{{ t.get_absolute_url }}">{{ t.name }}</a>{% if t.intro %}<p>{{ t.intro }}</p>{% endif %}</li>{% endfor %}</ul></section>
+<section class="az" aria-labelledby="az"><h2 id="az">Von A bis Z</h2>
+<ul class="switch"><li><a href="{% url 'services' %}#az"{% if not online %} aria-current="true"{% endif %}>Alle ({{ total }})</a></li><li><a href="?online=1#az"{% if online %} aria-current="true"{% endif %}>Nur online ({{ total_online }})</a></li></ul>
+<nav class="letters-bar" id="buchstaben" aria-label="Buchstaben"><ul class="letters">{% for letter, items in groups %}<li><a href="#buchstabe-{{ letter }}">{{ letter }}</a></li>{% endfor %}</ul></nav>
+<div class="az-list">{% for letter, services in groups %}<section aria-labelledby="buchstabe-{{ letter }}"><div class="az-head"><h3 id="buchstabe-{{ letter }}">{{ letter }}</h3><a href="#buchstaben">Alle Buchstaben</a></div>{% include "services/_list.html" %}</section>{% endfor %}</div></section>{% endblock %}

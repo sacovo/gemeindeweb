@@ -23,7 +23,7 @@ def index(request):
     show_all = request.GET.get("alle") == "1"
     rows = list(upcoming if show_all else upcoming[:14])
     months = [
-        (items[0].date, items)
+        (items[0].date, [d.agenda_row for d in items])
         for items in (list(g) for _, g in groupby(rows, key=lambda d: (d.date.year, d.date.month)))
     ]
     context = {
@@ -44,7 +44,8 @@ def detail(request, slug):
     waste_type = get_object_or_404(WasteType, slug=slug)
     zone = current_zone(request)
     dates = waste_type.dates.for_zone(zone).filter(date__gte=timezone.localdate()).select_related("zone")[:8]
-    return render(request, "waste/detail.html", {"type": waste_type, "dates": dates, "zone": zone})
+    rows = [{**d.agenda_row, "title": d.agenda_row["meta"], "meta": "", "url": ""} for d in dates]
+    return render(request, "waste/detail.html", {"type": waste_type, "dates": rows, "zone": zone})
 
 
 def calendar(request):

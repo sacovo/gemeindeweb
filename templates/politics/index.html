@@ -1,6 +1,9 @@
 {% extends "base.html" %}{% load ui %}{% block title %}Politik{% endblock %}
-{% block content %}<h1>Politik</h1><div class="cols even"><section aria-labelledby="s"><h2 id="s">Nächste Sitzungen</h2>
-<ol class="agenda">{% for s in upcoming %}<li>{{ s.local_date|dateblock }}<div><a href="{{ s.get_absolute_url }}">{{ s.title }}</a><p class="muted">{{ s.starts_at|date:"H.i" }} Uhr{% if s.location %}, {{ s.location }}{% endif %}</p></div></li>{% empty %}<li>Keine Termine erfasst.</li>{% endfor %}</ol>
-<p><a class="button quiet" href="{% url 'politics_calendar' %}">Termine in den Kalender übernehmen</a></p>
-<h2>Vergangene Sitzungen</h2><ul class="plain">{% for s in past %}<li><a href="{{ s.get_absolute_url }}">{{ s.local_date|date:"j. F Y" }}</a> {{ s.title }}</li>{% endfor %}</ul></section>
-<section aria-labelledby="g"><h2 id="g">Neuste Geschäfte</h2>{% include "politics/_items.html" with items=business %}<p><a href="{% url 'business_list' %}">Alle Geschäfte durchsuchen</a></p></section></div>{% endblock %}
+{% block h1 %}Politik{% endblock %}
+{% block content %}<div class="cols even"><div><section aria-labelledby="s"><h2 id="s">Nächste Sitzungen</h2>
+{% agenda upcoming empty="Keine Termine erfasst." %}
+<p><a class="button quiet" href="{% url 'politics_calendar' %}">Termine in den Kalender übernehmen</a></p></section>
+<section aria-labelledby="v"><h2 id="v">Vergangene Sitzungen</h2><ul class="list">{% for s in past %}<li><p class="meta">{{ s.local_date|date:"j. F Y" }}</p><a href="{{ s.get_absolute_url }}">{{ s.title }}</a></li>{% empty %}<li>Keine erfasst.</li>{% endfor %}</ul></section></div>
+<section aria-labelledby="g"><h2 id="g">Neuste Geschäfte</h2>
+<form class="filter" action="{% url 'business_list' %}" role="search"><div><label for="q">Alle Geschäfte durchsuchen</label><input id="q" name="q" type="search"></div><button>Suchen</button></form>
+{% include "politics/_items.html" with items=business %}<p><a href="{% url 'business_list' %}">Alle Geschäfte</a></p></section></div>{% endblock %}

@@ -1,3 +1,5 @@
 {% extends "base.html" %}{% load ui %}{% block title %}{{ article }}{% endblock %}
-{% block content %}<p class="crumbs"><a href="{% url 'articles' %}">Aktuelles</a></p><h1>{{ article }}</h1><p class="muted">{{ article.published_on|date:"j. F Y" }}</p>
-<div class="prose">{{ article.body|rich }}</div>{% if article.source_url %}<p><a href="{{ article.source_url }}">Ganze Mitteilung auf {{ article.source_url|host }}</a></p>{% endif %}{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'articles' %}">Aktuelles</a></p>{% endblock %}
+{% block h1 %}{{ article }}{% endblock %}
+{% block band %}<p class="lead">{{ article.published_on|date:"j. F Y" }}</p>{% endblock %}
+{% block content %}<div class="prose">{{ article.body|rich }}</div>{% if article.source_url %}<p><a href="{{ article.source_url }}">Ganze Mitteilung auf {{ article.source_url|host }}</a></p>{% endif %}{% endblock %}

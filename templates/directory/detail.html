@@ -1,5 +1,7 @@
 {% extends "base.html" %}{% load ui %}{% block title %}{{ department }}{% endblock %}
-{% block content %}<p class="crumbs"><a href="{% url 'departments' %}">Verwaltung</a></p><h1>{{ department }}</h1><div class="with-aside"><div>
-{% if department.address %}<p>{{ department.address }}</p>{% endif %}
-{% if services %}<h2>Dienstleistungen</h2>{% include "services/_list.html" %}{% endif %}
-{% if department.description %}<h2>Aufgaben</h2><div class="prose">{{ department.description|rich }}</div>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'departments' %}">Verwaltung</a></p>{% endblock %}
+{% block h1 %}{{ department }}{% endblock %}
+{% block band %}{% if department.address %}<p class="lead">{{ department.address }}</p>{% endif %}{% endblock %}
+{% block content %}<div class="with-aside"><div>
+{% if services %}<section><h2>Dienstleistungen</h2>{% include "services/_list.html" %}</section>{% endif %}
+{% if department.description %}<section><h2>Aufgaben</h2><div class="prose">{{ department.description|rich }}</div></section>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}

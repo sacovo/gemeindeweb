@@ -28,11 +28,12 @@ One installation serves one commune. Copy `demo/musterwil`, change the JSON file
 
 ## What it does
 
-- **Services**: one page per service with requirements, cost and one clear button
-- **Search**: understands typos, umlauts and everyday words (*zügeln* finds *Umzug*); synonyms are editable
+- **Services**: one page per service with one clear button. Online, at the counter or by post can each have their own papers and price
+- **Topics**: first steps for situations such as a death or debt, and services grouped by situation
+- **Search**: understands typos, umlauts and everyday words (*zügeln* finds *Umzug*). Editors add such words to services and topics
 - **Waste**: collection days per zone, holiday exceptions, calendar feed
 - **Council**: sessions, business and documents, linked to each other
-- **Official notices**: required fields and deadlines for building applications. Notices with personal data must have an expiry date and disappear on their own, even if the background worker is down
+- **Official notices**: required fields and deadlines for building applications. Notices with personal data must have an expiry date and disappear on their own, even if the background worker is down. The deadline comes first and can be saved to a calendar
 - **News, events, departments**
 - **Old addresses** redirect to the new pages
 

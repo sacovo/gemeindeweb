@@ -45,6 +45,7 @@ class Command(BaseCommand):
                 "departments",
                 "topics",
                 "services",
+                "topic_details",
                 "waste",
                 "politics",
                 "notices",
@@ -52,7 +53,7 @@ class Command(BaseCommand):
                 "events",
                 "synonyms",
             ):
-                getattr(self, step)(self.read(step))
+                getattr(self, step)(self.read("topics" if step == "topic_details" else step))
         engine.rebuild()
         self.stdout.write(self.style.SUCCESS(f"{SiteConfig.load()} geladen"))
 
@@ -66,6 +67,7 @@ class Command(BaseCommand):
 
     def site(self, data):
         hours = data.pop("hours", [])
+        self.building_department = data.pop("building_department", None)
         site, _ = SiteConfig.objects.update_or_create(pk=1, defaults=data)
         site.hours.all().delete()
         for weekday, opens, closes in hours:
@@ -78,10 +80,17 @@ class Command(BaseCommand):
             old = row.pop("old", "")
             obj, _ = Department.objects.update_or_create(slug=row.pop("slug", to_slug(row["name"])), defaults=row)
             self.redirect(old, obj)
+        SiteConfig.objects.update(building_department=self.department(self.building_department))
+
+    def department(self, slug):
+        return Department.objects.get(slug=slug) if slug else None
 
     def topics(self, rows):
         for i, row in enumerate(rows):
             old = row.pop("old", "")
+            row.pop("steps", None)
+            row.pop("groups", None)
+            row["department"] = self.department(row.get("department"))
             obj, _ = Topic.objects.update_or_create(
                 slug=row.pop("slug", to_slug(row["name"])), defaults={"position": i, **row}
             )
@@ -90,10 +99,32 @@ class Command(BaseCommand):
     def services(self, rows):
         for row in rows:
             old, topics, dep = row.pop("old", ""), row.pop("topics", []), row.pop("department", None)
+            routes = row.pop("routes", [])
             row["department"] = Department.objects.filter(slug=dep).first() if dep else None
             obj, _ = Service.objects.update_or_create(slug=row.pop("slug", to_slug(row["title"])), defaults=row)
             obj.topics.set(Topic.objects.filter(slug__in=topics))
+            obj.routes.all().delete()
+            for i, route in enumerate(routes):
+                obj.routes.create(position=i, **route)
             self.redirect(old, obj)
+
+    def topic_details(self, rows):
+        """First steps and groups. They point to services, so those have to exist."""
+        for row in rows:
+            topic = Topic.objects.get(slug=row.get("slug", to_slug(row["name"])))
+            topic.steps.all().delete()
+            topic.groups.all().delete()
+            for i, step in enumerate(row.get("steps", [])):
+                service, department = step.pop("service", None), step.pop("department", None)
+                topic.steps.create(
+                    position=i,
+                    service=Service.objects.get(slug=service) if service else None,
+                    department=self.department(department),
+                    **step,
+                )
+            for i, group in enumerate(row.get("groups", [])):
+                entry = topic.groups.create(position=i, name=group["name"])
+                entry.services.set([Service.objects.get(slug=slug) for slug in group["services"]])
 
     def waste(self, data):
         for row in data.get("zones", []):

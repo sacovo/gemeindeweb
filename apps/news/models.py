@@ -2,6 +2,7 @@ from django.db import models
 from django.db.models import Q
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.formats import date_format
 
 from apps.core.models import HtmlField
 
@@ -70,6 +71,17 @@ class Event(models.Model):
 
     def get_absolute_url(self):
         return reverse("event", args=[self.pk])
+
+    @property
+    def agenda_row(self):
+        until = f"Bis {date_format(self.ends_on, 'j. F Y')}" if self.ends_on and self.ends_on != self.starts_on else ""
+        return {
+            "date": self.starts_on,
+            "kind": "Veranstaltung",
+            "title": self.title,
+            "meta": ", ".join(filter(None, [until, self.location])),
+            "url": self.get_absolute_url(),
+        }
 
     def search_document(self):
         return {

@@ -19,6 +19,7 @@
 {% if site.is_prototype %}<aside class="bar" aria-label="Hinweis"><div class="wrap"><p>Prototyp, keine offizielle Website. {% if site.original_url %}<a href="{{ site.original_url }}">Zur offiziellen Website</a> · {% endif %}<a href="{% url 'about' %}">Was ist das?</a></p></div></aside>{% endif %}
 <header class="wrap head">
 <a class="brand" href="{% url 'home' %}">{{ site.name }}<small>{{ site.full_name }}</small></a>
+<a class="search-link" href="{% url 'search' %}">Suche</a>
 <button class="menu-button" type="button" data-menu aria-expanded="false" aria-controls="hauptmenue">Menü</button>
 <nav class="nav" id="hauptmenue" aria-label="Hauptmenü"><ul>
 <li><a href="{% url 'services' %}" {% section '/dienstleistungen/' %}>Dienstleistungen</a></li>
@@ -27,17 +28,21 @@
 <li><a href="{% url 'notices' %}" {% section '/mitteilungen/' %}>Amtliches</a></li>
 <li><a href="{% url 'articles' %}" {% section '/aktuelles/' %}>Aktuelles</a></li>
 <li><a href="{% url 'departments' %}" {% section '/verwaltung/' %}>Verwaltung</a></li>
-<li><a href="{% url 'search' %}" {% section '/suche/' %}>Suche</a></li>
+<li class="nav-search"><a href="{% url 'search' %}" {% section '/suche/' %}>Suche</a></li>
 </ul></nav>
 </header>
-<main id="inhalt" tabindex="-1">{% block main %}<div class="wrap page">{% block content %}{% endblock %}</div>{% endblock %}</main>
+<main id="inhalt" tabindex="-1">{% block main %}{% block remark %}{% endblock %}
+<div class="band"><div class="wrap">{% block crumbs %}{% endblock %}
+<h1>{% block h1 %}{% endblock %}</h1>
+{% block band %}{% endblock %}</div></div>
+<div class="wrap page">{% block content %}{% endblock %}</div>{% endblock %}</main>
 <footer class="foot"><div class="wrap cols">
 <section aria-labelledby="kontakt"><h2 id="kontakt">Kontakt</h2>
 <p>{{ site.full_name }}<br>{{ site.address }}<br>{{ site.city }}</p>
 <p><a href="{{ site.phone_href }}">{{ site.phone }}</a><br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p></section>
 <section aria-labelledby="zeiten"><h2 id="zeiten">Schalter</h2>
-<p class="open{% if opening.open %} yes{% endif %}">{{ opening.text }}</p>
+<p class="opening{% if opening.open %} yes{% endif %}">{{ opening.text }}</p>
 {% regroup hours by get_weekday_display as days %}
 <table><caption class="vh">Öffnungszeiten</caption>{% for day in days %}<tr><th scope="row">{{ day.grouper }}</th><td>{% for h in day.list %}{{ h.opens|time:"H.i" }}–{{ h.closes|time:"H.i" }}{% if not forloop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}</table></section>
-</div><div class="wrap"><p><a href="{% url 'accessibility' %}">Barrierefreiheit</a> · <a href="{% url 'privacy' %}">Datenschutz</a>{% if site.is_prototype %} · <a href="{% url 'about' %}">Über den Prototyp</a>{% endif %}</p></div></footer>
+</div><div class="wrap"><ul class="legal"><li><a href="{% url 'accessibility' %}">Barrierefreiheit</a></li><li><a href="{% url 'privacy' %}">Datenschutz</a></li>{% if site.is_prototype %}<li><a href="{% url 'about' %}">Über den Prototyp</a></li>{% endif %}</ul></div></footer>
 </body></html>

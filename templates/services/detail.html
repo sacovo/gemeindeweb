@@ -1,12 +1,18 @@
 {% extends "base.html" %}{% load ui %}{% block title %}{{ service }}{% endblock %}{% block description %}{{ service.summary }}{% endblock %}
-{% block content %}<p class="crumbs"><a href="{% url 'services' %}">Dienstleistungen</a>{% for t in service.topics.all|slice:":1" %} / <a href="{{ t.get_absolute_url }}">{{ t }}</a>{% endfor %}</p>
-<h1>{{ service }}</h1>
-<div class="with-aside"><div>
-{% if service.summary %}<p class="lead">{{ service.summary }}</p>{% endif %}
-{% if service.button %}<p><a class="button" href="{{ service.action_url }}">{{ service.button }}</a></p><p class="muted">Weiter auf {{ service.action_url|host }}</p>{% else %}<p>Melden Sie sich telefonisch, per E-Mail oder am Schalter.</p>{% endif %}
-{% if service.requirement_list %}<h2>Das brauchen Sie</h2><ul>{% for r in service.requirement_list %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
-{% if service.cost or service.duration %}<dl class="facts">{% if service.cost %}<dt>Kosten</dt><dd>{{ service.cost }}</dd>{% endif %}{% if service.duration %}<dt>Dauer</dt><dd>{{ service.duration }}</dd>{% endif %}</dl>{% endif %}
-{% if service.description %}<h2>Gut zu wissen</h2><div class="prose">{{ service.description|rich }}</div>{% endif %}
-{% if related %}<h2>Passt dazu</h2><ul class="plain">{% for s in related %}<li><a href="{{ s.get_absolute_url }}">{{ s }}</a></li>{% endfor %}</ul>{% endif %}
-{% if service.reviewed_on %}<p class="muted">Geprüft am {{ service.reviewed_on|date:"j. F Y" }}</p>{% endif %}
-</div>{% include "_contact.html" with department=service.department %}</div>{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'services' %}">Dienstleistungen</a>{% if topic %} / <a href="{{ topic.get_absolute_url }}">{{ topic }}</a>{% endif %}</p>{% endblock %}
+{% block h1 %}{{ service }}{% endblock %}
+{% block band %}{% if service.summary %}<p class="lead">{{ service.summary }}</p>{% endif %}
+<div class="action">{% if service.button %}<a class="button" href="{{ service.action_url }}">{{ service.button }}</a><p>{% if service.action == "pdf" %}Von{% else %}Weiter auf{% endif %} {{ service.action_url|host }}{% if service.action_cost %}<br>Kosten: {{ service.action_cost }}{% endif %}</p>
+{% elif service.by_phone %}{% firstof service.department.phone site.phone as phone %}<a class="button" href="{{ phone|tel }}">{{ phone }} anrufen</a>{% if service.department %}<p>{{ service.department }}</p>{% endif %}
+{% else %}<p><strong>Persönlich am Schalter</strong></p><p class="opening{% if opening.open %} yes{% endif %}">{{ opening.text }}</p>{% endif %}</div>{% endblock %}
+{% block content %}{% with routes=service.routes.all %}<div class="with-aside{% if not routes and not service.requirement_list and not service.details and not service.duration %} bare{% endif %}"><div class="body">
+{% if routes %}<section><h2>{% if routes|length > 1 %}So geht es{% else %}Das müssen Sie wissen{% endif %}</h2><div class="routes">{% for r in routes %}<section><h3>{{ r }}</h3>
+{% if r.note %}<p>{{ r.note|phone_links }}</p>{% endif %}
+{% if r.requirement_list %}<h4>Das brauchen Sie</h4><ul>{% for item in r.requirement_list %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+{% if r.cost or r.duration %}<dl class="facts">{% if r.cost %}<dt>Kosten</dt><dd>{{ r.cost }}</dd>{% endif %}{% if r.duration %}<dt>Dauer</dt><dd>{{ r.duration }}</dd>{% endif %}</dl>{% endif %}</section>{% endfor %}</div></section>
+{% else %}{% if service.requirement_list %}<section><h2>Das brauchen Sie</h2><ul>{% for r in service.requirement_list %}<li>{{ r }}</li>{% endfor %}</ul></section>{% endif %}
+{% if service.duration or service.cost and not service.button %}<dl class="facts">{% if service.cost and not service.button %}<dt>Kosten</dt><dd>{{ service.cost }}</dd>{% endif %}{% if service.duration %}<dt>Dauer</dt><dd>{{ service.duration }}</dd>{% endif %}</dl>{% endif %}{% endif %}
+{% if service.details %}<section><h2>Gut zu wissen</h2><div class="prose">{{ service.details|rich }}</div></section>{% endif %}</div>
+{% include "_contact.html" with department=service.department %}
+<div class="after">{% if related %}<section><h2>{{ group }}</h2>{% include "services/_list.html" with services=related %}</section>{% endif %}
+{% if service.reviewed_on %}<p class="meta">Geprüft am {{ service.reviewed_on|date:"j. F Y" }}</p>{% endif %}</div></div>{% endwith %}{% endblock %}

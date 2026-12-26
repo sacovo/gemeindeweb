@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% block title %}Über den Prototyp{% endblock %}
-{% block content %}<h1>Über diesen Prototyp</h1><div class="prose"><p class="lead">So könnte eine Gemeindewebsite aussehen, die mit freier Software gebaut ist.</p>
+{% block h1 %}Über diesen Prototyp{% endblock %}
+{% block content %}<div class="prose"><p class="lead">So könnte eine Gemeindewebsite aussehen, die mit freier Software gebaut ist.</p>
 <p>Diese Seite gehört nicht zur Gemeinde und wurde nicht von ihr beauftragt. Verbindlich ist nur die offizielle Website{% if site.original_url %}: <a href="{{ site.original_url }}">{{ site.original_url }}</a>{% endif %}.</p>
 <ul><li>Dienstleistungen, Sammeltage, Sitzungen und Geschäfte beruhen auf öffentlichen Angaben. Sie können veraltet oder unvollständig sein.</li><li>Alle amtlichen Mitteilungen sind erfunden.</li><li>Namen von Mitarbeitenden wurden weggelassen.</li></ul>
 <p>Der Code steht unter der Open-Source-Lizenz EUPL 1.2. Jede Gemeinde kann ihn nutzen, und jede Firma kann ihn betreiben und betreuen.</p></div>{% endblock %}

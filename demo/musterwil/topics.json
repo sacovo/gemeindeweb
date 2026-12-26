@@ -1,14 +1,78 @@
 [
  {
   "name": "Umzug",
-  "intro": "Zuziehen, umziehen oder wegziehen"
- },
- {
-  "name": "Bauen",
-  "intro": "Baugesuche und Bewilligungen"
+  "intro": "Zuziehen, umziehen oder wegziehen",
+  "department": "einwohnerdienste",
+  "keywords": "zügeln, neue Wohnung",
+  "steps": [
+   {
+    "title": "Umzug innert 14 Tagen melden",
+    "text": "Das gilt auch, wenn Sie in Musterwil bleiben.",
+    "service": "umzug-melden"
+   }
+  ]
  },
  {
   "name": "Ausweise",
-  "intro": "Bestätigungen und Nachweise"
+  "intro": "Bestätigungen und Nachweise",
+  "department": "einwohnerdienste"
+ },
+ {
+  "name": "Geldsorgen",
+  "slug": "geld",
+  "intro": "Hilfe bei Schulden und Betreibung",
+  "department": "sozialdienst",
+  "keywords": "Schulden, kein Geld, Mahnung, Rechnung nicht bezahlen",
+  "steps": [
+   {
+    "title": "Das Geld reicht nicht zum Leben?",
+    "text": "Der Sozialdienst berät Sie kostenlos.",
+    "service": "sozialhilfe-beantragen",
+    "department": "sozialdienst"
+   }
+  ],
+  "groups": [
+   {
+    "name": "Ich habe Schulden",
+    "services": [
+     "sozialhilfe-beantragen"
+    ]
+   },
+   {
+    "name": "Ich brauche einen Nachweis",
+    "services": [
+     "betreibungsauszug-bestellen"
+    ]
+   },
+   {
+    "name": "Jemand schuldet mir Geld",
+    "services": [
+     "betreibung-einleiten"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Todesfall",
+  "intro": "Was zuerst zu tun ist",
+  "department": "einwohnerdienste",
+  "keywords": "gestorben, Beerdigung, Bestattung",
+  "steps": [
+   {
+    "title": "Jemand ist zu Hause gestorben",
+    "text": "Rufen Sie zuerst eine Ärztin oder einen Arzt."
+   },
+   {
+    "title": "Danach: Einwohnerdienste anrufen",
+    "text": "Wir besprechen mit Ihnen die nächsten Schritte.",
+    "service": "todesfall-melden",
+    "department": "einwohnerdienste"
+   }
+  ]
+ },
+ {
+  "name": "Bauen",
+  "intro": "Baugesuche und Bewilligungen",
+  "department": "bauverwaltung"
  }
 ]

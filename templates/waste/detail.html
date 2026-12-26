@@ -1,4 +1,6 @@
 {% extends "base.html" %}{% load ui %}{% block title %}{{ type }} entsorgen{% endblock %}
-{% block content %}<p class="crumbs"><a href="{% url 'living' %}">Leben in {{ site.name }}</a> / <a href="{% url 'waste' %}">Entsorgung</a></p><h1>{{ type }}</h1><div class="with-aside"><div>
-{% if dates %}<h2>Nächste Abholung{% if zone %} in {{ zone }}{% endif %}</h2><ol class="agenda">{% for d in dates %}<li>{{ d.date|dateblock }}<p>{{ d.zone|default:"Ganze Gemeinde" }}{% if d.note %}, <strong>{{ d.note }}</strong>{% endif %}</p></li>{% endfor %}</ol>{% endif %}
-{% if type.description %}<h2>So geht es</h2><div class="prose">{{ type.description|rich }}</div>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'living' %}">Leben in {{ site.name }}</a> / <a href="{% url 'waste' %}">Entsorgung</a></p>{% endblock %}
+{% block h1 %}{{ type }}{% endblock %}
+{% block content %}<div class="with-aside"><div>
+{% if dates %}<section><h2>Nächste Abholung{% if zone %} in {{ zone }}{% endif %}</h2>{% agenda dates %}</section>{% endif %}
+{% if type.description %}<section><h2>So geht es</h2><div class="prose">{{ type.description|rich }}</div></section>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}

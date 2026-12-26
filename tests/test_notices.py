@@ -33,6 +33,7 @@ def test_expired_notice_is_gone_even_without_worker(client):
     notice = make(published_on=today - timedelta(days=90), public_until=today - timedelta(days=1))
     notice.save()
     assert client.get(notice.get_absolute_url()).status_code == 404
+    assert client.get(f"{notice.get_absolute_url()}frist.ics").status_code == 404
     assert "Carport" not in client.get("/mitteilungen/").content.decode()
     assert "Carport" not in client.get("/").content.decode()
 
@@ -94,3 +95,31 @@ def test_purge_removes_names_only_after_expiry():
     assert (old.applicant, old.location, old.body) == ("", "", "") and "Carport" not in old.title
     assert current.applicant == "Familie Beispiel"
     assert purge_expired() == 0
+
+
+def test_deadline_steps_and_calendar(client, commune):
+    today = timezone.localdate()
+    notice = make(deadline=today + timedelta(days=18))
+    notice.save()
+    body = client.get(notice.get_absolute_url()).content.decode()
+    for text in ("Einwendungen bis", "Noch 18 Tage", "So erheben Sie Einwendung", "0000 Musterwil", "Bauverwaltung"):
+        assert text in body, text
+    calendar = client.get(f"{notice.get_absolute_url()}frist.ics")
+    entry = calendar.content.decode()
+    assert f"DTSTART;VALUE=DATE:{notice.deadline:%Y%m%d}" in entry and "Einwendungen: Neubau Carport" in entry
+    assert "Beispiel" not in entry
+
+
+def test_after_the_deadline_nobody_is_invited_to_object(client, commune):
+    today = timezone.localdate()
+    notice = make(published_on=today - timedelta(days=40), deadline=today - timedelta(days=10))
+    notice.save()
+    body = client.get(notice.get_absolute_url()).content.decode()
+    assert "Frist abgelaufen" in body and "So erheben Sie" not in body and "frist.ics" not in body
+
+
+def test_notice_without_a_deadline(client, commune):
+    notice = make(kind="andere")
+    notice.save()
+    assert client.get(notice.get_absolute_url()).status_code == 200
+    assert client.get(f"{notice.get_absolute_url()}frist.ics").status_code == 404

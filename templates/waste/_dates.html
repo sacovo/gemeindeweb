@@ -1,4 +1,4 @@
 {% load ui %}<p role="status">{% if zone %}Sammeltage für {{ zone }}{% if zone.description %} ({{ zone.description }}){% endif %}{% else %}Sammeltage aller Zonen{% endif %}</p>
-{% for month, dates in months %}<h3>{{ month|date:"F Y" }}</h3><ol class="agenda">{% for d in dates %}<li>{{ d.date|dateblock }}<div><a href="{{ d.waste_type.get_absolute_url }}">{{ d.waste_type }}</a><p class="muted">{{ d.zone|default:"Ganze Gemeinde" }}{% if d.note %}, <strong>{{ d.note }}</strong>{% endif %}</p></div></li>{% endfor %}</ol>{% empty %}<p>Keine Termine erfasst.</p>{% endfor %}
+{% for month, dates in months %}<h3>{{ month|date:"F Y" }}</h3>{% agenda dates lead=forloop.first years=False %}{% empty %}<p>Keine Termine erfasst.</p>{% endfor %}
 {% if not show_all and months %}<p><a href="?zone={{ zone.slug }}&amp;alle=1">Alle Termine anzeigen</a></p>{% endif %}
 <p><a class="button quiet" href="{% url 'waste_calendar' %}{% if zone %}?zone={{ zone.slug }}{% endif %}">Termine in den Kalender übernehmen</a></p>

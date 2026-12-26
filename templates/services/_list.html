@@ -1,1 +1,1 @@
-<ul class="list">{% for s in services %}<li><a href="{{ s.get_absolute_url }}">{{ s.title }}</a><p class="muted">{{ s.get_action_display }}</p></li>{% endfor %}</ul>
+<ul class="list services">{% for s in services %}<li><a href="{{ s.get_absolute_url }}{% if topic %}?thema={{ topic.slug }}{% endif %}">{{ s.title }}</a> <span class="meta">{{ s.short_action }}</span></li>{% endfor %}</ul>

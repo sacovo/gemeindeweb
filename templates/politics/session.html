@@ -1,5 +1,7 @@
 {% extends "base.html" %}{% load ui %}{% block title %}{{ session }}{% endblock %}
-{% block content %}<p class="crumbs"><a href="{% url 'politics' %}">Politik</a></p><h1>{{ session.title }}</h1>{% if session.is_cancelled %}<p class="example">Diese Sitzung ist abgesagt.</p>{% endif %}
-<p class="lead">{{ session.local_date|date:"l, j. F Y" }}, {{ session.starts_at|date:"H.i" }} Uhr{% if session.location %}<br>{{ session.location }}{% endif %}</p>
-{% if session.agenda %}<h2>Traktanden</h2><div class="prose">{{ session.agenda|rich }}</div>{% endif %}
-{% if session.business.all %}<h2>Geschäfte</h2>{% include "politics/_items.html" with items=session.business.all %}{% elif not session.agenda %}<p>Die Traktanden sind noch nicht veröffentlicht.</p>{% endif %}{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'politics' %}">Politik</a></p>{% endblock %}
+{% block h1 %}{{ session.title }}{% endblock %}
+{% block band %}<div class="deadline">{{ session.local_date|dateblock }}<div><p><strong>{{ session.local_date|date:"l, j. F Y" }}</strong></p><p>{{ session.starts_at|date:"H.i" }} Uhr{% if session.location %}, {{ session.location }}{% endif %}</p>{% if session.is_cancelled %}<p><strong>Diese Sitzung ist abgesagt.</strong></p>{% endif %}</div></div>{% endblock %}
+{% block content %}<div class="with-aside"><div>
+{% if session.agenda %}<section><h2>Traktanden</h2><div class="prose">{{ session.agenda|rich }}</div></section>{% endif %}
+{% if session.business.all %}<section><h2>Geschäfte</h2>{% include "politics/_items.html" with items=session.business.all %}</section>{% elif not session.agenda %}<section><h2>Traktanden</h2><p>Die Traktanden sind noch nicht veröffentlicht.</p></section>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}

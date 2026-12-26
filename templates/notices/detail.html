@@ -1,6 +1,15 @@
 {% extends "base.html" %}{% load ui %}{% block title %}{{ notice }}{% endblock %}
-{% block content %}<p class="crumbs"><a href="{% url 'notices' %}">Amtliche Mitteilungen</a></p><h1>{{ notice }}</h1>
-{% if notice.is_example %}<p class="example">Erfundenes Beispiel. Personen und Vorhaben gibt es nicht.</p>{% endif %}
-<div class="with-aside"><div><dl class="facts"><dt>Art</dt><dd>{{ notice.get_kind_display }}</dd>{% if notice.applicant %}<dt>Bauherrschaft</dt><dd>{{ notice.applicant }}</dd>{% endif %}{% if notice.location %}<dt>Standort</dt><dd>{{ notice.location }}</dd>{% endif %}<dt>Publiziert</dt><dd>{{ notice.published_on|date:"j. F Y" }}</dd>{% if notice.deadline %}<dt>Frist bis</dt><dd><strong>{{ notice.deadline|date:"l, j. F Y" }}</strong></dd>{% endif %}{% if notice.display_place %}<dt>Auflage</dt><dd>{{ notice.display_place }}</dd>{% endif %}</dl>
-<div class="prose">{{ notice.body|rich }}</div>
-{% if notice.public_until %}<p class="muted">Diese Seite wird nach dem {{ notice.public_until|date:"j. F Y" }} automatisch entfernt.</p>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}
+{% block remark %}{% if notice.is_example %}<div class="bar remark"><div class="wrap"><p>Erfundenes Beispiel. Personen und Vorhaben gibt es nicht.</p></div></div>{% endif %}{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'notices' %}">Amtliche Mitteilungen</a></p>{% endblock %}
+{% block h1 %}{{ notice }}{% endblock %}
+{% block band %}{% if notice.deadline %}<div class="deadline">{{ notice.deadline|dateblock }}<div>{% if notice.days_left < 0 %}<p><strong>Frist abgelaufen</strong></p><p>Sie lief bis {{ notice.deadline|date:"l, j. F Y" }}. Fragen beantwortet die Gemeinde.</p>{% else %}<p>{{ notice.deadline_label }}</p><p><strong>{{ notice.deadline|date:"l, j. F Y" }}</strong></p><p>{{ notice.time_left }}</p>{% endif %}</div>
+{% if notice.days_left >= 0 %}<a class="button" href="{% url 'notice_calendar' notice.pk %}">Frist in den Kalender</a>{% endif %}</div>{% endif %}{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+<section><h2>Darum geht es</h2><dl class="facts"><dt>Art</dt><dd>{{ notice.get_kind_display }}</dd>{% if notice.applicant %}<dt>Bauherrschaft</dt><dd>{{ notice.applicant }}</dd>{% endif %}{% if notice.location %}<dt>Standort</dt><dd>{{ notice.location }}</dd>{% endif %}<dt>Publiziert</dt><dd>{{ notice.published_on|date:"j. F Y" }}</dd>{% if notice.display_place and not notice.takes_objections %}<dt>Auflage</dt><dd>{{ notice.display_place }}</dd>{% endif %}</dl></section>
+{% if notice.takes_objections %}<section><h2>So erheben Sie Einwendung</h2><ol class="steps">
+<li><h3>Unterlagen ansehen</h3><p>Das Baugesuch liegt öffentlich auf: {{ notice.display_place }}.</p></li>
+<li><h3>Einwendung schreiben</h3><p>Schreiben Sie, was Sie verlangen (Antrag) und warum (Begründung).</p></li>
+<li><h3>Schriftlich einreichen</h3><p>Die Frist läuft bis {{ notice.deadline|date:"l, j. F Y" }}.</p><address>{{ site.objection_authority }}<br>{{ site.full_name }}<br>{{ site.address }}<br>{{ site.city }}</address></li></ol></section>{% endif %}
+{% if notice.body %}<section><h2>Amtlicher Text</h2><div class="prose">{{ notice.body|rich }}</div></section>{% endif %}
+{% if notice.public_until %}<p class="meta">Diese Seite wird nach dem {{ notice.public_until|date:"j. F Y" }} automatisch entfernt.</p>{% endif %}</div>
+{% if notice.kind == "baugesuch" %}{% include "_contact.html" with department=site.building_department %}{% else %}{% include "_contact.html" %}{% endif %}</div>{% endblock %}

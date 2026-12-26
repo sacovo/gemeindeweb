@@ -1,1 +1,1 @@
-<ul class="list">{% for b in items %}<li><p class="muted">{{ b.kind }} {{ b.number }}, {{ b.date|date:"d.m.Y" }}</p><a href="{{ b.get_absolute_url }}">{{ b.title }}</a></li>{% empty %}<li>Nichts gefunden.</li>{% endfor %}</ul>
+<ul class="list">{% for b in items %}<li><p class="meta">{{ b.kind }} {{ b.number }}, {{ b.date|date:"d.m.Y" }}</p><a href="{{ b.get_absolute_url }}">{{ b.title }}</a></li>{% empty %}<li>Nichts gefunden.</li>{% endfor %}</ul>

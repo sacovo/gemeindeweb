@@ -1,2 +1,5 @@
-{% extends "base.html" %}{% block title %}Seite nicht gefunden{% endblock %}
-{% block content %}<h1>Diese Seite gibt es nicht</h1><p class="lead">Vielleicht wurde sie verschoben oder gelöscht.</p><form class="filter" role="search" action="{% url 'search' %}"><div><label for="q">Suchen Sie danach</label><input id="q" name="q" type="search"></div><button>Suchen</button></form>{% endblock %}
+{% extends "base.html" %}{% load ui %}{% block title %}Seite nicht gefunden{% endblock %}
+{% block h1 %}Diese Seite gibt es nicht{% endblock %}
+{% block band %}<p class="lead">Vielleicht wurde sie verschoben oder gelöscht. Suchen Sie danach:</p>{% include "_searchbox.html" with placeholder="Was suchen Sie?" %}{% endblock %}
+{% block content %}<p>Oder rufen Sie uns an: <a href="{{ site.phone|tel }}">{{ site.phone }}</a>.</p>
+<ul class="plain"><li><a href="{% url 'services' %}">Alle Dienstleistungen</a></li><li><a href="{% url 'home' %}">Zur Startseite</a></li></ul>{% endblock %}

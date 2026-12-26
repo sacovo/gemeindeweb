@@ -1,4 +1,6 @@
 {% extends "base.html" %}{% load django_htmx %}{% block head %}{% htmx_script %}{% endblock %}{% block title %}Geschäfte{% endblock %}
-{% block content %}<p class="crumbs"><a href="{% url 'politics' %}">Politik</a></p><h1>Geschäfte</h1>
+{% block crumbs %}<p class="crumbs"><a href="{% url 'politics' %}">Politik</a></p>{% endblock %}
+{% block h1 %}Geschäfte{% endblock %}
+{% block content %}
 <form class="filter" data-auto hx-get="{% url 'business_list' %}" hx-target="#geschaefte" hx-push-url="true"><div><label for="q">Stichwort oder Nummer</label><input id="q" name="q" type="search" value="{{ query }}"></div><div><label for="art">Art</label><select id="art" name="art"><option value="">Alle</option>{% for k in kinds %}<option{% if k == kind %} selected{% endif %}>{{ k }}</option>{% endfor %}</select></div><button>Filtern</button></form>
 <div id="geschaefte">{% include "politics/_business.html" %}</div>{% endblock %}

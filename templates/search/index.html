@@ -1,6 +1,6 @@
-{% extends "base.html" %}{% block title %}{% if query %}Suche nach «{{ query }}»{% else %}Suche{% endif %}{% endblock %}
-{% block content %}<h1>Suche</h1>
-<form class="filter" role="search"><div><label for="q">Suchbegriff</label><input id="q" name="q" type="search" value="{{ query }}"></div><button>Suchen</button></form>
-{% if query %}<p role="status">{{ results|length }} Treffer für «{{ query }}»</p>
-{% if results %}<ol class="list">{% for r in results %}<li><p class="muted">{{ r.kind }}{% if r.date %}, {{ r.date|date:"d.m.Y" }}{% endif %}</p><a href="{{ r.url }}">{{ r.title }}</a><p>{% if r.summary %}{{ r.summary }}{% else %}{{ r.body|truncatechars:150 }}{% endif %}</p></li>{% endfor %}</ol>
-{% else %}<p>Versuchen Sie ein anderes Wort, oder rufen Sie uns an: <a href="{{ site.phone_href }}">{{ site.phone }}</a>.</p>{% endif %}{% endif %}{% endblock %}
+{% extends "base.html" %}{% load ui django_htmx %}{% block head %}{% htmx_script %}{% endblock %}{% block title %}{% if query %}Suche nach «{{ query }}»{% else %}Suche{% endif %}{% endblock %}
+{% block h1 %}Suche{% endblock %}
+{% block band %}{% include "_searchbox.html" with placeholder="Was suchen Sie?" %}{% endblock %}
+{% block content %}{% if query %}<p role="status">{{ results|length }} Treffer für «{{ query }}»</p>{% endif %}
+{% if results %}<ol class="list results">{% for r in results %}<li><p class="meta">{{ r.kind }}{% if r.date %}, {{ r.date|date:"d.m.Y" }}{% endif %}</p><a href="{{ r.url }}">{{ r.title }}</a><p>{% if r.summary %}{{ r.summary }}{% else %}{{ r.body|truncatechars:150 }}{% endif %}</p></li>{% endfor %}</ol>
+{% else %}{% if query %}<p class="lead">Versuchen Sie ein anderes Wort, oder rufen Sie uns an: <a href="{{ site.phone|tel }}">{{ site.phone }}</a>.</p>{% endif %}{% include "_starts.html" %}{% endif %}{% endblock %}

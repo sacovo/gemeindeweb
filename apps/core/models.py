@@ -59,6 +59,20 @@ class SiteConfig(models.Model):
         validators=[RegexValidator(r"^#[0-9a-fA-F]{6}$", "Format: #1d5c4a")],
         help_text="Muss auf Weiss gut lesbar sein (Kontrast mindestens 4.5:1).",
     )
+    objection_authority = models.CharField(
+        "Einwendungen gehen an",
+        max_length=80,
+        default="Gemeinderat",
+        help_text="Steht bei Baugesuchen über der Postadresse der Gemeinde.",
+    )
+    building_department = models.ForeignKey(
+        "directory.Department",
+        models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="Zuständig für Baugesuche",
+    )
     council_name = models.CharField("Name des Parlaments", max_length=80, default="Gemeinderat")
     portal_url = models.URLField("Kantonales Dienstleistungsportal", blank=True)
     original_url = models.URLField("Offizielle Website", blank=True)
@@ -93,13 +107,19 @@ class SiteConfig(models.Model):
 
     def opening_status(self, now=None):
         now = timezone.localtime(now)
-        slots = [h for h in OpeningHours.objects.all() if h.weekday == now.weekday()]
+        hours = list(OpeningHours.objects.all())
+        slots = [h for h in hours if h.weekday == now.weekday()]
         for slot in slots:
             if slot.opens <= now.time() < slot.closes:
                 return {"open": True, "text": f"Jetzt offen bis {slot.closes:%H.%M} Uhr"}
         for slot in slots:
             if now.time() < slot.opens:
-                return {"open": False, "text": f"Geschlossen, öffnet um {slot.opens:%H.%M} Uhr"}
+                return {"open": False, "text": f"Geschlossen, öffnet heute um {slot.opens:%H.%M} Uhr"}
+        for days in range(1, 8):
+            for slot in hours:
+                if slot.weekday == (now.weekday() + days) % 7:
+                    day = "morgen" if days == 1 else f"am {slot.get_weekday_display()}"
+                    return {"open": False, "text": f"Geschlossen, öffnet {day} um {slot.opens:%H.%M} Uhr"}
         return {"open": False, "text": "Zurzeit geschlossen"}
 
 

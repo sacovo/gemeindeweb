@@ -12,7 +12,7 @@ def index(request):
         request,
         "politics/index.html",
         {
-            "upcoming": Session.objects.upcoming(),
+            "upcoming": [s.agenda_row for s in Session.objects.upcoming()],
             "past": Session.objects.past()[:8],
             "business": Business.objects.all()[:8],
         },
@@ -44,7 +44,13 @@ def business_list(request):
 
 def business(request, number):
     obj = get_object_or_404(Business.objects.prefetch_related("documents", "sessions"), number=number)
-    return render(request, "politics/business.html", {"business": obj})
+    sessions = sorted(obj.sessions.all(), key=lambda s: s.starts_at)
+    context = {
+        "business": obj,
+        "coming": [s.agenda_row for s in sessions if not s.is_past],
+        "past": [s.agenda_row for s in sessions if s.is_past],
+    }
+    return render(request, "politics/business.html", context)
 
 
 def calendar(request):
