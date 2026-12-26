@@ -1,0 +1,14 @@
+{
+ "about": "Way of the camera for the start page «Tal». LV95 east, north and metres above sea level. Points with a stop belong to a section of the page. clouds: level of the sea of clouds outside the commune. water: position in the list of points along the water, for the height shown. free: side that stays free of text, -1 left, 1 right.",
+ "path": [
+  {"stop": "erledigen", "eye": [2654300, 1156700, 3950], "look": [2664500, 1158300, 2300], "clouds": 2960, "water": 0.4, "free": 0},
+  {"eye": [2659800, 1157500, 2950], "look": [2666500, 1157700, 1950], "clouds": 2650, "water": 2.2, "free": 1},
+  {"stop": "politik", "eye": [2664900, 1156900, 2450], "look": [2668300, 1158900, 1850], "clouds": 2150, "water": 3.4, "free": 1},
+  {"eye": [2668000, 1158700, 2300], "look": [2667500, 1161500, 1650], "clouds": 1900, "water": 4.8, "free": 0},
+  {"stop": "termine", "eye": [2667800, 1161000, 2050], "look": [2666300, 1164000, 1300], "clouds": 1600, "water": 6.9, "free": -1},
+  {"eye": [2666500, 1164300, 1750], "look": [2665500, 1167000, 1080], "clouds": 1450, "water": 8.3, "free": 0},
+  {"stop": "bauen", "eye": [2666100, 1166300, 1560], "look": [2665050, 1167600, 1050], "clouds": 1400, "water": 9.3, "free": 1},
+  {"stop": "dorf", "eye": [2665560, 1167010, 1250], "look": [2664900, 1167720, 1050], "clouds": 1400, "water": 10, "free": -1}
+ ],
+ "water": [[2655800, 1158700], [2658200, 1157500], [2661500, 1157500], [2664600, 1156900], [2668700, 1158200], [2668100, 1159900], [2667500, 1161600], [2666500, 1163000], [2666200, 1165000], [2665900, 1166700], [2665100, 1167500]]
+}

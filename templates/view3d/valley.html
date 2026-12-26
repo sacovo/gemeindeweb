@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% load static ui votes_tags django_htmx view3d %}
+{% block title %}Startseite Tal{% endblock %}
+{% block description %}{{ site.full_name }}: vom Gletscher bis ins Dorf, mit allem, was Sie bei der Gemeinde erledigen.{% endblock %}
+{% block head %}{% htmx_script %}<link rel="stylesheet" href="{% static 'css/valley.css' %}"><script src="{% static 'js/valley.js' %}" type="module"></script>{% endblock %}
+{% block main %}
+<div class="tal" data-tal>
+<div class="tal-sky" aria-hidden="true"><img src="{{ base }}{{ still.small.file }}" srcset="{{ base }}{{ still.small.file }} {{ still.small.width }}w, {{ base }}{{ still.large.file }} {{ still.large.width }}w" sizes="100vw" width="{{ still.large.width }}" height="{{ still.large.height }}" alt="" fetchpriority="high"><canvas></canvas></div>
+
+<section class="stop start" id="erledigen" data-stop="erledigen"><div class="wrap">
+<div class="ask"><h1>Was möchten Sie erledigen?</h1>
+{% include "_searchbox.html" with placeholder="z. B. Umzug" %}</div>
+<nav class="post" aria-labelledby="haeufig"><h2 id="haeufig">Häufig gebraucht</h2>
+<ul>{% for s in services %}<li><a class="sign" href="{{ s.get_absolute_url }}"><span>{{ s.title }}</span></a></li>{% endfor %}
+<li><a class="sign" href="{% url 'services' %}"><span>Alle Dienstleistungen</span></a></li></ul></nav>
+</div></section>
+
+{% if vote_day %}<section class="stop" id="politik" data-stop="politik" aria-labelledby="politik-titel"><div class="wrap"><div class="board">
+<h2 id="politik-titel">Abstimmung vom {{ vote_day.date|date:"j. F Y" }}</h2>
+<ul class="list">{% for p in proposals %}<li><p class="meta">{{ p.get_level_display }}{% if p.outcome_label %}, {{ p.outcome_label }}{% endif %}</p><a href="{{ p.get_absolute_url }}">{{ p.display_title }}</a>{% vote_origin p as origin %}{% if origin %}<p class="meta">{{ origin }}</p>{% endif %}</li>{% endfor %}</ul>
+<a class="sign" href="{{ vote_day.get_absolute_url }}"><span>Alle Resultate</span></a></div></div></section>{% endif %}
+
+<section class="stop right" id="termine" data-stop="termine" aria-labelledby="termine-titel"><div class="wrap"><div class="board">
+<h2 id="termine-titel">Was ansteht</h2>
+{% agenda dates kinds=True %}
+<a class="sign" href="{% url 'events' %}"><span>Alle Veranstaltungen</span></a>
+<a class="sign" href="{% url 'notices' %}"><span>Fristen und Amtliches</span></a></div></div></section>
+
+{% if "parcel" in modules or "permits" in modules %}<section class="stop" id="bauen" data-stop="bauen" aria-labelledby="bauen-titel"><div class="wrap"><div class="board">
+{% if "parcel" in modules %}<h2 id="bauen-titel">Was gilt für mein Grundstück?</h2>
+<p>Zonen, Schutzgebiete und Naturgefahren zu einer Adresse, aus amtlichen Quellen.</p>
+<a class="sign" href="{% url 'parcel' %}"><span>Adresse eingeben</span></a>{% else %}<h2 id="bauen-titel">Bauen</h2>{% endif %}
+{% if "permits" in modules %}<p>Bauen oder umbauen: Masse prüfen, Unterlagen zusammenstellen, Gesuch vorbereiten.</p>
+<a class="sign" href="{% url 'permits' %}"><span>Baugesuch vorbereiten</span></a>{% endif %}</div></div></section>{% endif %}
+
+<section class="stop right" id="dorf" data-stop="dorf" aria-labelledby="dorf-titel"><div class="wrap"><div class="board">
+<h2 id="dorf-titel">Im Dorf</h2>
+<dl class="village"><div><dt>Schalter</dt><dd>{{ opening.text }}<br><a href="{{ site.phone_href }}">{{ site.phone }}</a></dd></div>
+{% if collection %}<div><dt>Nächste Abfuhr</dt><dd><a href="{{ collection.url }}">{{ collection.title }}</a><br>{{ collection.date|date:"l, j. F" }}{% if collection.meta %}, {{ collection.meta }}{% endif %}</dd></div>{% endif %}</dl>
+{% if "rooms" in modules %}<a class="sign" href="{% url 'rooms' %}"><span>Halle oder Raum finden</span></a>{% endif %}
+{% if "school" in modules %}<a class="sign" href="{% url 'school' %}"><span>Schulferien</span></a>{% endif %}
+<a class="sign" href="{% url 'living' %}"><span>Leben in {{ site.name }}</span></a></div></div></section>
+
+<nav class="course" aria-label="Abschnitte dieser Seite" data-course><div class="wrap"><div class="track">
+<div class="profile" aria-hidden="true" hidden data-profile><svg preserveAspectRatio="none"><path class="under"/><path class="line"/></svg><i data-here></i></div>
+<ul><li><a href="#erledigen">Erledigen</a></li>{% if vote_day %}<li><a href="#politik">Politik</a></li>{% endif %}<li><a href="#termine">Termine</a></li>{% if "parcel" in modules or "permits" in modules %}<li><a href="#bauen">Bauen</a></li>{% endif %}<li><a href="#dorf">Dorf</a></li></ul></div>
+<p class="height" aria-hidden="true" hidden data-height><b>0</b> m ü. M.</p>
+<div class="light" hidden data-light><label for="tageszeit">Tageszeit</label><input type="range" id="tageszeit" min="0" max="1435" step="5"><output for="tageszeit"></output></div>
+<button type="button" class="load" hidden data-load>3D-Flug laden, {{ megabytes|floatformat:1 }} MB</button>
+</div></nav>
+</div>
+<section class="tal-end" aria-labelledby="gelaende"><div class="wrap"><h2 id="gelaende">Dieses Tal gibt es</h2>
+<p>Gelände, Luftbild und Gebäude sind amtliche Daten der Gemeinde {{ label.example_place|default:data.name }}. {% if label.example_place %}{{ site.name }} ist erfunden. {% endif %}Der Flug folgt dem Wasser vom Gletscher bis ins Dorf. Sonne und Schatten sind für den jetzigen Zeitpunkt berechnet, die Schneegrenze richtet sich ungefähr nach der Jahreszeit. Das aktuelle Wetter sehen Sie nicht.</p>
+<p class="meta">Quelle: © swisstopo</p>
+<p><a href="{% url 'view3d' %}">Gemeinde in 3D frei erkunden</a><br><a href="{% url 'home' %}">Zur gewöhnlichen Startseite</a></p></div></section>
+{{ viewer|json_script:"tal-daten" }}<span hidden data-three="{% static 'js/vendor/three/three.view3d.min.js' %}" data-relief="{% static 'js/view3d-scene.js' %}" data-scene="{% static 'js/valley-scene.js' %}"></span>
+{% endblock %}

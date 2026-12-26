@@ -26,6 +26,6 @@ Existing and to be kept: the commune's accent colour as one strong field, tear-o
 ## Limits
 - Django templates, plain CSS, HTMX, no build step. Admin is django-unfold 0.113; extend it, do not fork it.
 - Strict CSP on public pages: no inline styles or scripts, nothing from other hosts.
-- Under 200 KB per page, under 30 KB of JavaScript.
+- Under 200 KB per page, under 30 KB of JavaScript. Exceptions: the 3D view, and the alternative start page `/tal/`, a showpiece that loads about 1.4 MB (up to 3 MB with close-ups). Its content must stay complete without JavaScript, without WebGL and with reduced motion.
 - The prototype notice stays visible. All official notices are invented examples.
 - Demo content is invented, except the 3D view and the national and cantonal vote results, which are real open data of Guttannen. Real data of a commune is labelled on every page that shows it. No real people.

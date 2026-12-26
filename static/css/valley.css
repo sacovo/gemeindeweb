@@ -1,0 +1,117 @@
+/* The start page «Tal». Signs are those of Swiss hiking trails: yellow, black, pointed. */
+:root{--sign:#ffcb05;--sign-ink:#17150f;--night:#10203f;--course:5.25rem;scroll-padding-bottom:calc(var(--course) + 1rem)}
+html:has(.tal){scroll-behavior:smooth}
+body:has(.tal){background:var(--night)}
+.tal ::selection{background:var(--sign);color:var(--sign-ink)}
+
+/* the header stands in the sky */
+body:has(.tal) .head{position:relative;z-index:2;color:#fff}
+.tal{position:relative;z-index:1}
+body:has(.tal) .bar{position:relative;z-index:2}
+.tal::before{content:"";position:absolute;z-index:-1;inset:-20rem 0 auto;height:71rem;background:linear-gradient(rgb(8 18 40/.7) 11rem,rgb(8 18 40/.5) 19rem,rgb(8 18 40/0) 30rem),radial-gradient(62rem 25rem at calc(50% - 21rem) 31rem,rgb(8 18 40/.55),rgb(8 18 40/.42) 45%,rgb(8 18 40/0) 100%);pointer-events:none}
+body:has(.tal) .head :is(.brand,.brand small,.search-link,.nav a){color:#fff}
+body:has(.tal) .head .menu-button{color:#fff;border-color:#fff}
+body:has(.tal) .head :focus-visible{outline-color:#fff}
+@media (max-width:56rem){body:has(.tal) .nav.open{background:var(--night);margin-inline:calc(-1*var(--gap));padding-inline:var(--gap)}body:has(.tal) .nav.open a{border-color:rgb(255 255 255/.3)}}
+
+.tal-sky{position:fixed;inset:0;height:100lvh;z-index:-2;overflow:hidden;background:linear-gradient(#17345f,#456a9a 55%,#9db8cf)}
+.tal-sky img{position:absolute;left:50%;bottom:4vh;width:min(150vw,96rem);max-width:none;height:auto;translate:-42% 0}
+.tal-sky canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.flying .tal-sky canvas{opacity:1}
+.flying .tal-sky img{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .tal-sky canvas{transition:opacity .9s cubic-bezier(.16,1,.3,1)}
+  .tal-sky img{transition:opacity .9s .5s,visibility 0s 1.4s}
+}
+@media (prefers-reduced-motion:reduce){html:has(.tal){scroll-behavior:auto}}
+
+.stop{position:relative;display:flex;align-items:center;min-height:100svh;margin:0;padding-block:6rem calc(var(--course) + 3rem)}
+.stop+.stop{margin-top:85vh}
+.stop>.wrap{width:100%}
+.start{align-items:flex-start;padding-top:clamp(1.5rem,7vh,5rem)}
+.start>.wrap{display:grid;gap:clamp(2rem,8vh,5rem) 4rem}
+.ask h1{color:#fff;font-size:clamp(2.35rem,1.2rem + 5vw,5rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;max-width:9.5em;margin-bottom:.45em;text-shadow:0 2px 28px rgb(8 18 40/.55)}
+.ask .searchbox{max-width:35rem}
+.ask .searchbox form{box-shadow:0 10px 34px rgb(8 18 40/.35)}
+.ask .suggest a{display:block;padding:.65rem .9rem;color:var(--ink);text-decoration:none}
+
+/* one sign: the point is cut from the element, so focus is drawn on the text inside */
+.sign{display:block;width:fit-content;max-width:100%;color:var(--sign-ink);text-decoration:none;font-weight:700;font-size:1.125rem;line-height:1.25;filter:drop-shadow(0 5px 10px rgb(8 18 40/.32))}
+.sign span{display:flex;align-items:center;min-height:52px;padding:.55rem 2.4rem .55rem 1.1rem;background:var(--sign);clip-path:polygon(0 0,calc(100% - 1.45rem) 0,100% 50%,calc(100% - 1.45rem) 100%,0 100%)}
+.sign:hover span{background:#ffdf5c;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.12em}
+.sign:focus-visible{outline:0}
+.sign:focus-visible span{background:var(--sign-ink);color:var(--sign);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.12em}
+@media (prefers-reduced-motion:no-preference){.sign span{transition:padding .35s cubic-bezier(.16,1,.3,1),background-color .15s}.sign:hover span{padding-right:3.1rem}}
+.board .sign{margin-top:.6rem}
+.board .sign+p{margin-top:1.75rem}
+
+/* the post */
+.post{position:relative;justify-self:start;padding-left:1.5rem;max-width:100%}
+.post::before{content:"";position:absolute;left:0;top:-1rem;bottom:-1.5rem;width:9px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#8d9196,#d9dce0 40%,#777b81)}
+.post h2{width:fit-content;margin:0 0 .7rem -1.5rem;padding:.45rem 1.1rem .5rem 1.5rem;position:relative;background:#fff;color:var(--sign-ink);font-size:1.125rem;letter-spacing:0;box-shadow:0 5px 14px rgb(8 18 40/.3)}
+.post ul{list-style:none;margin:0 0 0 -1.5rem;padding:0;position:relative;display:grid;gap:.5rem}
+.post .sign span{padding-left:1.5rem}
+
+/* what stands in the landscape */
+.board{max-width:30rem;padding:clamp(1.25rem,3vw,2rem);background:var(--paper);color:var(--ink);border-radius:4px;box-shadow:0 24px 60px rgb(8 18 40/.42)}
+.right .board{margin-left:auto}
+.board>:last-child{margin-bottom:0}
+.board h2{font-size:clamp(1.6rem,1.3rem + 1.2vw,2.15rem);letter-spacing:-.02em;margin-bottom:.55em}
+.board .day{border-top-color:var(--accent)}
+.village{margin:0 0 1.25rem;border-top:1px solid var(--line)}
+.village div{padding-block:.8rem;border-bottom:1px solid var(--line)}
+.village dt{color:var(--muted)}
+.village dd{margin:0;font-weight:700}
+.village dd a{display:inline-block;padding-block:.2rem;color:var(--ink);text-decoration-color:var(--accent)}
+
+/* course and height */
+.course{position:sticky;bottom:0;z-index:3;margin-top:4rem;background:var(--sign-ink);color:#fff}
+.course>.wrap{display:flex;align-items:center;gap:0 1.75rem;min-height:var(--course)}
+.track{position:relative;flex:1;min-width:0}
+.course ul{display:flex;list-style:none;margin:0;padding:0}
+.course li{flex:1}
+.course a{display:flex;align-items:center;justify-content:center;min-height:var(--course);padding:.35rem .25rem;color:#fff;font-weight:700;text-decoration:none;position:relative}
+.course a:hover{text-decoration:underline}
+.course a[aria-current]{color:var(--sign)}
+.course :focus-visible{outline-color:var(--sign);outline-offset:-4px}
+.course p{margin:0}
+.live a{align-items:flex-end;padding-bottom:.3rem;font-size:1rem;line-height:1.2}
+.profile{position:absolute;inset:.55rem 0 auto;height:2.6rem}
+.profile svg{display:block;width:100%;height:100%;overflow:visible}
+.profile .line{fill:none;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.profile .under{fill:rgb(255 255 255/.14)}
+.profile i{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--sign);border:3px solid var(--sign-ink);box-sizing:content-box}
+.height{width:7.75rem;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.height b{font-size:1.35rem}
+.light{width:11rem;display:grid;grid-template-columns:1fr auto;gap:0 .5rem;font-size:.95rem}
+.light label{font-weight:400}
+.light output{font-variant-numeric:tabular-nums;font-weight:700}
+.light input{grid-area:2/1/3/-1;width:100%;height:24px;margin:0;accent-color:var(--sign);cursor:pointer}
+.load{background:var(--sign);border-color:var(--sign);color:var(--sign-ink);min-height:44px}
+[hidden]{display:none!important}
+
+.tal-end{position:relative;z-index:1;background:var(--paper);padding-block:var(--section)}
+.tal-end p{max-width:42rem}
+.tal-end a{display:inline-block;padding-block:.35rem}
+body:has(.tal) .foot{position:relative;z-index:1}
+
+@media (min-width:56.01rem){
+  .start>.wrap{grid-template-columns:minmax(0,1fr) auto}
+  .post{justify-self:end;margin-top:.5rem}
+}
+@media (max-width:56rem){
+  :root{--course:4.25rem}
+  .light{display:none}
+  .stop:not(.start){align-items:flex-end}
+  .stop+.stop{margin-top:70vh}
+  .start>.wrap{gap:38svh}
+  .board{max-width:34rem}
+  .course>.wrap{gap:0 .5rem}
+  .profile{height:2.1rem}
+  .height{width:5.5rem;font-size:.85rem;line-height:1.1}
+  .height b{display:block;font-size:1.2rem}
+  .live a{font-size:.95rem;padding-bottom:.25rem}
+}
+@media (max-width:26rem){.live a{font-size:.8rem}}
+@media print{.tal-sky,.course{display:none}.stop{min-height:0;padding:0}.stop+.stop{margin-top:1rem}.ask h1{color:#000;text-shadow:none}}
+@media (max-width:56rem) and (max-height:42rem){.start>.wrap{gap:3rem}}

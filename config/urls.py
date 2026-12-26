@@ -2,9 +2,12 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
+from apps.view3d.landing import valley
+
 urlpatterns = [
     path("", include("apps.core.urls")),
     path("leben/3d/", include("apps.view3d.urls")),
+    path("tal/", valley, name="valley"),
     path("suche/", include("apps.search.urls")),
     path("dienstleistungen/", include("apps.services.urls")),
     path("entsorgung/", include("apps.waste.urls")),

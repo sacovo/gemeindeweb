@@ -148,16 +148,18 @@ Vor dem Einschalten der Räume erfassen Sie Gebäude, Räume, Nutzergruppen und 
 Das Modul zeigt die Gemeinde als Modell und auf historischen Karten. Die Daten bereitet ein eigener Container vor, nie der Webserver. Er lädt offene Daten von swisstopo, langsam und nur einmal. Bricht er ab, starten Sie ihn einfach nochmals.
 
 ```sh
-docker compose run --rm view3d build_view3d 4082   # BFS-Nummer der Gemeinde
+docker compose run --rm view3d build_view3d 782   # BFS-Nummer der Gemeinde
 ```
 
 Das Ergebnis liegt in `var/view3d`, dazu ein Archiv mit Prüfsumme. Auf dem Server installieren Sie es so:
 
 ```sh
-python manage.py install_view3d https://…/view3d-4082-2027-01-05.tar.gz --sha256 …
+python manage.py install_view3d https://…/view3d-782-2027-01-05.tar.gz --sha256 …
 ```
 
 `VIEW3D_ROOT` nennt den Ordner auf dem Server. Er muss ausserhalb des Containers liegen und für ihn beschreibbar sein. Danach schalten Sie das Modul unter «Gemeinde» ein. Orte und Beschreibung pflegen Sie in der Verwaltung. Mit `--texts datei.json` gehören sie zum Datensatz. Einmal im Jahr genügt ein neuer Durchlauf.
+
+**Startseite «Tal»:** Unter `/tal/` gibt es eine zweite, mutigere Startseite. Wer scrollt, fliegt durch das Gelände der Gemeinde, mit Sonnenstand und Schatten der aktuellen Uhrzeit. Suche, Aufgaben und Termine stehen auch ohne 3D da. Die Seite erscheint nur, wenn 3D-Daten vorhanden sind und jemand den Flugweg der Gemeinde festgelegt hat: `apps/view3d/flights/<BFS-Nummer>.json`, als Vorlage dient `782.json`.
 
 ### KI-Hilfe für die Verwaltung
 
