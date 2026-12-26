@@ -4,7 +4,9 @@ from urllib.parse import urlparse
 
 from celery.schedules import crontab
 from django.core.exceptions import ImproperlyConfigured
+from django.templatetags.static import static
 from django.urls import reverse_lazy
+from django.utils.module_loading import import_string
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.environ.get("DEBUG", "0") == "1"
@@ -114,54 +116,220 @@ if not DEBUG:
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 
-def _item(title, icon, name):
-    return {"title": title, "icon": icon, "link": reverse_lazy(f"admin:{name}_changelist")}
+def _item(title, icon, name, permission=None):
+    item = {"title": title, "icon": icon, "link": reverse_lazy(f"admin:{name}_changelist")}
+    if permission:
+        item["permission"] = permission
+    return item
+
+
+def _nav_call(dotted_path):
+    def _resolver(request):
+        return import_string(dotted_path)(request)
+
+    return _resolver
 
 
 UNFOLD = {
-    "SITE_TITLE": "Gemeindeweb",
-    "SITE_HEADER": "Gemeindeweb",
+    "SITE_TITLE": "apps.core.admin_theme.site_title",
+    "SITE_HEADER": "apps.core.admin_theme.site_header",
+    "SITE_SUBHEADER": "apps.core.admin_theme.site_subheader",
     "SITE_SYMBOL": "account_balance",
     "SHOW_VIEW_ON_SITE": True,
+    "THEME_BASE": "stone",
+    "THEME_ACCENT": "neutral",
+    "ENVIRONMENT": "apps.core.admin_theme.environment_callback",
+    "DASHBOARD_CALLBACK": "apps.core.admin_dashboard.dashboard_callback",
+    "STYLES": [
+        lambda request: "/theme.css",
+        lambda request: static("css/admin.css"),
+    ],
+    "COMMAND": {
+        "search_models": True,
+        "show_history": True,
+    },
     "SIDEBAR": {
         "show_search": True,
+        "show_all_applications": False,
         "navigation": [
             {
-                "title": "Inhalte",
+                "title": "Tägliche Arbeit",
                 "items": [
-                    _item("Dienstleistungen", "task_alt", "services_service"),
-                    _item("Themen", "category", "services_topic"),
-                    _item("Neuigkeiten", "newspaper", "news_article"),
-                    _item("Veranstaltungen", "event", "news_event"),
-                    _item("Abteilungen", "groups", "directory_department"),
+                    {
+                        "title": "Übersicht",
+                        "icon": "dashboard",
+                        "link": reverse_lazy("admin:index"),
+                        "permission": "apps.core.admin_nav.can_view_dashboard",
+                    },
+                    {
+                        "title": "Amtliche Mitteilungen",
+                        "icon": "gavel",
+                        "link": reverse_lazy("admin:notices_notice_changelist"),
+                        "permission": "apps.core.admin_nav.can_view_notices",
+                        "badge": "apps.core.admin_nav.notices_badge",
+                        "badge_variant": "warning",
+                    },
+                    {
+                        "title": "Entsorgung",
+                        "icon": "calendar_month",
+                        "link": _nav_call("apps.core.admin_nav.waste_entry_link"),
+                        "active": _nav_call("apps.core.admin_nav.is_waste_active"),
+                        "permission": "apps.core.admin_nav.can_view_waste",
+                    },
+                    {
+                        "title": "Dienstleistungen",
+                        "icon": "task_alt",
+                        "link": _nav_call("apps.core.admin_nav.services_entry_link"),
+                        "active": _nav_call("apps.core.admin_nav.is_services_active"),
+                        "permission": "apps.core.admin_nav.can_view_services_area",
+                    },
+                    {
+                        "title": "Aktuelles",
+                        "icon": "newspaper",
+                        "link": _nav_call("apps.core.admin_nav.news_entry_link"),
+                        "active": _nav_call("apps.core.admin_nav.is_news_active"),
+                        "permission": "apps.core.admin_nav.can_view_news_area",
+                    },
+                    {
+                        "title": "Politik",
+                        "icon": "folder_open",
+                        "link": _nav_call("apps.core.admin_nav.politics_entry_link"),
+                        "active": _nav_call("apps.core.admin_nav.is_politics_active"),
+                        "permission": "apps.core.admin_nav.can_view_politics_area",
+                    },
                 ],
             },
             {
-                "title": "Amtliches",
+                "title": "Notfall & Betrieb",
+                "separator": True,
                 "items": [
-                    _item("Amtliche Mitteilungen", "gavel", "notices_notice"),
-                    _item("Sitzungen", "event_seat", "politics_session"),
-                    _item("Geschäfte", "folder_open", "politics_business"),
+                    {
+                        "title": "Notfallmeldung",
+                        "icon": "warning",
+                        "link": _nav_call("apps.core.admin_nav.siteconfig_link"),
+                        "active": _nav_call("apps.core.admin_nav.is_siteconfig_active"),
+                        "permission": "apps.core.admin_nav.can_view_siteconfig",
+                        "badge": "apps.core.admin_nav.emergency_badge",
+                        "badge_variant": "danger",
+                        "badge_style": "solid",
+                    },
                 ],
             },
             {
-                "title": "Entsorgung",
+                "title": "Stammdaten & Technik",
+                "separator": True,
+                "collapsible": True,
                 "items": [
-                    _item("Abfallarten", "delete", "waste_wastetype"),
-                    _item("Sammelpläne", "calendar_month", "waste_schedule"),
-                    _item("Sammeltage", "today", "waste_collectiondate"),
-                    _item("Zonen", "map", "waste_zone"),
-                ],
-            },
-            {
-                "title": "Einstellungen",
-                "items": [
-                    _item("Gemeinde", "settings", "core_siteconfig"),
-                    _item("Suchbegriffe", "manage_search", "search_synonym"),
-                    _item("Weiterleitungen", "alt_route", "core_legacyredirect"),
-                    _item("Benutzer", "person", "auth_user"),
+                    {
+                        "title": "Gemeinde",
+                        "icon": "settings",
+                        "link": _nav_call("apps.core.admin_nav.siteconfig_link"),
+                        "active": _nav_call("apps.core.admin_nav.is_siteconfig_active"),
+                        "permission": "apps.core.admin_nav.can_view_siteconfig",
+                    },
+                    _item("Suchbegriffe", "manage_search", "search_synonym", "apps.core.admin_nav.can_view_synonyms"),
+                    _item(
+                        "Weiterleitungen",
+                        "alt_route",
+                        "core_legacyredirect",
+                        "apps.core.admin_nav.can_view_redirects",
+                    ),
+                    _item("Benutzer", "person", "auth_user", "apps.core.admin_nav.can_view_users"),
+                    _item("Gruppen", "group", "auth_group", "apps.core.admin_nav.can_view_groups"),
                 ],
             },
         ],
     },
+    "TABS": [
+        {
+            "models": [
+                "waste.schedule",
+                "waste.collectiondate",
+                "waste.wastetype",
+                "waste.zone",
+            ],
+            "items": [
+                {
+                    "title": "Sammelpläne",
+                    "link": reverse_lazy("admin:waste_schedule_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_schedules",
+                },
+                {
+                    "title": "Sammeltage",
+                    "link": reverse_lazy("admin:waste_collectiondate_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_collectiondates",
+                },
+                {
+                    "title": "Abfallarten",
+                    "link": reverse_lazy("admin:waste_wastetype_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_wastetypes",
+                },
+                {
+                    "title": "Zonen",
+                    "link": reverse_lazy("admin:waste_zone_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_zones",
+                },
+            ],
+        },
+        {
+            "models": [
+                "services.service",
+                "services.topic",
+                "directory.department",
+            ],
+            "items": [
+                {
+                    "title": "Dienstleistungen",
+                    "link": reverse_lazy("admin:services_service_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_services",
+                },
+                {
+                    "title": "Themen",
+                    "link": reverse_lazy("admin:services_topic_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_topics",
+                },
+                {
+                    "title": "Abteilungen",
+                    "link": reverse_lazy("admin:directory_department_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_departments",
+                },
+            ],
+        },
+        {
+            "models": [
+                "news.article",
+                "news.event",
+            ],
+            "items": [
+                {
+                    "title": "Neuigkeiten",
+                    "link": reverse_lazy("admin:news_article_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_articles",
+                },
+                {
+                    "title": "Veranstaltungen",
+                    "link": reverse_lazy("admin:news_event_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_events",
+                },
+            ],
+        },
+        {
+            "models": [
+                "politics.business",
+                "politics.session",
+            ],
+            "items": [
+                {
+                    "title": "Geschäfte",
+                    "link": reverse_lazy("admin:politics_business_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_businesses",
+                },
+                {
+                    "title": "Sitzungen",
+                    "link": reverse_lazy("admin:politics_session_changelist"),
+                    "permission": "apps.core.admin_nav.can_view_sessions",
+                },
+            ],
+        },
+    ],
 }

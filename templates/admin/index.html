@@ -1,0 +1,237 @@
+{% extends "admin/base_site.html" %}
+{% load unfold %}
+
+{% block content %}
+    <div class="flex flex-col gap-6">
+        {% if dashboard_emergency_message %}
+            <div class="admin-emergency-strip">
+                <div class="flex flex-wrap items-center gap-3 min-w-0">
+                    {% include "unfold/helpers/label.html" with text="Notfallmeldung aktiv" variant="danger" icon="warning" %}
+                    <span class="font-medium break-words">{{ dashboard_emergency_message }}</span>
+                </div>
+                {% if dashboard_can_edit_emergency %}
+                    {% component "unfold/components/button.html" with href=dashboard_siteconfig_url variant="default" size="sm" %}
+                        Ändern oder aufheben
+                    {% endcomponent %}
+                {% endif %}
+            </div>
+        {% endif %}
+
+        {% if dashboard_quick_actions %}
+            <section class="flex flex-col gap-3">
+                <h2 class="font-semibold text-base text-important">Häufige Aufgaben</h2>
+                <div class="admin-quick-actions">
+                    {% for item in dashboard_quick_actions %}
+                        {% if item.primary %}
+                            {% component "unfold/components/button.html" with href=item.url icon=item.icon variant="primary" size="md" %}
+                                {{ item.title }}
+                            {% endcomponent %}
+                        {% else %}
+                            {% component "unfold/components/button.html" with href=item.url icon=item.icon variant="default" size="md" %}
+                                {{ item.title }}
+                            {% endcomponent %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% if dashboard_has_any_card %}
+            <section class="flex flex-col gap-3">
+                <h2 class="font-semibold text-base text-important">Was Aufmerksamkeit braucht</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                    <div class="flex flex-col gap-6 min-w-0">
+                        {% if dashboard_notices %}
+                            {% component "unfold/components/card.html" with title="Amtliche Mitteilungen" %}
+                                <div class="flex flex-col gap-5">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-2">
+                                            <h3 class="font-semibold text-sm text-important">Offene Entwürfe</h3>
+                                            {% if dashboard_notices.drafts %}
+                                                <a href="{{ dashboard_notices.drafts_url }}" class="text-xs underline underline-offset-2 text-subtle hover:text-important">Alle anzeigen</a>
+                                            {% endif %}
+                                        </div>
+                                        {% if dashboard_notices.drafts %}
+                                            <ul class="divide-y divide-base-200 dark:divide-base-800 border-t border-base-200 dark:border-base-800">
+                                                {% for notice in dashboard_notices.drafts %}
+                                                    <li class="admin-list-row flex items-center justify-between gap-3">
+                                                        <a href="{% url 'admin:notices_notice_change' notice.pk %}" class="font-medium text-important hover:underline truncate">{{ notice.title }}</a>
+                                                        <div class="flex items-center gap-2 shrink-0">
+                                                            <span class="text-xs text-subtle">{{ notice.get_kind_display }}</span>
+                                                            {% include "unfold/helpers/label.html" with text="Entwurf" variant="warning" size="md" %}
+                                                        </div>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% else %}
+                                            <p class="text-subtle">Keine offenen Entwürfe.</p>
+                                        {% endif %}
+                                    </div>
+
+                                    <div>
+                                        <h3 class="font-semibold text-sm text-important mb-2">Frist oder Ablauf in den nächsten 7 Tagen</h3>
+                                        {% if dashboard_notices.expiring %}
+                                            <ul class="divide-y divide-base-200 dark:divide-base-800 border-t border-base-200 dark:border-base-800">
+                                                {% for notice in dashboard_notices.expiring %}
+                                                    <li class="admin-list-row flex items-center justify-between gap-3">
+                                                        <a href="{% url 'admin:notices_notice_change' notice.pk %}" class="font-medium text-important hover:underline truncate">{{ notice.title }}</a>
+                                                        <span class="text-xs text-subtle tabular-nums shrink-0">
+                                                            {% if notice.deadline %}Frist {{ notice.deadline|date:"d.m." }}{% endif %}
+                                                            {% if notice.public_until %}· bis {{ notice.public_until|date:"d.m." }}{% endif %}
+                                                        </span>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% else %}
+                                            <p class="text-subtle">Keine Fristen in den nächsten 7 Tagen.</p>
+                                        {% endif %}
+                                    </div>
+
+                                    {% if dashboard_notices.scheduled %}
+                                        <div>
+                                            <h3 class="font-semibold text-sm text-important mb-2">Geplant</h3>
+                                            <ul class="divide-y divide-base-200 dark:divide-base-800 border-t border-base-200 dark:border-base-800">
+                                                {% for notice in dashboard_notices.scheduled %}
+                                                    <li class="admin-list-row flex items-center justify-between gap-3">
+                                                        <a href="{% url 'admin:notices_notice_change' notice.pk %}" class="font-medium text-important hover:underline truncate">{{ notice.title }}</a>
+                                                        <span class="text-xs text-subtle tabular-nums shrink-0">ab {{ notice.published_on|date:"d.m.Y" }}</span>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            {% endcomponent %}
+                        {% endif %}
+
+                        {% if dashboard_politics %}
+                            {% component "unfold/components/card.html" with title="Politik" %}
+                                {% if dashboard_politics.next_session %}
+                                    <div class="flex flex-col gap-3">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            {% if dashboard_politics.session_url %}
+                                                <a href="{{ dashboard_politics.session_url }}" class="font-medium text-important hover:underline">{{ dashboard_politics.next_session.title }}</a>
+                                            {% else %}
+                                                <span class="font-medium text-important">{{ dashboard_politics.next_session.title }}</span>
+                                            {% endif %}
+                                            <span class="text-xs text-subtle tabular-nums">{{ dashboard_politics.next_session.starts_at|date:"d.m.Y, H.i" }} Uhr</span>
+                                        </div>
+                                        {% if dashboard_politics.can_view_businesses %}
+                                            <div class="flex flex-wrap gap-2 text-sm">
+                                                {% if dashboard_politics.missing_docs_count %}
+                                                    <a href="{{ dashboard_politics.business_url }}" class="inline-flex items-center gap-1.5 text-important hover:underline">
+                                                        {% include "unfold/helpers/label.html" with text=dashboard_politics.missing_docs_count variant="warning" size="md" %}
+                                                        <span>Geschäfte ohne Dokumente</span>
+                                                    </a>
+                                                {% else %}
+                                                    <span class="text-subtle">Alle Geschäfte dieser Sitzung haben Dokumente.</span>
+                                                {% endif %}
+                                                {% if dashboard_politics.missing_summary_count %}
+                                                    <span class="text-subtle">· {{ dashboard_politics.missing_summary_count }} ohne Kurzbeschreibung</span>
+                                                {% endif %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                {% else %}
+                                    <p class="text-subtle">Keine bevorstehende Sitzung erfasst.</p>
+                                {% endif %}
+                            {% endcomponent %}
+                        {% endif %}
+                    </div>
+
+                    <div class="flex flex-col gap-6 min-w-0">
+                        {% if dashboard_waste %}
+                            {% component "unfold/components/card.html" with title="Entsorgung" %}
+                                <div class="flex flex-col gap-5">
+                                    {% if dashboard_waste.can_view_collectiondates %}
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-2">
+                                                <h3 class="font-semibold text-sm text-important">Nächste 14 Tage</h3>
+                                                <a href="{{ dashboard_waste.collectiondates_url }}" class="text-xs underline underline-offset-2 text-subtle hover:text-important">Alle Sammeltage</a>
+                                            </div>
+                                            {% if dashboard_waste.upcoming_collections %}
+                                                <ul class="divide-y divide-base-200 dark:divide-base-800 border-t border-base-200 dark:border-base-800">
+                                                    {% for col in dashboard_waste.upcoming_collections %}
+                                                        <li class="admin-list-row flex flex-wrap items-center justify-between gap-2">
+                                                            <div class="flex items-center gap-2 min-w-0">
+                                                                <span class="text-xs text-subtle tabular-nums shrink-0">{{ col.date|date:"d.m." }}</span>
+                                                                <a href="{% url 'admin:waste_collectiondate_change' col.pk %}" class="font-medium text-important hover:underline truncate">{{ col.waste_type.name }}</a>
+                                                                <span class="text-xs text-subtle truncate">{% if col.zone %}{{ col.zone.name }}{% else %}Ganze Gemeinde{% endif %}</span>
+                                                            </div>
+                                                            {% if col.note %}
+                                                                {% include "unfold/helpers/label.html" with text="Verschoben" variant="warning" size="md" %}
+                                                            {% endif %}
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                            {% else %}
+                                                <p class="text-subtle">Keine Sammeltage in den nächsten 14 Tagen.</p>
+                                            {% endif %}
+                                        </div>
+                                    {% endif %}
+
+                                    {% if dashboard_waste.can_view_schedules and dashboard_waste.ending_schedules %}
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-2">
+                                                <h3 class="font-semibold text-sm text-important">Sammelpläne laufen bald aus</h3>
+                                                <a href="{{ dashboard_waste.schedules_url }}" class="text-xs underline underline-offset-2 text-subtle hover:text-important">Sammelpläne</a>
+                                            </div>
+                                            <ul class="divide-y divide-base-200 dark:divide-base-800 border-t border-base-200 dark:border-base-800">
+                                                {% for schedule in dashboard_waste.ending_schedules %}
+                                                    <li class="admin-list-row flex items-center justify-between gap-3">
+                                                        <a href="{% url 'admin:waste_schedule_change' schedule.pk %}" class="font-medium text-important hover:underline truncate">{{ schedule.waste_type.name }} ({% if schedule.zone %}{{ schedule.zone.name }}{% else %}Ganze Gemeinde{% endif %})</a>
+                                                        <span class="text-xs text-subtle tabular-nums shrink-0">bis {{ schedule.ends_on|date:"d.m.Y" }}</span>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            {% endcomponent %}
+                        {% endif %}
+
+                        {% if dashboard_services %}
+                            {% component "unfold/components/card.html" with title="Dienstleistungen" %}
+                                <div class="flex flex-col gap-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-important">
+                                            {% if dashboard_services.stale_count %}
+                                                <strong class="tabular-nums">{{ dashboard_services.stale_count }}</strong> von <span class="tabular-nums">{{ dashboard_services.total_count }}</span> nicht geprüft oder älter als 12 Monate.
+                                            {% else %}
+                                                Alle <span class="tabular-nums">{{ dashboard_services.total_count }}</span> Dienstleistungen sind aktuell geprüft.
+                                            {% endif %}
+                                        </span>
+                                        {% if dashboard_services.stale_count %}
+                                            <a href="{{ dashboard_services.stale_url }}" class="text-xs underline underline-offset-2 text-subtle hover:text-important">Prüfliste öffnen</a>
+                                        {% endif %}
+                                    </div>
+                                    {% if dashboard_services.draft_count %}
+                                        <p class="text-subtle"><span class="tabular-nums">{{ dashboard_services.draft_count }}</span> als Entwurf gespeichert.</p>
+                                    {% endif %}
+                                </div>
+                            {% endcomponent %}
+                        {% endif %}
+
+                        {% if dashboard_news and dashboard_news.scheduled %}
+                            {% component "unfold/components/card.html" with title="Neuigkeiten" %}
+                                <h3 class="font-semibold text-sm text-important mb-2">Geplant</h3>
+                                <ul class="divide-y divide-base-200 dark:divide-base-800 border-t border-base-200 dark:border-base-800">
+                                    {% for article in dashboard_news.scheduled %}
+                                        <li class="admin-list-row flex items-center justify-between gap-3">
+                                            <a href="{% url 'admin:news_article_change' article.pk %}" class="font-medium text-important hover:underline truncate">{{ article.title }}</a>
+                                            <span class="text-xs text-subtle tabular-nums shrink-0">ab {{ article.published_on|date:"d.m.Y" }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endcomponent %}
+                        {% endif %}
+                    </div>
+                </div>
+            </section>
+        {% elif not dashboard_quick_actions %}
+            <div class="rounded-default border border-base-200 bg-white px-6 py-5 text-subtle dark:border-base-800 dark:bg-base-900">
+                Für Ihr Konto sind keine Bearbeitungsbereiche freigegeben.
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

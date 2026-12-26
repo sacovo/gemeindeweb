@@ -1,0 +1,6 @@
+{% if original and original.schedule_id %}
+    <div class="admin-status-strip justify-between">
+        <span>Dieser Termin stammt aus einem Sammelplan und kann nur dort verschoben werden.</span>
+        <a href="{% url 'admin:waste_schedule_change' original.schedule_id %}" class="underline underline-offset-2 font-medium shrink-0">Sammelplan öffnen</a>
+    </div>
+{% endif %}
