@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Aktuelles{% endblock %}
+{% block content %}<h1>Aktuelles</h1><ul class="list">{% for a in page %}<li><p class="muted">{{ a.published_on|date:"j. F Y" }}</p><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></li>{% endfor %}</ul>{% include "_pager.html" %}{% endblock %}

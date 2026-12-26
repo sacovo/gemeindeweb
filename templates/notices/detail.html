@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load ui %}{% block title %}{{ notice }}{% endblock %}
+{% block content %}<p class="crumbs"><a href="{% url 'notices' %}">Amtliche Mitteilungen</a></p><h1>{{ notice }}</h1>
+{% if notice.is_example %}<p class="example">Erfundenes Beispiel. Personen und Vorhaben gibt es nicht.</p>{% endif %}
+<div class="with-aside"><div><dl class="facts"><dt>Art</dt><dd>{{ notice.get_kind_display }}</dd>{% if notice.applicant %}<dt>Bauherrschaft</dt><dd>{{ notice.applicant }}</dd>{% endif %}{% if notice.location %}<dt>Standort</dt><dd>{{ notice.location }}</dd>{% endif %}<dt>Publiziert</dt><dd>{{ notice.published_on|date:"j. F Y" }}</dd>{% if notice.deadline %}<dt>Frist bis</dt><dd><strong>{{ notice.deadline|date:"l, j. F Y" }}</strong></dd>{% endif %}{% if notice.display_place %}<dt>Auflage</dt><dd>{{ notice.display_place }}</dd>{% endif %}</dl>
+<div class="prose">{{ notice.body|rich }}</div>
+{% if notice.public_until %}<p class="muted">Diese Seite wird nach dem {{ notice.public_until|date:"j. F Y" }} automatisch entfernt.</p>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}

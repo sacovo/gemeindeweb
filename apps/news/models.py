@@ -1,0 +1,82 @@
+from django.db import models
+from django.db.models import Q
+from django.urls import reverse
+from django.utils import timezone
+
+from apps.core.models import HtmlField
+
+
+class ArticleQuerySet(models.QuerySet):
+    def published(self):
+        return self.filter(published_on__lte=timezone.localdate())
+
+
+class Article(models.Model):
+    title = models.CharField("Titel", max_length=240)
+    published_on = models.DateField("Datum", default=timezone.localdate)
+    body = HtmlField("Text", blank=True)
+    source_url = models.URLField("Quelle", max_length=500, blank=True)
+
+    objects = ArticleQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["-published_on", "-pk"]
+        verbose_name = "Neuigkeit"
+        verbose_name_plural = "Neuigkeiten"
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("article", args=[self.pk])
+
+    def search_document(self):
+        if self.published_on > timezone.localdate():
+            return None
+        return {"kind": "Aktuelles", "title": self.title, "summary": "", "body": self.body, "date": self.published_on}
+
+
+class EventQuerySet(models.QuerySet):
+    def upcoming(self):
+        today = timezone.localdate()
+        return self.filter(Q(starts_on__gte=today) | Q(ends_on__gte=today)).order_by("starts_on", "title")
+
+    def starting(self):
+        """Without series that began earlier; they would fill every list for years."""
+        return self.upcoming().filter(starts_on__gte=timezone.localdate())
+
+    def running(self):
+        return self.upcoming().filter(starts_on__lt=timezone.localdate()).order_by("ends_on", "title")
+
+
+class Event(models.Model):
+    title = models.CharField("Titel", max_length=240)
+    starts_on = models.DateField("Von")
+    ends_on = models.DateField("Bis", null=True, blank=True)
+    location = models.CharField("Ort", max_length=200, blank=True)
+    organiser = models.CharField("Veranstalter", max_length=200, blank=True)
+    description = HtmlField("Beschreibung", blank=True)
+    source_url = models.URLField("Weitere Angaben", max_length=500, blank=True)
+
+    objects = EventQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["starts_on", "title"]
+        verbose_name = "Veranstaltung"
+        verbose_name_plural = "Veranstaltungen"
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("event", args=[self.pk])
+
+    def search_document(self):
+        return {
+            "kind": "Veranstaltung",
+            "title": self.title,
+            "summary": self.location,
+            "body": self.description,
+            "date": self.starts_on,
+            "visible_until": self.ends_on or self.starts_on,
+        }

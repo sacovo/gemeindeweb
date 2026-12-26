@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load ui %}{% block title %}{{ department }}{% endblock %}
+{% block content %}<p class="crumbs"><a href="{% url 'departments' %}">Verwaltung</a></p><h1>{{ department }}</h1><div class="with-aside"><div>
+{% if department.address %}<p>{{ department.address }}</p>{% endif %}
+{% if services %}<h2>Dienstleistungen</h2>{% include "services/_list.html" %}{% endif %}
+{% if department.description %}<h2>Aufgaben</h2><div class="prose">{{ department.description|rich }}</div>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}

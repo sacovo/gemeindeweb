@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Seite nicht gefunden{% endblock %}
+{% block content %}<h1>Diese Seite gibt es nicht</h1><p class="lead">Vielleicht wurde sie verschoben oder gelöscht.</p><form class="filter" role="search" action="{% url 'search' %}"><div><label for="q">Suchen Sie danach</label><input id="q" name="q" type="search"></div><button>Suchen</button></form>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Dienstleistungen{% endblock %}
+{% block content %}<h1>Dienstleistungen</h1>
+<h2>Nach Thema</h2><ul class="plain columns">{% for t in topics %}{% if t.count %}<li><a href="{{ t.get_absolute_url }}">{{ t.name }}</a> <span class="muted">({{ t.count }})</span></li>{% endif %}{% endfor %}</ul>
+<h2 id="az">Von A bis Z</h2>
+<p>{% if online %}{{ total }} online verfügbar. <a href="{% url 'services' %}#az">Alle anzeigen</a>{% else %}{{ total }} insgesamt. <a href="?online=1#az">Nur online verfügbare</a>{% endif %}</p>
+<nav aria-label="Buchstaben"><ul class="letters">{% for letter, items in groups %}<li><a href="#buchstabe-{{ letter }}">{{ letter }}</a></li>{% endfor %}</ul></nav>
+{% for letter, services in groups %}<h3 id="buchstabe-{{ letter }}">{{ letter }}</h3>{% include "services/_list.html" %}{% endfor %}{% endblock %}

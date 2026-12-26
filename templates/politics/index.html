@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Politik{% endblock %}
+{% block content %}<h1>Politik</h1><div class="cols even"><section aria-labelledby="s"><h2 id="s">Nächste Sitzungen</h2>
+<ol class="agenda">{% for s in upcoming %}<li>{{ s.local_date|dateblock }}<div><a href="{{ s.get_absolute_url }}">{{ s.title }}</a><p class="muted">{{ s.starts_at|date:"H.i" }} Uhr{% if s.location %}, {{ s.location }}{% endif %}</p></div></li>{% empty %}<li>Keine Termine erfasst.</li>{% endfor %}</ol>
+<p><a class="button quiet" href="{% url 'politics_calendar' %}">Termine in den Kalender übernehmen</a></p>
+<h2>Vergangene Sitzungen</h2><ul class="plain">{% for s in past %}<li><a href="{{ s.get_absolute_url }}">{{ s.local_date|date:"j. F Y" }}</a> {{ s.title }}</li>{% endfor %}</ul></section>
+<section aria-labelledby="g"><h2 id="g">Neuste Geschäfte</h2>{% include "politics/_items.html" with items=business %}<p><a href="{% url 'business_list' %}">Alle Geschäfte durchsuchen</a></p></section></div>{% endblock %}

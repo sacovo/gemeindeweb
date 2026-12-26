@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{{ topic }}{% endblock %}
+{% block content %}<p class="crumbs"><a href="{% url 'services' %}">Dienstleistungen</a></p><h1>{{ topic }}</h1>
+{% if topic.intro %}<p class="lead">{{ topic.intro }}</p>{% endif %}{% include "services/_list.html" %}{% endblock %}

@@ -1,0 +1,150 @@
+import nh3
+from django.core.exceptions import ValidationError
+from django.core.validators import RegexValidator
+from django.db import models
+from django.utils import timezone
+
+ALLOWED_TAGS = {
+    "p",
+    "br",
+    "strong",
+    "b",
+    "em",
+    "i",
+    "ul",
+    "ol",
+    "li",
+    "a",
+    "h2",
+    "h3",
+    "h4",
+    "blockquote",
+    "table",
+    "thead",
+    "tbody",
+    "tr",
+    "th",
+    "td",
+}
+
+
+class HtmlField(models.TextField):
+    """Rich text that is sanitised on every save."""
+
+    def pre_save(self, instance, add):
+        value = nh3.clean(
+            getattr(instance, self.attname) or "",
+            tags=ALLOWED_TAGS,
+            attributes={"a": {"href"}},
+            url_schemes={"http", "https", "mailto", "tel"},
+        )
+        setattr(instance, self.attname, value)
+        return value
+
+
+class SiteConfig(models.Model):
+    """Everything that differs between communes. Exactly one row."""
+
+    name = models.CharField("Name", max_length=80, default="Musterwil")
+    full_name = models.CharField("Voller Name", max_length=120, default="Gemeinde Musterwil")
+    tagline = models.CharField("Leitsatz", max_length=160, blank=True)
+    address = models.CharField("Strasse", max_length=120, blank=True)
+    city = models.CharField("PLZ und Ort", max_length=80, blank=True)
+    phone = models.CharField("Telefon", max_length=30, blank=True)
+    email = models.EmailField("E-Mail", blank=True)
+    accent = models.CharField(
+        "Hauptfarbe",
+        max_length=7,
+        default="#1d5c4a",
+        validators=[RegexValidator(r"^#[0-9a-fA-F]{6}$", "Format: #1d5c4a")],
+        help_text="Muss auf Weiss gut lesbar sein (Kontrast mindestens 4.5:1).",
+    )
+    council_name = models.CharField("Name des Parlaments", max_length=80, default="Gemeinderat")
+    portal_url = models.URLField("Kantonales Dienstleistungsportal", blank=True)
+    original_url = models.URLField("Offizielle Website", blank=True)
+    emergency_message = models.CharField(
+        "Notfallmeldung", max_length=300, blank=True, help_text="Erscheint sofort zuoberst auf jeder Seite."
+    )
+    is_prototype = models.BooleanField(
+        "Prototyp", default=True, help_text="Zeigt einen Hinweis und sperrt Suchmaschinen aus."
+    )
+
+    class Meta:
+        verbose_name = verbose_name_plural = "Gemeinde"
+
+    def __str__(self):
+        return self.full_name
+
+    def clean(self):
+        if contrast_on_white(self.accent) < 4.5:
+            raise ValidationError({"accent": "Diese Farbe ist auf Weiss zu wenig lesbar."})
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def load(cls):
+        return cls.objects.filter(pk=1).first() or cls()
+
+    @property
+    def phone_href(self):
+        return "tel:" + "".join(c for c in self.phone if c.isdigit() or c == "+")
+
+    def opening_status(self, now=None):
+        now = timezone.localtime(now)
+        slots = [h for h in OpeningHours.objects.all() if h.weekday == now.weekday()]
+        for slot in slots:
+            if slot.opens <= now.time() < slot.closes:
+                return {"open": True, "text": f"Jetzt offen bis {slot.closes:%H.%M} Uhr"}
+        for slot in slots:
+            if now.time() < slot.opens:
+                return {"open": False, "text": f"Geschlossen, öffnet um {slot.opens:%H.%M} Uhr"}
+        return {"open": False, "text": "Zurzeit geschlossen"}
+
+
+def contrast_on_white(hex_color):
+    try:
+        channels = [int(hex_color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    except ValueError:
+        return 0
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 1.05 / (0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] + 0.05)
+
+
+WEEKDAYS = [
+    (0, "Montag"),
+    (1, "Dienstag"),
+    (2, "Mittwoch"),
+    (3, "Donnerstag"),
+    (4, "Freitag"),
+    (5, "Samstag"),
+    (6, "Sonntag"),
+]
+
+
+class OpeningHours(models.Model):
+    site = models.ForeignKey(SiteConfig, models.CASCADE, related_name="hours")
+    weekday = models.PositiveSmallIntegerField("Wochentag", choices=WEEKDAYS)
+    opens = models.TimeField("Von")
+    closes = models.TimeField("Bis")
+
+    class Meta:
+        ordering = ["weekday", "opens"]
+        verbose_name = verbose_name_plural = "Öffnungszeiten"
+
+    def __str__(self):
+        return f"{self.get_weekday_display()} {self.opens:%H.%M}–{self.closes:%H.%M}"
+
+
+class LegacyRedirect(models.Model):
+    old_path = models.CharField("Alter Pfad", max_length=300, unique=True)
+    new_path = models.CharField("Neuer Pfad", max_length=300)
+
+    class Meta:
+        ordering = ["old_path"]
+        verbose_name = "Weiterleitung"
+        verbose_name_plural = "Weiterleitungen"
+
+    def __str__(self):
+        return f"{self.old_path} → {self.new_path}"

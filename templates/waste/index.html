@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load django_htmx %}{% block head %}{% htmx_script %}{% endblock %}{% block title %}Entsorgung{% endblock %}
+{% block content %}<p class="crumbs"><a href="{% url 'living' %}">Leben in {{ site.name }}</a></p><h1>Entsorgung</h1><div class="cols even"><section aria-labelledby="tage"><h2 id="tage">Nächste Sammeltage</h2>
+<form class="filter" data-auto hx-get="{% url 'waste' %}" hx-target="#sammeltage" hx-push-url="true"><div><label for="zone">Ihre Zone</label><select id="zone" name="zone"><option value="">Alle Zonen</option>{% for z in zones %}<option value="{{ z.slug }}"{% if z == zone %} selected{% endif %}>{{ z }}{% if z.description %} – {{ z.description }}{% endif %}</option>{% endfor %}</select></div><button>Anzeigen</button></form>
+<div id="sammeltage">{% include "waste/_dates.html" %}</div></section>
+<section aria-labelledby="was"><h2 id="was">Was gehört wohin?</h2><ul class="list">{% for t in types %}<li><a href="{{ t.get_absolute_url }}">{{ t }}</a>{% if t.is_collected %}<p class="muted">Wird abgeholt</p>{% endif %}</li>{% endfor %}</ul></section></div>{% endblock %}

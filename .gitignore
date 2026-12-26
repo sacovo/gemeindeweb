@@ -1,0 +1,12 @@
+.env
+.venv/
+staticfiles/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# Content of a real commune: do not publish without its consent
+demo/wohlen/
+# Private notes and letters. History becomes public with the code, so they stay out of it
+/docs/
+# Design tool output
+.impeccable/

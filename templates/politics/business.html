@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load ui %}{% block title %}{{ business.title }}{% endblock %}
+{% block content %}<p class="crumbs"><a href="{% url 'politics' %}">Politik</a> / <a href="{% url 'business_list' %}">Geschäfte</a></p>
+<h1>{{ business.title }}</h1><dl class="facts"><dt>Art</dt><dd>{{ business.kind }}</dd><dt>Nummer</dt><dd>{{ business.number }}</dd><dt>Datum</dt><dd>{{ business.date|date:"j. F Y" }}</dd></dl>
+{% if business.summary %}<h2>Worum geht es?</h2><div class="prose">{{ business.summary|rich }}</div>{% endif %}
+{% if business.sessions.all %}<h2>Behandelt am</h2><ul class="plain">{% for s in business.sessions.all %}<li><a href="{{ s.get_absolute_url }}">{{ s.local_date|date:"j. F Y" }}, {{ s.title }}</a></li>{% endfor %}</ul>{% endif %}
+{% if business.documents.all %}<h2>Dokumente</h2><ul class="list">{% for d in business.documents.all %}<li><a href="{{ d.url }}">{{ d.title }}</a><p class="muted">{{ d.url|host }}</p></li>{% endfor %}</ul>{% endif %}{% endblock %}

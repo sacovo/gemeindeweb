@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load ui %}{% block title %}{{ service }}{% endblock %}{% block description %}{{ service.summary }}{% endblock %}
+{% block content %}<p class="crumbs"><a href="{% url 'services' %}">Dienstleistungen</a>{% for t in service.topics.all|slice:":1" %} / <a href="{{ t.get_absolute_url }}">{{ t }}</a>{% endfor %}</p>
+<h1>{{ service }}</h1>
+<div class="with-aside"><div>
+{% if service.summary %}<p class="lead">{{ service.summary }}</p>{% endif %}
+{% if service.button %}<p><a class="button" href="{{ service.action_url }}">{{ service.button }}</a></p><p class="muted">Weiter auf {{ service.action_url|host }}</p>{% else %}<p>Melden Sie sich telefonisch, per E-Mail oder am Schalter.</p>{% endif %}
+{% if service.requirement_list %}<h2>Das brauchen Sie</h2><ul>{% for r in service.requirement_list %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+{% if service.cost or service.duration %}<dl class="facts">{% if service.cost %}<dt>Kosten</dt><dd>{{ service.cost }}</dd>{% endif %}{% if service.duration %}<dt>Dauer</dt><dd>{{ service.duration }}</dd>{% endif %}</dl>{% endif %}
+{% if service.description %}<h2>Gut zu wissen</h2><div class="prose">{{ service.description|rich }}</div>{% endif %}
+{% if related %}<h2>Passt dazu</h2><ul class="plain">{% for s in related %}<li><a href="{{ s.get_absolute_url }}">{{ s }}</a></li>{% endfor %}</ul>{% endif %}
+{% if service.reviewed_on %}<p class="muted">Geprüft am {{ service.reviewed_on|date:"j. F Y" }}</p>{% endif %}
+</div>{% include "_contact.html" with department=service.department %}</div>{% endblock %}

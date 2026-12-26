@@ -1,0 +1,40 @@
+[
+ {
+  "title": "Umzug melden",
+  "summary": "Zuzug, Wegzug oder Umzug innerhalb der Gemeinde melden Sie online.",
+  "action": "external",
+  "action_url": "https://www.eumzug.swiss/",
+  "department": "einwohnerdienste",
+  "topics": [
+   "umzug"
+  ],
+  "keywords": "Adressänderung, neue Adresse",
+  "top_position": 1
+ },
+ {
+  "title": "Wohnsitz bestätigen lassen",
+  "summary": "Die Bescheinigung zeigt, seit wann Sie hier wohnen.",
+  "requirements": "Pass oder ID",
+  "cost": "20 Franken",
+  "duration": "Sofort am Schalter",
+  "action": "contact",
+  "department": "einwohnerdienste",
+  "topics": [
+   "ausweise",
+   "umzug"
+  ],
+  "keywords": "Wohnsitzbestätigung",
+  "top_position": 2
+ },
+ {
+  "title": "Baugesuch einreichen",
+  "summary": "Für Neubauten, Umbauten und viele kleinere Vorhaben brauchen Sie eine Bewilligung.",
+  "requirements": "Unterschriebenes Formular\nSituationsplan\nBaupläne",
+  "action": "contact",
+  "department": "bauverwaltung",
+  "topics": [
+   "bauen"
+  ],
+  "top_position": 3
+ }
+]

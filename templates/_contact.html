@@ -1,0 +1,5 @@
+<aside class="contact" aria-labelledby="hilfe"><h2 id="hilfe">Fragen?</h2>
+{% if department %}<p><a href="{{ department.get_absolute_url }}"><strong>{{ department }}</strong></a></p>{% endif %}
+<p>{% if department.phone %}<a href="{{ department.phone_href }}">{{ department.phone }}</a>{% else %}<a href="{{ site.phone_href }}">{{ site.phone }}</a>{% endif %}<br>
+{% if department.email %}<a href="mailto:{{ department.email }}">{{ department.email }}</a>{% else %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</p>
+<p class="open{% if opening.open %} yes{% endif %}">{{ opening.text }}</p></aside>
