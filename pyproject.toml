@@ -14,10 +14,24 @@ dependencies = [
   "whitenoise>=6.12,<7",
   "gunicorn>=27,<28",
   "nh3>=0.3",
+  "weasyprint>=70,<71",
+  "pyhanko>=0.38,<0.39",
+  "cryptography>=46",
+  "django-otp>=1.6,<2",
+  "segno>=1.6,<2",
+  "pillow>=12,<13",
+  "pypdf>=7,<8",
+  "pdfplumber>=0.11.10,<0.12",
 ]
+
+[project.optional-dependencies]
+# Language model for apps.pii, see README. About 150 MB on disk without the model file.
+pii = ["onnxruntime>=1.32,<2", "tokenizers>=0.23,<0.24", "numpy>=2"]
 
 [dependency-groups]
 dev = ["pytest>=8", "pytest-django>=4.14", "ruff>=0.14"]
+# Only in the container that prepares the 3D view
+view3d = ["numpy>=2.3", "pillow>=12"]
 
 [tool.uv]
 package = false
@@ -32,3 +46,5 @@ extend-exclude = ["*/migrations/*"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "DJ"]
 ignore = ["DJ001", "DJ012"]
+[tool.ruff.lint.per-file-ignores]
+"demo/musterwil/media/draw.py" = ["E501"]

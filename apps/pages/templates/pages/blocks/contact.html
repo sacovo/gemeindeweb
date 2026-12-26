@@ -1,0 +1,2 @@
+{% load ui %}{% with d=data.department %}<div class="office"><p><a href="{{ d.get_absolute_url }}"><strong>{{ d }}</strong></a>{% if d.address %}<br>{{ d.address }}{% endif %}</p>
+<p>{% if d.phone %}<a href="{{ d.phone|tel }}">{{ d.phone }}</a>{% endif %}{% if d.phone and d.email %}<br>{% endif %}{% if d.email %}<a href="mailto:{{ d.email }}">{{ d.email }}</a>{% endif %}</p></div>{% endwith %}

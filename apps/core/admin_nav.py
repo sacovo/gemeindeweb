@@ -23,6 +23,14 @@ def can_view_dashboard(request):
     return request.user.is_authenticated and request.user.is_staff
 
 
+def can_view_issues(request):
+    return _has_any_model_perm(request, "publications", "issue")
+
+
+def can_view_erasures(request):
+    return _has_any_model_perm(request, "core", "erasure")
+
+
 def can_view_notices(request):
     return _has_any_model_perm(request, "notices", "notice")
 
@@ -112,6 +120,10 @@ def can_view_groups(request):
     return _has_any_model_perm(request, "auth", "group")
 
 
+def can_view_securityevents(request):
+    return _has_any_model_perm(request, "accounts", "securityevent")
+
+
 def _first_allowed_url(request, candidates):
     for check, url_name in candidates:
         if check(request):
@@ -170,7 +182,7 @@ def siteconfig_link(request):
 
 
 def is_waste_active(request):
-    return request.path.startswith("/admin/waste/")
+    return request.path.startswith(("/admin/waste/", "/admin/assist/calendarimport/"))
 
 
 def is_services_active(request):
@@ -208,3 +220,26 @@ def emergency_badge(request):
     if not can_view_siteconfig(request):
         return ""
     return "AKTIV" if SiteConfig.load().emergency_message else ""
+
+
+def can_view_pages(request):
+    return _has_any_model_perm(request, "pages", "page")
+
+
+def can_view_media(request):
+    return _has_any_model_perm(request, "pages", "media")
+
+
+def can_view_pages_area(request):
+    return can_view_pages(request) or can_view_media(request)
+
+
+def pages_entry_link(request):
+    return _first_allowed_url(
+        request,
+        [(can_view_pages, "admin:pages_page_changelist"), (can_view_media, "admin:pages_media_changelist")],
+    )
+
+
+def is_pages_active(request):
+    return request.path.startswith("/admin/pages/")

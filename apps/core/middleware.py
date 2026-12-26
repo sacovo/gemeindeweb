@@ -13,6 +13,12 @@ CSP = (
 )
 
 
+def csp(frames=(), ancestors="'none'"):
+    """The policy of a page that may load frames from these hosts, or be shown in a frame itself."""
+    policy = CSP.replace("frame-ancestors 'none'", f"frame-ancestors {ancestors}")
+    return f"{policy}; frame-src {' '.join(frames)}" if frames else policy
+
+
 class SitePasswordMiddleware:
     """Keeps a prototype private: HTTP basic auth with any user name."""
 

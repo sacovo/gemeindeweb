@@ -1,8 +1,12 @@
-{% extends "base.html" %}{% load ui %}{% block title %}Leben in {{ site.name }}{% endblock %}
+{% extends "base.html" %}{% load ui pages view3d %}{% block title %}Leben in {{ site.name }}{% endblock %}
 {% block h1 %}Leben in {{ site.name }}{% endblock %}
 {% block content %}<div class="cols even"><section aria-labelledby="v"><h2 id="v">Veranstaltungen</h2>
 {% agenda events empty="Keine Veranstaltungen erfasst." %}
 <p><a href="{% url 'events' %}">Alle Veranstaltungen</a></p></section>
 <section aria-labelledby="e"><h2 id="e">Entsorgung</h2>
 {% if collection_rows %}<h3>Nächste Abfuhr{% if zone %} in {{ zone }}{% endif %}</h3>{% agenda collection_rows years=False %}{% endif %}
-<ul class="plain"><li><a href="{% url 'waste' %}#tage">Alle Sammeltage und Zonen</a></li><li><a href="{% url 'waste' %}#was">Was gehört wohin?</a></li></ul></section></div>{% endblock %}
+<ul class="plain"><li><a href="{% url 'waste' %}#tage">Alle Sammeltage und Zonen</a></li><li><a href="{% url 'waste' %}#was">Was gehört wohin?</a></li></ul></section>
+{% if "school" in modules %}<section aria-labelledby="s"><h2 id="s">Schulferien</h2>
+<ul class="plain"><li><a href="{% url 'school' %}">Nächste Ferien, Feiertage und schulfreie Tage</a></li></ul></section>{% endif %}
+{% view3d_commune as commune_3d %}{% if commune_3d %}<section aria-labelledby="d"><h2 id="d">Die Gemeinde in 3D</h2>
+<p><a href="{% url 'view3d' %}">{{ commune_3d }} von allen Seiten, mit Karten seit 1864</a></p></section>{% endif %}</div>{% section_pages "leben" %}{% endblock %}

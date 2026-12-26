@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{% if problems or email_error %}Fehler: {% endif %}Vorbereitete Angaben prüfen{% endblock %}
+{% block crumbs %}{% include "permits/_crumbs.html" %}{% endblock %}
+{% block h1 %}Vorbereitet von Ihrem Assistenten{% endblock %}
+{% block band %}<p class="lead">Bitte prüfen Sie alle Angaben. Noch ist nichts gespeichert und nichts gesendet.</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% include "permits/_demo.html" %}{% include "permits/_problems.html" %}
+<section><h2>{% if level == 2 %}Baugesuch{% else %}Voranfrage{% endif %}</h2>
+{% if rows %}<dl class="answers">{% for label, text in rows %}<div><dt>{{ label }}</dt><dd>{{ text|linebreaksbr }}</dd></div>{% endfor %}</dl>{% else %}<p>Der Assistent hat keine Angaben mitgegeben.</p>{% endif %}
+<p>Ändern können Sie alles nach dem Speichern. Dann laden Sie auch Pläne und Fotos hoch.</p></section>
+{% include "permits/_start_form.html" with button="Speichern und weiter" %}</div>
+{% include "_contact.html" %}</div>{% endblock %}

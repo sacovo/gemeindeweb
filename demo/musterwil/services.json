@@ -7,14 +7,14 @@
    "umzug"
   ],
   "action": "external",
-  "action_url": "https://example.org/umzug",
-  "button_label": "Umzug online melden",
+  "action_url": "https://www.eumzug.swiss/eumzugngx/global",
+  "button_label": "Umzug mit eUmzug melden",
   "top_position": 1,
-  "keywords": "Adressänderung, neue Adresse, zügeln, anmelden, abmelden",
+  "keywords": "eUmzug, Adressänderung, neue Adresse, zügeln, anmelden, abmelden",
   "routes": [
    {
     "kind": "online",
-    "note": "Sie melden sich am alten und am neuen Ort in einem Schritt.",
+    "note": "Mit eUmzug melden Sie sich am alten und am neuen Ort in einem Schritt. Das Portal ist echt. Musterwil finden Sie dort nicht, weil es erfunden ist.",
     "cost": "Zuzug 20 Franken, sonst kostenlos",
     "duration": "10 Minuten",
     "requirements": "Angaben zur Krankenkasse\nMietvertrag oder Kaufvertrag als Foto oder PDF"

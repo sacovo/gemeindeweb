@@ -1,0 +1,1 @@
+{% if gone_files %}<div class="admin-status-strip admin-status-strip--warning"><span>Gelöschte Dateien waren hier eingebaut: {% for g in gone_files %}<a href="{{ g.url }}">{{ g.page }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}. Die Seiten zeigen dort nichts mehr an.</span></div>{% endif %}

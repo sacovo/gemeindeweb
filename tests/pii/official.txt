@@ -1,0 +1,78 @@
+### news
+Gemeindeammann {o:Thomas Hirt} begrüsste rund 120 Gäste zum Neujahrsapéro in der Mehrzweckhalle. Er dankte allen, die sich für das Dorf einsetzen.
+### news
+Gemeindepräsidentin {o:Barbara Lenz} und Bauvorsteher {o:Kurt Abderhalden} haben den neuen Spielplatz eröffnet. Er kostete 180 000 Franken und ist ab sofort offen.
+### news
+Der Gemeinderat hat die Ressorts verteilt:
+{o:Thomas Hirt}, Gemeindeammann, Präsidiales und Finanzen
+{o:Yvonne Dubach}, Vizeammann, Bildung
+{o:Marcel Prisi}, Gemeinderat, Tiefbau und Verkehr
+### news
+Die neue Leiterin der Einwohnerdienste heisst {o:Fabienne Roth}. Sie tritt ihre Stelle am 1. Juni an und folgt auf {o:Heinz Lerch}, der pensioniert wird.
+### news
+Schulleiter {o:Adrian Notter} informiert am Elternabend über den Neubau. Beginn ist um 19 Uhr in der Aula.
+### news
+Regierungsrätin {o:Corina Belser} besucht am Freitag das Kraftwerk. Danach steht sie der Bevölkerung im Gemeindesaal Rede und Antwort.
+### protokoll
+Protokoll der Gemeinderatssitzung
+Vorsitz: {o:Thomas Hirt}, Gemeindeammann
+Protokoll: {o:Denise Küng}, Gemeindeschreiberin
+Entschuldigt: {o:Marcel Prisi}, Gemeinderat
+Das Budget wird mit 4 zu 0 Stimmen verabschiedet.
+### protokoll
+Motion {o:Stoll} (SP) betreffend Tempo 30: Der Gemeinderat empfiehlt, die Motion als Postulat entgegenzunehmen.
+### protokoll
+Anfrage von Einwohnerrätin {o:Nadja Vock} (Grüne) und Einwohnerrat {o:Patrick Senn} (FDP) zur Beleuchtung der Velowege. Der Gemeinderat beantwortet die Anfrage in der nächsten Sitzung.
+### protokoll
+Einwohnerrat, Fraktionserklärungen. {o:Meinrad Iten} (Die Mitte): Die Fraktion unterstützt den Kredit. {o:Sibel Aksoy} (SP): Die Vorlage ist ausgewogen. {o:Hannes Gloor} (SVP): Der Betrag ist zu hoch.
+### protokoll
+Im Namen des Gemeinderats
+{o:Barbara Lenz}, Gemeindepräsidentin
+{o:Denise Küng}, Gemeindeschreiberin
+### protokoll
+Finanzkommission: Präsident {o:Andreas Marbach} erläutert den Bericht zur Rechnung. Die Kommission beantragt einstimmig, die Rechnung zu genehmigen.
+### protokoll
+Gemeinderat {o:Prisi} verweist auf die laufende Planung. Vizeammann {o:Dubach} ergänzt, die Schule sei einbezogen worden.
+### amt
+Bauverwaltung Musterwil
+Leitung: {o:Kurt Abderhalden}, Bauverwalter
+Telefon 056 555 10 10, bauverwaltung@musterwil.example
+Schalter: Montag bis Freitag, 8 bis 11.30 Uhr
+### amt
+Ihre Ansprechperson bei den Sozialen Diensten ist {o:Regula Sager}, Bereichsleiterin. Sie erreichen das Sekretariat unter 056 555 10 30.
+### amt
+Friedensrichteramt Kreis IV: Friedensrichterin {o:Christine Haller}, Termine nach Vereinbarung.
+### amt
+Kommandant {o:Major Rolf Zehnder} leitet die Feuerwehr Musterwil-Unterau. Die Hauptübung beginnt um 14 Uhr beim Werkhof.
+### amt
+Verabschiedung der Leiterin Finanzen: {o:Annemarie Dolder} verlässt die Gemeindeverwaltung nach zwölf Jahren. Gemeindeschreiberin {o:Denise Küng} würdigte ihre Arbeit.
+### amt
+Betreibungsamt Region Unterau. Amtsleiter: {o:Philipp Gasser}. Öffnungszeiten nach telefonischer Vereinbarung.
+### schule
+Schulpflege Musterwil: Präsidentin {o:Yvonne Dubach} tritt auf Ende Amtsperiode zurück. Die Ersatzwahl findet im Juni statt.
+### schule
+Für Fragen steht Ihnen die Schulleiterin, Frau {o:Andrea Holenstein}, gerne zur Verfügung (schulleitung@musterwil.example).
+### stelle
+Auskunft über die Stelle als Sachbearbeiter/-in Steuern 80 % gibt Ihnen {o:Martin Eggli}, Leiter Steueramt, Telefon 056 555 10 40.
+### stelle
+Wir suchen eine Pflegefachperson HF. Ihre Bewerbung richten Sie an {o:Sandra Furter}, Leiterin Pflege, Alterszentrum Lindenhof, Lindenplatz 1, 5999 Musterwil.
+### wahl
+Erneuerungswahl des Gemeindeammanns. Gewählt ist {o:Thomas Hirt} mit 1842 Stimmen. Stimmbeteiligung: 41 Prozent.
+### kirche
+Reformierte Kirchgemeinde: Gottesdienst mit Pfarrer {o:Matthias Ueltschi}, Orgel: Kirchenmusik Musterwil. Anschliessend Kirchenkaffee.
+### kirche
+Pfarrerin {o:Lea Schaub} gestaltet den ökumenischen Gottesdienst zum Bettag um 10 Uhr auf dem Dorfplatz.
+### pdfnoise
+Musterwil, im Dezember
+Für den Gemeinderat: Gemeinde-
+ammann {o:Thomas Hirt}, Gemeinde-
+schreiberin {o:Denise Küng}
+### pdfnoise
+ORGANISATION WERKHOF
+Leiter Werkhof        {o:Bruno Stierli}
+Stv. Leiter Werkhof   {o:Nenad Jokić}
+Pikettdienst          056 555 10 99
+### news
+Der Stadtrat von Birkenried und der Gemeinderat Musterwil arbeiten bei der Feuerwehr zusammen. Stadtpräsident {o:Reto Camenisch} und Gemeindeammann {o:Thomas Hirt} unterzeichneten den Vertrag.
+### news
+Grossrätin {o:Eveline Tobler} präsidiert neu die Verkehrskommission des Kantons. Der Gemeinderat gratuliert zur Wahl.

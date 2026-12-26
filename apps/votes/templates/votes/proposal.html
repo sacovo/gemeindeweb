@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load votes_tags %}
+{% block title %}{{ proposal.display_title }}{% endblock %}
+{% block remark %}{% if show_example_place %}{% include "_example_place.html" %}{% endif %}{% endblock %}
+{% block crumbs %}
+    <nav class="crumbs" aria-label="Brotkrümel">
+        <a href="{% url 'votes' %}">Abstimmungsresultate</a> ·
+        <a href="{{ day.get_absolute_url }}">{{ day.date|date:"j. F Y" }}</a>
+    </nav>
+{% endblock %}
+{% block h1 %}{{ proposal.display_title }}{% endblock %}
+{% block band %}
+    <p class="lead">
+        {{ proposal.get_level_display }}
+        {% if proposal.relation != "normal" %} · {{ proposal.get_relation_display }}{% endif %}
+        · {{ proposal.outcome_label }}
+        {% vote_origin proposal short=True as origin %}{% if origin %} · {{ origin }}{% endif %}
+    </p>
+{% endblock %}
+{% block content %}
+    {% include "votes/_remarks.html" %}
+    {% if proposal.is_interim %}
+        <p class="note"><strong>Zwischenresultat:</strong> Noch nicht alle Stimmen sind definitiv ausgezählt.{% if proposal.data_timestamp %} Stand der Daten: {{ proposal.data_timestamp|date:"j. F Y, H.i" }} Uhr.{% endif %}</p>
+    {% endif %}
+
+    {% if proposal.is_shortened %}
+        <section aria-labelledby="titel">
+            <h2 id="titel">Offizieller Titel</h2>
+            <p class="prose">{{ proposal.title }}</p>
+        </section>
+    {% endif %}
+
+    <section aria-labelledby="vergleich">
+        <h2 id="vergleich">Ergebnis im Vergleich</h2>
+        {% if proposal.data_timestamp %}
+            <p class="meta">Stand der Daten: {{ proposal.data_timestamp|date:"j. F Y, H.i" }} Uhr</p>
+        {% endif %}
+        {% include "votes/_result_bars.html" with proposal=proposal %}
+    </section>
+
+    <section aria-labelledby="zahlen">
+        <h2 id="zahlen">Alle Zahlen</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Stimmenzahlen nach Gebiet">
+            <table>
+                <caption class="vh">Stimmenzahlen nach Gebiet</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Gebiet</th>
+                        <th scope="col">Ausgang</th>
+                        <th scope="col">{% if proposal.is_tiebreak %}{{ proposal.tiebreak_option_a }}{% else %}Ja{% endif %}</th>
+                        <th scope="col">{% if proposal.is_tiebreak %}{{ proposal.tiebreak_option_b }}{% else %}Nein{% endif %}</th>
+                        <th scope="col">Gültige</th>
+                        <th scope="col">Beteiligung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in results %}
+                        <tr>
+                            <th scope="row">{% if res.area_name %}{{ res.area_name }}{% else %}{{ res.get_scope_display }}{% endif %}</th>
+                            <td>{{ res.outcome_text }}{% if not res.counted %} (Zwischenresultat){% endif %}</td>
+                            <td>{{ res.yes_votes|ch_int }} ({{ res.yes_percent|ch_pct }})</td>
+                            <td>{{ res.no_votes|ch_int }} ({{ res.no_percent|ch_pct }})</td>
+                            <td>{{ res.valid_votes|ch_int }}</td>
+                            <td>{{ res.turnout_percent|ch_pct }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if proposal.double_majority and proposal.cantons_summary %}
+            <p class="meta">Ständemehr erforderlich: {{ proposal.cantons_summary }}.</p>
+        {% endif %}
+    </section>
+
+    {% if package %}
+        <section aria-labelledby="paket">
+            <h2 id="paket">Initiative, Gegenvorschlag und Stichfrage</h2>
+            <ul class="list">
+                {% for item in package %}
+                    <li>
+                        <p class="meta">{{ item.get_relation_display }} · {{ item.outcome_label }}</p>
+                        {% if item.pk == proposal.pk %}
+                            <strong>{{ item.display_title }} (diese Seite)</strong>
+                        {% else %}
+                            <a href="{{ item.get_absolute_url }}">{{ item.display_title }}</a>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {% include "votes/_source.html" %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "assist/base.html" %}
+{% block step %}
+<p class="pb-back"><a href="{{ back }}"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Zurück zu «{{ business.title }}»</a></p>
+{% if not token %}<div class="pb-form"><section><h2>Vorschlag aus den Dokumenten</h2>
+{% if not writer %}<p>Die KI-Hilfe ist ausgeschaltet. Schreiben Sie den Text beim Geschäft.</p>
+{% elif not has_text %}<p>Zu diesem Geschäft gibt es kein öffentliches PDF mit Text in der Mediathek. Darum ist kein Vorschlag möglich.</p>
+{% else %}<p>Der Text der öffentlichen Dokumente geht an <strong>{{ writer }}</strong>. Zurück kommen drei Sätze.</p><form method="post" class="assist-gap">{% csrf_token %}<button class="pb-button pb-primary" name="ask" value="1">Vorschlag holen</button></form>{% endif %}</section></div>
+{% elif not result %}<div class="pb-form"><section role="status"><h2>Der Vorschlag wird geschrieben</h2><p>Die Seite lädt sich von selbst neu.</p><p><a href="{{ back }}">Lieber selbst schreiben</a></p></section></div>
+{% else %}<form method="post" class="pb-form" novalidate>{% csrf_token %}
+<section><h2>Vorschlag, bitte prüfen</h2>{% if result.error %}<p>{{ result.error }} Schreiben Sie den Text selbst.</p>{% else %}{% for sentence in result.sentences %}<p>{{ sentence }}</p>{% endfor %}
+{% if result.unknown %}<p class="pb-error">Diese Zahlen stehen nicht im Dokument: {{ result.unknown|join:", " }}.</p>{% endif %}
+<p class="assist-gap"><button class="pb-button" name="take" value="1">Vorschlag ins Feld setzen</button></p>{% endif %}</section>
+<section><h2>Ihre Kurzbeschreibung</h2>{% include "assist/_field.html" with field=form.summary %}</section>
+<div class="pb-actions"><button class="pb-button pb-primary">Speichern</button><a class="pb-button" href="{{ back }}">Abbrechen</a></div></form>{% endif %}
+{% endblock %}

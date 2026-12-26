@@ -1,0 +1,54 @@
+[
+  {
+    "date": "-6 so",
+    "proposals": [
+      {
+        "key": "gem-turnhalle",
+        "level": "municipal",
+        "title": "Baukredit Sanierung Dreifachturnhalle Lindenweg (Erfundenes Beispiel)",
+        "overall_accepted": true,
+        "is_final": true,
+        "results": [
+          {
+            "scope": "commune",
+            "area_name": "Musterwil",
+            "counted": true,
+            "yes_votes": 1580,
+            "no_votes": 720,
+            "valid_votes": 2300,
+            "ballots_cast": 2330,
+            "eligible_voters": 5100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "-371 so",
+    "proposals": [
+      {
+        "key": "gem-parkhaus",
+        "level": "municipal",
+        "title": "Planungskredit Parkhaus Bahnhofplatz (Erfundenes Beispiel)",
+        "overall_accepted": false,
+        "is_final": true,
+        "results": [
+          {
+            "scope": "commune",
+            "area_name": "Musterwil",
+            "counted": true,
+            "yes_votes": 940,
+            "no_votes": 1360,
+            "valid_votes": 2300,
+            "ballots_cast": 2325,
+            "eligible_voters": 5020
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "60 so",
+    "proposals": []
+  }
+]

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Amtliche Ausgaben{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'notices' %}">Amtliche Mitteilungen</a></p>{% endblock %}
+{% block h1 %}Amtliche Ausgaben{% endblock %}
+{% block band %}<p class="lead">Jede Ausgabe ist ein PDF, das nach dem Erscheinen nicht mehr geändert wird.</p>{% endblock %}
+{% block content %}<div class="body">{% for year, issues in years %}<section><h2>{{ year }}</h2><ul class="list">{% for i in issues %}<li><p class="meta">{{ i.date|date:"j. F Y" }}</p><a href="{{ i.get_absolute_url }}">Ausgabe {{ i.label }}</a></li>{% endfor %}</ul></section>{% empty %}<p>Es ist noch keine Ausgabe erschienen.</p>{% endfor %}
+<p><a href="{% url 'issue_check' %}">Prüfen, ob ein PDF echt ist</a></p></div>{% endblock %}

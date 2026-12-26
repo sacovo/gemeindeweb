@@ -3,7 +3,7 @@ from django.db.models import Q
 from django.utils import timezone
 from unfold.decorators import display
 
-from apps.core.admin import ContentAdmin
+from apps.core.admin import PersonalDataAdmin
 
 from .models import Article, Event
 
@@ -42,7 +42,7 @@ class EventStatusFilter(admin.SimpleListFilter):
 
 
 @admin.register(Article)
-class ArticleAdmin(ContentAdmin):
+class ArticleAdmin(PersonalDataAdmin):
     list_display = ["title", "status_badge", "published_on"]
     list_filter = [ArticleStatusFilter]
     search_fields = ["title"]
@@ -50,12 +50,20 @@ class ArticleAdmin(ContentAdmin):
 
     @display(
         description="Status",
-        label={"Öffentlich": "success", "Geplant": "info"},
+        label={"Öffentlich": "success", "Geplant": "info", "Abgelaufen": "danger"},
     )
     def status_badge(self, obj):
+        if obj.is_expired:
+            return "Abgelaufen"
         return "Öffentlich" if obj.publication_status() == "oeffentlich" else "Geplant"
 
     def get_status_banner(self, obj):
+        if obj.is_expired:
+            return {
+                "label": "Abgelaufen",
+                "variant": "danger",
+                "text": "Nicht mehr öffentlich, wird diese Nacht gelöscht.",
+            }
         if obj.publication_status() == "oeffentlich":
             return {"label": "Öffentlich", "variant": "success", "text": "Auf der Website sichtbar."}
         return {
@@ -66,7 +74,7 @@ class ArticleAdmin(ContentAdmin):
 
 
 @admin.register(Event)
-class EventAdmin(ContentAdmin):
+class EventAdmin(PersonalDataAdmin):
     list_display = ["title", "status_badge", "starts_on", "ends_on", "location"]
     list_filter = [EventStatusFilter]
     search_fields = ["title", "location"]

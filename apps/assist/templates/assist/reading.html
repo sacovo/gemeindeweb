@@ -1,0 +1,5 @@
+{% extends "assist/base.html" %}
+{% block step %}<div class="pb-form"><section role="status"><h2>Der Kalender wird gelesen</h2>
+<p>Das dauert meistens unter einer Minute. Die Seite lädt sich von selbst neu.</p>
+<p>Begonnen um {{ entry.created_at|date:"H.i" }} Uhr.</p>
+<form method="post" action="{% url 'admin:assist_calendarimport_go_on' entry.pk %}" class="assist-gap">{% csrf_token %}<button class="pb-button">Nicht warten, ohne KI weitergehen</button></form></section></div>{% endblock %}

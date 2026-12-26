@@ -1,0 +1,3 @@
+{% load ui %}<ul class="entries">{% for e in entries %}<li><h3>{{ e.text }}</h3>
+<p>{{ e.extent }}{% if not e.in_force %} <strong>Noch nicht in Kraft{% if e.status %}: {{ e.status }}{% endif %}.</strong>{% endif %}</p>
+{% if e.links %}<p>Massgebend: {% for d in e.links %}<a href="{{ d.url|target }}">{{ d.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}</li>{% endfor %}</ul>

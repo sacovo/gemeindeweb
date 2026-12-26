@@ -1,0 +1,5 @@
+{% extends "permits/_step.html" %}{% block step %}
+{% if not found.missing and not found.unclear %}<p class="lead">Alle Angaben und Unterlagen der Liste sind da.</p>{% endif %}
+{% include "permits/_points.html" %}
+<p class="note">Diese Prüfung schaut nur, ob etwas fehlt. Ob das Vorhaben eine Bewilligung braucht oder bekommt, entscheidet die Behörde.</p>
+<p><a class="button" href="{% url 'permit_step' dossier.token next %}">Weiter zum Abschluss</a></p>{% endblock %}

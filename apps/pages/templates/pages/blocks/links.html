@@ -1,0 +1,1 @@
+{% load ui %}<ul class="list">{% for i in data.items %}<li>{% if i.file %}<a href="{{ i.file.url }}">{{ i.label }}</a><p class="meta">{{ i.file.info }}</p>{% else %}<a href="{{ i.url|target }}">{{ i.label }}</a>{% if i.url|host %}<p class="meta">Auf {{ i.url|host }}</p>{% endif %}{% endif %}</li>{% endfor %}</ul>

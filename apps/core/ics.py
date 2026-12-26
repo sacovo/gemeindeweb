@@ -22,7 +22,10 @@ def _fold(line):
 
 
 def calendar_response(name, events, filename, host):
-    """events: dicts with uid, title, start (date or aware datetime), optional location, description."""
+    """events: dicts with uid, title, start (date or aware datetime), optional end (exclusive), location, description.
+
+    Without an end, a date lasts one day and a time two hours.
+    """
     stamp = timezone.now().astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//gemeindeweb//DE", f"X-WR-CALNAME:{_escape(name)}"]
     for e in events:
@@ -30,11 +33,12 @@ def calendar_response(name, events, filename, host):
         lines += ["BEGIN:VEVENT", f"UID:{e['uid']}@{host}", f"DTSTAMP:{stamp}"]
         if hasattr(start, "hour"):
             start = start.astimezone(UTC)
-            lines += [f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{start + timedelta(hours=2):%Y%m%dT%H%M%SZ}"]
+            end = e["end"].astimezone(UTC) if e.get("end") else start + timedelta(hours=2)
+            lines += [f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{end:%Y%m%dT%H%M%SZ}"]
         else:
             lines += [
                 f"DTSTART;VALUE=DATE:{start:%Y%m%d}",
-                f"DTEND;VALUE=DATE:{start + timedelta(days=1):%Y%m%d}",
+                f"DTEND;VALUE=DATE:{e.get('end') or start + timedelta(days=1):%Y%m%d}",
                 "TRANSP:TRANSPARENT",
             ]
         lines.append(f"SUMMARY:{_escape(e['title'])}")

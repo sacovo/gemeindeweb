@@ -1,0 +1,35 @@
+{% extends "unfold/layouts/unauthenticated.html" %}
+{% load static unfold %}
+
+{% block title %}{{ title }} | {{ site_title }}{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script src="{% static 'js/accounts.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+    {% include "unfold/helpers/unauthenticated_title.html" with title="Wiederherstellungscodes" subtitle=site_title %}
+
+    <div class="accounts-alert accounts-alert--warning mb-6" role="status">
+        Diese 10 Codes werden nur einmal gezeigt. Bewahren Sie sie sicher auf; jeder Code gilt einmal.
+    </div>
+
+    <ol class="accounts-recovery-grid mb-6" id="recovery-codes-list" aria-label="Wiederherstellungscodes">
+        {% for code in codes %}
+            <li class="accounts-recovery-code"><code>{{ code }}</code></li>
+        {% endfor %}
+    </ol>
+
+    <div class="accounts-actions-row mb-6 accounts-no-print">
+        <button type="button" class="accounts-btn" data-accounts-copy="recovery-codes-list">Codes kopieren</button>
+        <button type="button" class="accounts-btn" data-accounts-print>Drucken</button>
+        <span class="accounts-copy-status" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="accounts-no-print">
+        {% component "unfold/components/button.html" with href=next variant="primary" class="w-full" %}
+            Ich habe die Codes gespeichert
+        {% endcomponent %}
+    </div>
+{% endblock %}

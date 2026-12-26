@@ -11,5 +11,6 @@
 <li><h3>Einwendung schreiben</h3><p>Schreiben Sie, was Sie verlangen (Antrag) und warum (Begründung).</p></li>
 <li><h3>Schriftlich einreichen</h3><p>Die Frist läuft bis {{ notice.deadline|date:"l, j. F Y" }}.</p><address>{{ site.objection_authority }}<br>{{ site.full_name }}<br>{{ site.address }}<br>{{ site.city }}</address></li></ol></section>{% endif %}
 {% if notice.body %}<section><h2>Amtlicher Text</h2><div class="prose">{{ notice.body|rich }}</div></section>{% endif %}
+{% for i in issues %}<p>Erschienen in der <a href="{{ i.get_absolute_url }}">amtlichen Ausgabe {{ i.label }}</a>.</p>{% endfor %}
 {% if notice.public_until %}<p class="meta">Diese Seite wird nach dem {{ notice.public_until|date:"j. F Y" }} automatisch entfernt.</p>{% endif %}</div>
 {% if notice.kind == "baugesuch" %}{% include "_contact.html" with department=site.building_department %}{% else %}{% include "_contact.html" %}{% endif %}</div>{% endblock %}

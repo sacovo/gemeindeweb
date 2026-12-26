@@ -1,0 +1,7 @@
+{% if conflict %}<div class="pb-conflict" role="alert"><h2>{{ conflict.page.updated_by|default:"Jemand" }} hat diese Seite am {{ conflict.page.updated_at|date:"j. F, H.i" }} Uhr gespeichert</h2>
+<p>Ihre Eingaben stehen noch unten, sind aber nicht gespeichert.</p>
+{% if conflict.changes %}<p>Damit würde Ihr Text die andere Fassung so ändern:</p>{% include "pages/admin/_changes.html" with changes=conflict.changes %}{% endif %}
+<p class="pb-conflict-actions"><a class="pb-button" href="{% url 'admin:pages_page_show_preview' conflict.page.pk %}" target="_blank">Andere Fassung ansehen (neues Fenster)</a> <label><input type="checkbox" name="overwrite" value="on"> Meine Fassung speichern. Die andere bleibt unter «Versionen» erhalten.</label></p></div>
+{% else %}{% include "admin/includes/publication_status_banner.html" %}{% endif %}
+{% if gone_count %}<div class="admin-status-strip admin-status-strip--warning"><span>{% if gone_count == 1 %}Eine Datei auf dieser Seite wurde{% else %}{{ gone_count }} Dateien auf dieser Seite wurden{% endif %} gelöscht, weil das Datum für Personendaten erreicht war. Auf der Website fehlt an dieser Stelle nichts Sichtbares. Bitte wählen Sie einen Ersatz, oder löschen Sie den Abschnitt.</span></div>{% endif %}
+{% if original %}<p class="pb-address">Adresse: <span>{{ original.path }}</span></p>{% endif %}

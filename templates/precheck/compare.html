@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}{% if entry.errors %}Fehler: {% elif result %}Ergebnis: {% endif %}Masse vergleichen{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block remark %}{% include "precheck/_remark.html" %}{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'permits' %}">Bauen</a> / <a href="{% url 'precheck' %}">Masse vergleichen</a></p>{% endblock %}
+{% block h1 %}{% if result %}Vergleich mit der Bauordnung{% else %}Masse vergleichen{% endif %}{% endblock %}
+{% block band %}<p class="lead">{% if token %}Grundstück Nr. {{ place.site.number }}{% if address %}, {{ address }}{% endif %}. {% endif %}{% if place.zone %}{{ place.zone }}{% if place.is_own_choice %}, von Ihnen gewählt{% endif %}. {% endif %}{{ kind }}.</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% include "precheck/_problems.html" %}
+{% if place.reason %}<section><h2>Hier können wir nichts vergleichen</h2><p>{{ place.reason }}</p><p>Fragen Sie die Bauverwaltung.</p></section>
+{% elif result %}<section id="ergebnis" aria-labelledby="t-ergebnis"><h2 id="t-ergebnis">Ergebnis</h2>{% include "precheck/_result.html" %}{% include "precheck/_disclaimer.html" %}</section>
+{% elif place.site.concerns %}{% include "precheck/_concerns.html" %}{% endif %}
+{% if not place.reason %}<section aria-labelledby="t-zahlen"><h2 id="t-zahlen">{% if result %}Zahlen ändern{% else %}Ihre Zahlen{% endif %}</h2>
+<p>Was Sie nicht wissen, lassen Sie leer. {% if not result %}Bei einem Anbau zählt das ganze Gebäude, so wie es nachher dasteht.{% endif %}</p>
+<form class="form" method="post" action="{% url 'precheck' %}">{% include "precheck/_hidden.html" %}
+{% for q in entry.questions %}{% include "forms/_question.html" %}{% endfor %}
+<div class="buttons"><button name="tun" value="vergleichen">Vergleichen</button></div></form></section>{% endif %}
+<section aria-labelledby="t-weiter"><h2 id="t-weiter">Wie weiter?</h2>
+<div class="buttons">{% if conf.offers_application %}<a class="button quiet" href="{% url 'permit_begin' 'gesuch' %}">Baugesuch vorbereiten</a>{% endif %}<a class="button quiet" href="{% url 'permit_begin' 'voranfrage' %}">Voranfrage stellen</a>
+<form method="post" action="{% url 'precheck' %}">{% include "precheck/_hidden.html" %}<button class="button quiet" name="tun" value="zurueck">Zone oder Vorhaben ändern</button></form></div>
+<p class="meta">Wir speichern Ihre Zahlen nicht. Drucken Sie die Seite, wenn Sie sie behalten möchten.</p></section></div>
+{% include "_contact.html" %}</div>{% endblock %}

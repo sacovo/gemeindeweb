@@ -1,0 +1,1 @@
+<p class="crumbs"><a href="{% url 'services' %}">Dienstleistungen</a> / <a href="{% url 'permits' %}">Bauen</a>{% if dossier and dossier.is_draft and name %} / <a href="{{ dossier.private_path }}">{% if dossier.is_application %}Ihr Baugesuch{% else %}Ihre Voranfrage{% endif %}</a>{% endif %}</p>

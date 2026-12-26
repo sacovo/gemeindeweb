@@ -1,0 +1,4 @@
+{% if is_provisional %}<p class="meta">Das Bundesamt für Statistik bezeichnet eidgenössische Resultate auf dieser Seite noch als provisorisch.</p>{% endif %}
+{% if attribution %}
+    <p class="meta vote-attribution">{{ attribution }}{% for data in datasets %}{% if forloop.first %}: {% else %}, {% endif %}<a href="{{ data.url }}">{{ data.title }}</a>{% endfor %}</p>
+{% endif %}

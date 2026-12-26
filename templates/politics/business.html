@@ -6,4 +6,4 @@
 {% if business.summary %}<section><h2>Worum geht es?</h2><div class="prose">{{ business.summary|rich }}</div></section>{% endif %}
 {% if coming %}<section><h2>Wird behandelt am</h2>{% agenda coming %}</section>{% endif %}
 {% if past %}<section><h2>Behandelt am</h2>{% agenda past lead=False %}</section>{% endif %}
-{% if business.documents.all %}<section><h2>Dokumente</h2><ul class="list">{% for d in business.documents.all %}<li><p class="meta">Auf {{ d.url|host }}</p><a href="{{ d.url|target }}">{{ d.title }}</a></li>{% endfor %}</ul></section>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}
+{% if business.documents.all %}<section><h2>Dokumente</h2><ul class="list">{% for d in business.documents.all %}<li><p class="meta">{% if d.file %}{{ d.file.info }}{% else %}Auf {{ d.url|host }}{% endif %}</p><a href="{% if d.file %}{{ d.file.url }}{% else %}{{ d.url|target }}{% endif %}">{{ d.title }}</a></li>{% endfor %}</ul></section>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}

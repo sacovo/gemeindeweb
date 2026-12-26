@@ -1,0 +1,1 @@
+<ul class="pb-changes">{% for c in changes %}<li><p><span class="pb-verb is-{{ c.kind }}">{{ c.verb }}</span> {{ c.label }}</p>{% if c.details %}<dl>{% for d in c.details %}<div>{% if d.label %}<dt>{{ d.label }}</dt>{% endif %}<dd>{{ d.text }}</dd></div>{% endfor %}</dl>{% endif %}</li>{% endfor %}</ul>

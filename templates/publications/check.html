@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}PDF prüfen{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'notices' %}">Amtliche Mitteilungen</a> / <a href="{% url 'issues' %}">Ausgaben</a></p>{% endblock %}
+{% block h1 %}Ist mein PDF echt?{% endblock %}
+{% block band %}<p class="lead">Wir vergleichen Ihre Datei mit unseren Ausgaben. Sie wird nicht gespeichert.</p>{% endblock %}
+{% block content %}<div class="body">
+{% if checked %}<section class="first" role="status">{% if document %}<h2>Ja, diese Datei ist unverändert.</h2><p>Sie gehört zur <a href="{{ document.issue.get_absolute_url }}">Ausgabe {{ document.issue.label }}</a> vom {{ document.issue.date|date:"j. F Y" }} ({{ document.name }}).</p>
+{% else %}<h2>Diese Datei kennen wir nicht.</h2><p>Sie wurde verändert oder stammt nicht aus unseren Ausgaben. Schon neues Speichern in einem PDF-Programm kann eine Datei verändern. Laden Sie die Ausgabe im Zweifel neu herunter.</p>{% endif %}</section>{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+{% if error %}<p id="fehler" class="error" role="alert"><strong>{{ error }}</strong></p>{% endif %}
+<p><label for="datei">PDF-Datei</label><br><input id="datei" name="datei" type="file" accept="application/pdf"{% if error %} aria-invalid="true" aria-describedby="fehler"{% endif %}></p><button>Datei prüfen</button></form></div>{% endblock %}

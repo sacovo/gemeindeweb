@@ -1,0 +1,31 @@
+{% extends "admin/base_site.html" %}
+{% load unfold %}
+
+{% block content %}
+    <div class="accounts-narrow">
+        {% component "unfold/components/card.html" with title="Neue Wiederherstellungscodes" %}
+            <p class="accounts-lead mb-6">Bestätigen Sie Passwort und aktuellen Code; bisherige Codes werden ungültig.</p>
+            {% if form.errors or form.non_field_errors %}
+                <div class="flex flex-col gap-3 mb-6">
+                    {% include "unfold/helpers/messages/errornote.html" with errors=form.errors %}
+                    {% include "unfold/helpers/messages/error.html" with errors=form.non_field_errors %}
+                </div>
+            {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                <div class="flex flex-col gap-4">
+                    {% include "unfold/helpers/field.html" with field=form.password %}
+                    {% include "unfold/helpers/field.html" with field=form.code %}
+                </div>
+                <div class="accounts-actions-row mt-6">
+                    {% component "unfold/components/button.html" with href="/admin/account/" variant="default" %}
+                        Abbrechen
+                    {% endcomponent %}
+                    {% component "unfold/components/button.html" with submit=1 variant="primary" %}
+                        10 neue Codes erstellen
+                    {% endcomponent %}
+                </div>
+            </form>
+        {% endcomponent %}
+    </div>
+{% endblock %}

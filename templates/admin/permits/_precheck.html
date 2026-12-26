@@ -1,0 +1,9 @@
+<h2 class="entry-title">Vorprüfung der Masse</h2>
+<p class="entry-meta">Von der Website gerechnet am {{ p.compared_on }}, mit den Angaben der Bauherrschaft. Zone: {{ p.zone|default:"nicht bekannt" }}{% if p.own_choice %}, <strong>selbst gewählt</strong>{% elif p.extract_date %}, laut Auszug vom {{ p.extract_date }}{% endif %}.{% if p.checked_on %} Regeln geprüft am {{ p.checked_on }}.{% endif %}</p>
+{% if p.rules_changed %}<div class="admin-status-strip admin-status-strip--info">Die Regeln wurden zwischen der Vorprüfung und dem Senden geändert. Gerechnet ist mit den Regeln beim Senden.</div>{% endif %}
+{% if changes %}<div class="admin-status-strip admin-status-strip--warning"><span>Die Regeln wurden seit dem Eingang geändert. Unten stehen die damaligen.{% for text in changes %}<br>{{ text }}{% endfor %}</span></div>{% endif %}
+<dl class="entry-answers">
+    {% for row in p.points %}<div><dt>{{ row.title }}</dt><dd><strong>Bitte anschauen:</strong> {{ row.text }}</dd></div>{% endfor %}
+    {% for r in p.lines %}<div><dt>{{ r.measure }}</dt><dd><strong>{% if r.state == "office" %}Bitte anschauen{% else %}{{ r.state_text }}{% endif %}:</strong> {{ r.yours }}{% if r.rule %}. Regel: {{ r.rule }}, {{ r.article }}{% endif %}{% if r.state == "office" and r.why %}<br>{{ r.why }}{% endif %}</dd></div>{% endfor %}
+    {% for label, text in p.facts %}<div><dt>{{ label }}</dt><dd>{{ text }}</dd></div>{% endfor %}
+</dl>

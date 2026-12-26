@@ -1,0 +1,75 @@
+{% extends "admin/base_site.html" %}
+{% load unfold %}
+
+{% block content %}
+    <div class="flex flex-col gap-6 accounts-page">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            {% component "unfold/components/card.html" with title="Zweiter Faktor & Passwort" %}
+                <dl class="accounts-facts mb-6">
+                    <dt>Status</dt>
+                    <dd>
+                        {% if device %}
+                            {% include "unfold/helpers/label.html" with text="Aktiv" variant="success" %}
+                        {% else %}
+                            {% include "unfold/helpers/label.html" with text="Ausstehend" variant="warning" %}
+                        {% endif %}
+                    </dd>
+                    <dt>Offene Wiederherstellungscodes</dt>
+                    <dd class="tabular-nums">{{ recovery_remaining }} von 10</dd>
+                    <dt>Aktive Sitzungen</dt>
+                    <dd class="tabular-nums">{{ active_sessions }}</dd>
+                </dl>
+                <div class="accounts-actions-stack">
+                    {% component "unfold/components/button.html" with href="/admin/password_change/" variant="default" icon="password" %}
+                        Passwort ändern
+                    {% endcomponent %}
+                    {% component "unfold/components/button.html" with href="/admin/account/device/" variant="default" icon="phonelink_setup" %}
+                        Gerät wechseln
+                    {% endcomponent %}
+                    {% component "unfold/components/button.html" with href="/admin/account/recovery-codes/" variant="default" icon="key" %}
+                        Neue Wiederherstellungscodes
+                    {% endcomponent %}
+                </div>
+            {% endcomponent %}
+
+            {% component "unfold/components/card.html" with title="Rollen" %}
+                {% if roles %}
+                    <ul class="accounts-role-list">
+                        {% for role in roles %}
+                            <li>
+                                <strong>{{ role.name }}</strong>
+                                {% if role.description %}
+                                    <span class="text-subtle">{{ role.description }}</span>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% elif request.user.is_superuser %}
+                    <p class="text-subtle">Superuser mit vollen Rechten.</p>
+                {% else %}
+                    <p class="text-subtle">Keine Rolle zugewiesen.</p>
+                {% endif %}
+            {% endcomponent %}
+        </div>
+
+        {% component "unfold/components/card.html" with title="Letzte Sicherheitsereignisse" %}
+            {% if events %}
+                <ul class="accounts-event-list">
+                    {% for event in events %}
+                        <li>
+                            <div>
+                                <strong>{{ event.get_kind_display }}</strong>
+                                {% if event.actor and event.actor_id != request.user.pk %}
+                                    <span class="text-subtle">durch {{ event.actor.username }}</span>
+                                {% endif %}
+                            </div>
+                            <span class="text-xs text-subtle tabular-nums">{{ event.created_at|date:"d.m.Y, H.i" }} Uhr</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-subtle">Noch keine Ereignisse erfasst.</p>
+            {% endif %}
+        {% endcomponent %}
+    </div>
+{% endblock %}

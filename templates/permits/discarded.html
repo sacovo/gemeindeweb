@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Entwurf gelöscht{% endblock %}
+{% block crumbs %}{% include "permits/_crumbs.html" %}{% endblock %}
+{% block h1 %}Der Entwurf ist gelöscht{% endblock %}
+{% block content %}<p>Bei uns ist nichts mehr davon gespeichert.</p><ul class="plain"><li><a href="{% url 'permits' %}">Neu beginnen</a></li><li><a href="{% url 'home' %}">Zur Startseite</a></li></ul>{% endblock %}

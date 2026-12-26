@@ -6,6 +6,7 @@ from django.core.management import call_command
 def _settings(settings):
     settings.CELERY_TASK_ALWAYS_EAGER = True
     settings.SITE_PASSWORD = ""
+    settings.ADMIN_REQUIRE_2FA = False
     settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
     from config.celery import app
 

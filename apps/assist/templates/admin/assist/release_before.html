@@ -1,0 +1,7 @@
+<div class="admin-status-strip{% if problem %} admin-status-strip--warning{% endif %}">
+    <span><strong>{{ role }}: {{ target }}.</strong> {% if problem %}Die Freigabe gilt nicht: {{ problem }}.{% else %}Ohne Freigabe geht nur Öffentliches an diesen Anbieter.{% endif %}</span>
+    <span>Ob der Vertrag genügt, kann das Programm nicht prüfen. Das bleibt Aufgabe der Gemeinde.</span>
+</div>
+{% if original and not original.withdrawn_at %}
+<p class="mb-6"><button type="submit" form="withdraw-release" class="underline font-medium cursor-pointer">Freigabe zurückziehen</button></p>
+{% endif %}

@@ -1,0 +1,6 @@
+{% load rooms %}{% if field.field.widget.input_type == "radio" %}<fieldset class="field{% if field.errors %} wrong{% endif %}" id="f-{{ field.name }}"><legend>{{ field.label }}</legend>{% if field.help_text %}<p class="hint">{{ field.help_text }}</p>{% endif %}
+{% for text in field.errors %}<p class="error">{{ text }}</p>{% endfor %}
+<div class="choices">{% for option in field %}<label class="choice" for="{{ option.id_for_label }}">{{ option.tag }} <span>{{ option.choice_label }}{% with help=option|group_help %}{% if help %} <span class="hint">{{ help }}</span>{% endif %}{% endwith %}</span></label>{% endfor %}</div></fieldset>
+{% else %}<div class="field{% if field.errors %} wrong{% endif %}"><label for="f-{{ field.name }}">{{ field.label }}{% if not field.field.required and not hide_optional %} <span class="optional">(freiwillig)</span>{% endif %}</label>{% if field.help_text %}<p class="hint" id="f-{{ field.name }}-hilfe">{{ field.help_text }}</p>{% endif %}
+{% for text in field.errors %}<p class="error" id="f-{{ field.name }}-fehler">{{ text }}</p>{% endfor %}
+{% field_input field %}</div>{% endif %}

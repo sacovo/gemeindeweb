@@ -23,7 +23,8 @@ port=8100
 while ss -ltnH "sport = :$port" | grep -q . || grep -qs "^PORT=$port$" "$(dirname "$path")"/*/.env; do port=$((port + 1)); done
 
 git -C "$main" worktree add -b "$name" "$path" "${3:-main}"
-grep -vE '^(PORT|COMPOSE_PROJECT_NAME)=' "$main/.env" >"$path/.env"
+# Keys of outside services stay in the main checkout: agents read this file. Add one by hand where a task needs it.
+grep -vE '^(PORT|COMPOSE_PROJECT_NAME|(export +)?(AI_|MISTRAL_|INFOMANIAK_)[A-Z_]*|[A-Z_]*(API_KEY|API_TOKEN))=' "$main/.env" >"$path/.env"
 printf 'PORT=%s\nCOMPOSE_PROJECT_NAME=gemeindeweb-%s\n' "$port" "$name" >>"$path/.env"
 cd "$path"
 docker compose up -d --build --quiet-pull

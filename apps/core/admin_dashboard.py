@@ -1,5 +1,7 @@
 from datetime import timedelta
 
+from django.apps import apps
+from django.contrib import admin
 from django.db.models import Count, Q
 from django.urls import reverse
 from django.utils import timezone
@@ -16,11 +18,39 @@ from apps.core.admin_nav import (
     siteconfig_link,
 )
 from apps.core.models import SiteConfig
+from apps.core.personal_data import PersonalData
 from apps.news.models import Article
 from apps.notices.models import Notice
+from apps.pii.admin import can_view_hints, open_hints
 from apps.politics.models import Session
+from apps.school.nav import reminders
 from apps.services.models import Service
 from apps.waste.models import CollectionDate, Schedule
+
+
+def personal_data_queue(request, today):
+    """What still needs an answer, and what is deleted soon, across all kinds of content."""
+    unanswered, due = [], []
+    for model in apps.get_models():
+        name = model._meta.model_name
+        if not issubclass(model, PersonalData) or not request.user.has_perm(f"{model._meta.app_label}.change_{name}"):
+            continue
+        if not admin.site.is_registered(model):
+            continue
+        url = reverse(f"admin:{model._meta.app_label}_{name}_changelist")
+        count = model._default_manager.filter(personal_data="").count()
+        if count:
+            unanswered.append(
+                {"label": model._meta.verbose_name_plural, "count": count, "url": f"{url}?personendaten=offen"}
+            )
+        soon = model._default_manager.filter(personal_data="yes", delete_on__lte=today + timedelta(days=14))
+        for obj in soon.order_by("delete_on")[:5]:
+            change = reverse(f"admin:{model._meta.app_label}_{name}_change", args=[obj.pk])
+            due.append({"title": str(obj), "date": obj.delete_on, "url": change})
+    hints = open_hints(request).count() if can_view_hints(request) else 0
+    if not (unanswered or due or hints):
+        return None
+    return {"unanswered": unanswered, "due": sorted(due, key=lambda d: d["date"])[:8], "hints": hints}
 
 
 def dashboard_callback(request, context):
@@ -176,8 +206,10 @@ def dashboard_callback(request, context):
             "list_url": reverse("admin:news_article_changelist"),
         }
 
+    personal_data = personal_data_queue(request, today)
     can_edit_emergency = can_change_siteconfig(request)
-    has_any_card = any([show_notices, show_politics, show_waste, show_services, show_news])
+    todo = reminders(request)
+    has_any_card = any([show_notices, show_politics, show_waste, show_services, show_news, todo])
 
     context.update(
         {
@@ -191,7 +223,9 @@ def dashboard_callback(request, context):
             "dashboard_waste": waste_data,
             "dashboard_services": services_data,
             "dashboard_news": news_data,
-            "dashboard_has_any_card": has_any_card,
+            "dashboard_personal_data": personal_data,
+            "dashboard_reminders": todo,
+            "dashboard_has_any_card": has_any_card or bool(personal_data),
         }
     )
     return context

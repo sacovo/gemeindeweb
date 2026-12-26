@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load django_htmx %}
+{% block head %}{% htmx_script %}{% endblock %}
+{% block title %}Abstimmungsresultate{% endblock %}
+{% block remark %}{% if show_example_place %}{% include "_example_place.html" %}{% endif %}{% endblock %}
+{% block crumbs %}<nav class="crumbs" aria-label="Brotkrümel"><a href="{% url 'politics' %}">Politik</a></nav>{% endblock %}
+{% block h1 %}Abstimmungsresultate{% endblock %}
+{% block band %}<p class="lead">Resultate der eidgenössischen, kantonalen und kommunalen Abstimmungen.</p>{% endblock %}
+{% block content %}
+    {% include "votes/_remarks.html" %}
+    {% if latest_day %}
+        <section aria-labelledby="aktuell">
+            <h2 id="aktuell">Neuster Abstimmungstag: {{ latest_day.date|date:"j. F Y" }}</h2>
+            <p class="meta">
+                {% if latest_is_interim %}<span class="vote-badge vote-badge--interim">Zwischenresultat</span> {% endif %}
+                {% if latest_timestamp %}Stand {{ latest_timestamp|date:"j. F Y, H.i" }} Uhr · {% endif %}
+                <a href="{{ latest_day.get_absolute_url }}">Alle Resultate dieses Tages</a>
+            </p>
+            {% for section in latest_sections %}
+                <h3 class="year">{{ section.label }}</h3>
+                {% for group in section.groups %}
+                    {% include "votes/_proposal_card.html" with proposal=group.proposal related=group.related %}
+                {% endfor %}
+            {% endfor %}
+        </section>
+    {% else %}
+        <p class="note">Zurzeit sind noch keine Abstimmungsresultate erfasst.</p>
+    {% endif %}
+
+    {% if official_day %}
+        <section aria-labelledby="bund-kanton">
+            <h2 id="bund-kanton">Letzte eidgenössische oder kantonale Abstimmung: {{ official_day.date|date:"j. F Y" }}</h2>
+            <p class="meta"><a href="{{ official_day.get_absolute_url }}">Alle Resultate dieses Tages</a></p>
+            {% for section in official_sections %}
+                <h3 class="year">{{ section.label }}</h3>
+                {% for group in section.groups %}
+                    {% include "votes/_proposal_card.html" with proposal=group.proposal related=group.related %}
+                {% endfor %}
+            {% endfor %}
+        </section>
+    {% endif %}
+
+    {% if upcoming %}
+        <section aria-labelledby="termine">
+            <h2 id="termine">Nächste Abstimmungstermine</h2>
+            <ul class="list">
+                {% for day in upcoming %}
+                    <li>
+                        <p class="meta">{{ day.description }}</p>
+                        <strong>{{ day.date|date:"j. F Y" }}</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+            <p><a class="button quiet" href="{% url 'votes_calendar' %}">Abstimmungstermine in den Kalender übernehmen</a></p>
+        </section>
+    {% endif %}
+
+    <section aria-labelledby="archiv">
+        <h2 id="archiv">Alle Abstimmungen nach Jahr</h2>
+        <form class="filter" method="get" action="{% url 'votes' %}" hx-get="{% url 'votes' %}" hx-target="#abstimmungen-archiv" hx-swap="outerHTML" hx-push-url="true">
+            <div>
+                <label for="f-ergebnis">Ausgang</label>
+                <select id="f-ergebnis" name="ergebnis">
+                    <option value="">Alle</option>
+                    <option value="angenommen"{% if outcome == "angenommen" %} selected{% endif %}>Angenommen</option>
+                    <option value="abgelehnt"{% if outcome == "abgelehnt" %} selected{% endif %}>Abgelehnt</option>
+                </select>
+            </div>
+            <div>
+                <label for="f-ebene">Ebene</label>
+                <select id="f-ebene" name="ebene">
+                    <option value="">Alle</option>
+                    {% for key, label in levels %}
+                        <option value="{{ key }}"{% if level == key %} selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="f-jahr">Jahr</label>
+                <select id="f-jahr" name="jahr">
+                    <option value="">Alle Jahre</option>
+                    {% for yr in years %}
+                        <option value="{{ yr }}"{% if year == yr|stringformat:"s" %} selected{% endif %}>{{ yr }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit">Filtern</button>
+        </form>
+        {% include "votes/_history.html" %}
+    </section>
+
+    {% include "votes/_source.html" %}
+{% endblock %}

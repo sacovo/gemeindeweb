@@ -1,0 +1,16 @@
+{# One question about personal data, the same everywhere. Needs: q (Review.question). Optional: subject, url, confirm. #}
+<section class="pii-warning{% if not q.found and not q.unread %} pii-warning--officials{% endif %}" aria-labelledby="pii-{{ q.token|slice:':10' }}">
+    <h2 id="pii-{{ q.token|slice:':10' }}">{% if q.found %}Sind das Personendaten?{% elif q.unread %}Bitte selbst nachsehen{% else %}Vermutlich nur Personen in amtlicher Funktion{% endif %}</h2>
+    {% if subject %}<p><strong>{{ subject }}</strong></p>{% endif %}
+    {% if q.found %}<p>Die Antwort ist «Nein». Gefunden: <strong>{{ q.found }}</strong>{% if q.officials %}, dazu {{ q.officials }}{% endif %}.</p>
+    {% elif q.officials %}<p>Gefunden: {{ q.officials }}. Wer im Amt handelt, darf genannt werden.</p>{% endif %}
+    {% for text in q.unread %}<p>{{ text }}</p>{% endfor %}
+    {% for label, lines in q.places %}
+        <h3>{{ label }}</h3>
+        <ul>{% for line in lines %}<li>{{ line }}</li>{% endfor %}</ul>
+    {% endfor %}
+    {% if q.model_failed %}<p class="pii-note">Nur mit festen Regeln geprüft, das Sprachmodell war nicht rechtzeitig bereit.</p>{% endif %}
+    {% if confirm %}<label class="pii-confirm"><input type="checkbox" name="_pii_seen" value="{{ q.token }}"> Ich habe nachgesehen, es bleibt bei «Nein».</label>
+    <p class="pii-change"><a href="{{ url }}">Antwort auf «Ja» ändern</a></p>
+    {% else %}<input type="hidden" name="_pii_seen" value="{{ q.token }}"><input type="hidden" name="_pii_flagged" value="{{ q.prefix }}">{% endif %}
+</section>

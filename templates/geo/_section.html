@@ -1,0 +1,7 @@
+<section aria-labelledby="t-{{ s.key }}"><h2 id="t-{{ s.key }}">{{ s.title }}</h2>{% if s.about %}<p class="meta">{{ s.about }}</p>{% endif %}
+{% if s.entries %}{% include "geo/_entries.html" with entries=s.entries %}{% endif %}
+{% if s.vague %}<p>Der Kanton nennt hier nicht, welche Zone genau gilt. Das steht im Zonenplan.</p>{% endif %}
+{% if s.clear and s.key != "other" %}{% if not s.entries %}<p>Im Auszug steht dazu nichts.{% if s.key == "noise" %} Das heisst nicht, dass keine Stufe gilt: Manche Gemeinden regeln sie nur im Baureglement.{% endif %}</p>{% endif %}
+<details><summary>Themen ohne Eintrag ({{ s.clear|length }})</summary><ul>{% for t in s.clear %}<li>{{ t }}</li>{% endfor %}</ul></details>{% endif %}
+{% if s.no_data %}<p><strong>Noch ohne Daten:</strong> {{ s.no_data|join:", " }}. Ob hier etwas gilt, weiss die Bauverwaltung.</p>{% endif %}
+{% if s.unlisted %}<p><strong>Unbekannt.</strong> Der Auszug dieses Kantons enthält das Thema nicht. Ob etwas gilt, weiss die Bauverwaltung.</p>{% endif %}</section>

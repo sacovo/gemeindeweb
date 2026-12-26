@@ -1,0 +1,59 @@
+{% load ui %}<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>{% if content.level == 2 %}Baugesuch{% else %}Voranfrage{% endif %} {{ content.reference }}, {{ content.commune }}</title>
+<meta name="author" content="{{ content.commune }}">
+<style>
+@font-face{font-family:Atkinson;src:url(gemeindeweb:fonts/atkinson-next.woff2);font-weight:200 800}
+@page{size:A4;margin:22mm 20mm 24mm;
+ @bottom-left{content:"{% if content.level == 2 %}Baugesuch{% else %}Voranfrage{% endif %} {{ content.reference }}";font:9pt Atkinson;color:#57534b}
+ @bottom-right{content:"Seite " counter(page) " von " counter(pages);font:9pt Atkinson;color:#57534b}
+ {% if demo %}@top-center{content:"DEMO, NICHT EINGEREICHT";font:700 10pt Atkinson;color:#b3261e}{% endif %}}
+body{font:10.5pt/1.5 Atkinson,sans-serif;color:#1c1b19;margin:0}
+header{border-bottom:3pt solid {{ site.accent }};margin-bottom:7mm;padding-bottom:4mm}
+h1{font-size:23pt;line-height:1.15;margin:0 0 1mm;letter-spacing:-.02em}
+h2{font-size:14pt;line-height:1.25;margin:7mm 0 2mm;break-after:avoid}
+p{margin:0 0 2.5mm;white-space:pre-line}
+.kind{color:#57534b;margin:0}
+table{border-collapse:collapse;width:100%;margin:0 0 3mm}
+th,td{text-align:left;vertical-align:top;padding:1.2mm 4mm 1.2mm 0;font-weight:400;border-bottom:.5pt solid #cfcac0;white-space:pre-line;overflow-wrap:anywhere}
+tr{break-inside:avoid}
+tbody th{width:58mm;font-weight:700}
+thead th{font-weight:700}
+.compared{table-layout:fixed}
+.compared th:nth-child(1){width:34mm}
+.compared th:nth-child(2){width:36mm}
+.sum{font:8pt/1.3 monospace}
+.sign{table-layout:fixed}
+.sign td{height:15mm;vertical-align:bottom}
+.sign th:nth-child(1){width:48mm}
+.sign th:nth-child(2){width:28mm}
+.sign th:nth-child(3){width:40mm}
+.sign-block{break-inside:avoid}
+</style></head><body>
+<header><p class="kind">{{ content.commune }}</p>
+<h1>{% if number > 1 %}Nachreichung zu {% endif %}{% if content.level == 2 %}Baugesuch{% else %}Voranfrage{% endif %} {{ content.reference }}</h1>
+<p class="kind">Online erfasst am {{ sent_at|date:"j. F Y, H.i" }} Uhr</p></header>
+<main>
+<p>{% if content.level == 2 %}Dieses Gesuch wird erst mit den Unterschriften gültig. Es geht an:
+{% for line in permit_settings.address_lines %}{{ line }}{% if not forloop.last %}, {% endif %}{% endfor %}{% else %}Eine Voranfrage ist eine gewöhnliche Nachricht. Sie hat keine rechtliche Wirkung und ersetzt kein Baugesuch.{% endif %}</p>
+{% if content.message %}<h2>Antwort auf die Nachfrage</h2><p>{{ content.message }}</p>{% endif %}
+{% for title, lines in content.sections %}<h2>{{ title }}</h2><table><tbody>{% for label, text in lines %}<tr><th scope="row">{{ label }}</th><td>{{ text }}</td></tr>{% endfor %}</tbody></table>{% endfor %}
+{% with p=content.precheck %}{% if p %}<h2>Vorprüfung der Masse</h2>
+<p>Vergleich von Zahlen, von der Website gerechnet. Er ist keine Zusage und ersetzt die Prüfung durch die Behörde nicht.{% if p.invented %} Zone, Masse und Artikel sind erfunden.{% endif %}</p>
+<table><tbody><tr><th scope="row">Zone</th><td>{{ p.zone|default:"nicht bekannt" }}{% if p.own_choice %}, von der Bauherrschaft gewählt{% elif p.extract_date %}, laut amtlichem Auszug vom {{ p.extract_date }}{% endif %}</td></tr>
+<tr><th scope="row">Gerechnet am</th><td>{{ p.compared_on }}{% if p.checked_on %}, Regeln geprüft am {{ p.checked_on }}{% endif %}{% if p.rules_changed %}. Die Regeln wurden zwischen der Vorprüfung und dem Senden geändert. Es gelten hier die Regeln beim Senden.{% endif %}</td></tr>
+{% for label, text in p.facts %}<tr><th scope="row">{{ label }}</th><td>{{ text }}</td></tr>{% endfor %}{% for row in p.points %}<tr><th scope="row">{{ row.title }}</th><td>{{ row.text }} Die Bauverwaltung schaut es an.</td></tr>{% endfor %}</tbody></table>
+{% if p.lines %}<table class="compared"><thead><tr><th scope="col">Mass</th><th scope="col">Angabe</th><th scope="col">Regel</th><th scope="col">Ergebnis</th></tr></thead><tbody>
+{% for r in p.lines %}<tr><td>{{ r.measure }}</td><td>{{ r.yours }}</td><td>{% if r.rule %}{{ r.rule }}
+{{ r.article }}{% else %}–{% endif %}</td><td><strong>{{ r.state_text }}</strong>{% if r.why %}
+{{ r.why }}{% endif %}</td></tr>{% endfor %}</tbody></table>{% endif %}{% endif %}{% endwith %}
+<h2>Unterlagen</h2>
+{% if content.files %}<table><thead><tr><th scope="col">Unterlage</th><th scope="col">Datei</th><th scope="col">Prüfsumme (SHA-256)</th></tr></thead><tbody>
+{% for f in content.files %}<tr><td>{{ f.document }}</td><td>{{ f.name }}
+{{ f.size|filesizeformat }}{% if f.seen %}, {{ f.seen }}{% endif %}</td><td class="sum">{{ f.sha256 }}</td></tr>{% endfor %}</tbody></table>{% else %}<p>Keine Dateien.</p>{% endif %}
+{% if content.not_needed %}<h2>Nicht beigelegt, mit Begründung</h2><table><tbody>{% for name, reason in content.not_needed %}<tr><th scope="row">{{ name }}</th><td>{{ reason }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if content.open %}<h2>Beim Senden noch offen</h2><ul>{% for text in content.open %}<li>{{ text }}</li>{% endfor %}</ul>{% endif %}
+<p class="sum">Prüfsumme dieser Angaben (SHA-256): {{ checksum }}</p>
+{% if content.signatures and number == 1 %}<div class="sign-block"><h2>Unterschriften</h2><table class="sign"><thead><tr><th scope="col">Name</th><th scope="col">Rolle</th><th scope="col">Ort und Datum</th><th scope="col">Unterschrift</th></tr></thead><tbody>
+{% for role, person in content.signatures %}<tr><td>{{ person }}</td><td>{{ role }}</td><td>&#8203;</td><td>&#8203;</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+</main></body></html>

@@ -1,0 +1,6 @@
+{% include "unfold/widgets/text.html" %}
+<div class="geo-helper" data-geo-helper data-target="{{ widget.attrs.id }}" data-url="{% url 'admin:geo_suggest' %}" hidden>
+<label for="{{ widget.attrs.id }}_geo">Adresse oder Parzellennummer suchen</label>
+<input type="search" id="{{ widget.attrs.id }}_geo" autocomplete="off" maxlength="100" placeholder="z. B. Dorfstrasse 1">
+<div data-geo-result role="status"></div>
+</div>

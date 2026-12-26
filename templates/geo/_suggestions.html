@@ -1,0 +1,1 @@
+{% if rows %}<ul class="suggest">{% if found.missing %}<li class="suggest-note">Hausnummer {{ found.missing }} steht nicht im Register. Bekannt sind:</li>{% endif %}{% for r in rows %}{% if r.token %}<li><a href="{% url 'parcel_detail' r.token %}">{{ r.title }}<small>{{ r.note }}</small></a></li>{% endif %}{% endfor %}</ul>{% endif %}

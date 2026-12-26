@@ -1,0 +1,2 @@
+{% if problems or entry.errors %}<div class="errors" id="fehler" role="alert" tabindex="-1" autofocus><h2>Noch nicht verglichen</h2>
+<ul>{% for field, text in problems %}<li><a href="#{{ field }}">{{ text }}</a></li>{% endfor %}{% for e in entry.errors %}<li><a href="#{{ e.id }}">{{ e.text }}</a></li>{% endfor %}</ul></div>{% endif %}

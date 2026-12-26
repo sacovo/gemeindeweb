@@ -1,0 +1,9 @@
+{% extends "assist/base.html" %}
+{% block step %}<form method="post" class="pb-form" novalidate>{% csrf_token %}<section>
+<h2>{% if entry.is_scan %}Dieses PDF ist ein Scan{% else %}Soll ein Dokumentleser helfen?{% endif %}</h2>
+{% if entry.is_scan %}<p>Es besteht aus Bildern. Unser Programm kann den Text darin nicht zuverlässig lesen und auch nicht auf Personendaten prüfen.</p>{% elif not lines %}<p>Unser Programm hat in diesem PDF keine Termine gefunden.</p>{% endif %}
+<p>Ein Dokumentleser kann helfen: <strong>{{ reader }}</strong>. Er erhält das <strong>ganze Dokument</strong>, mit allen Seiten.</p>
+{% for error in form.non_field_errors %}<p class="pb-error" role="alert">{{ error }}</p>{% endfor %}
+{% for field in form %}{% include "assist/_field.html" with check=True %}{% endfor %}
+</section><div class="pb-actions"><button class="pb-button pb-primary">An {{ reader }} senden</button><button class="pb-button" form="go-on">Ohne Dokumentleser weiter</button></div></form>
+<form id="go-on" method="post" action="{% url 'admin:assist_calendarimport_go_on' entry.pk %}">{% csrf_token %}</form>{% endblock %}

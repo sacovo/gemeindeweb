@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load ui django_htmx %}{% block head %}<meta name="robots" content="noindex">{% htmx_script %}{% endblock %}{% block title %}Was gilt für mein Grundstück?{% endblock %}{% block description %}Zone, Baulinien, Schutzgebiete und Naturgefahren für ein Grundstück{% endblock %}
+{% block remark %}{% include "geo/_remark.html" %}{% endblock %}
+{% block h1 %}Was gilt für mein Grundstück?{% endblock %}
+{% block band %}{% if ready %}{% include "geo/_searchbox.html" %}{% endif %}{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% if not ready %}<section><h2>Noch keine Daten</h2><p>Die Adressen von {{ site.name }} sind noch nicht geladen. Die Bauverwaltung gibt Ihnen Auskunft.</p></section>
+{% elif slow_down %}<section role="status"><h2>Bitte warten Sie</h2><p>Von Ihrem Anschluss kamen sehr viele Suchen. In einer Stunde geht es weiter.</p></section>
+{% elif rows %}<section><div role="status"><h2>{% if found.missing %}Hausnummer {{ found.missing }} steht nicht im Register{% elif found.more %}Mehr als {{ rows|length }} Treffer{% else %}{{ rows|length }} Treffer{% endif %}</h2></div>
+{% if found.missing %}<p>Neue Gebäude fehlen manchmal noch. Diese Adressen gibt es an der Strasse:</p>{% elif found.more %}<p>Mit der Hausnummer finden Sie die Adresse schneller.</p>{% endif %}
+<ul class="list">{% for r in rows %}<li>{% if r.token %}<a href="{% url 'parcel_detail' r.token %}">{{ r.title }}</a>{% else %}<strong>{{ r.title }}</strong>{% endif %}<p class="meta">{{ r.note }}{% if not r.token %}. Für diese Adresse fehlt im Register die Grundstücknummer.{% endif %}</p></li>{% endfor %}</ul></section>
+{% elif asked %}<section role="status"><h2>Nichts gefunden</h2><p>Prüfen Sie die Schreibweise, oder geben Sie die Grundstücknummer ein.</p>
+<p>Wir kennen nur Grundstücke mit einem Gebäude. Unbebautes Land finden Sie {% if geo.viewer_url %}auf der <a href="{{ geo.viewer_url|target }}">Karte des Kantons</a>{% else %}auf der Karte des Kantons{% endif %}.</p></section>{% endif %}
+<section><h2>Das erfahren Sie hier</h2><ul><li>In welcher Zone das Grundstück liegt</li><li>Ob es Baulinien, Schutzgebiete oder belastete Standorte betrifft</li><li>Ob Hochwasser, Rutschung, Steinschlag oder Lawinen möglich sind</li></ul>
+<p>Ob Sie etwas bauen dürfen, beantwortet diese Seite nicht. Das prüft die Bauverwaltung.</p></section>
+<section><h2>Datenschutz</h2><p>Wir suchen im eigenen Verzeichnis und speichern nicht, was Sie eintippen. {% if geo.is_invented %}In dieser Demo geht keine Anfrage an Kanton oder Bund.{% else %}Wählen Sie ein Grundstück aus, fragt unser Server den Auszug bei Kanton und Bund ab. Wer Sie sind, erfahren diese dabei nicht.{% endif %} Angaben zu Eigentümern zeigen wir nie.</p></section></div>
+{% include "_contact.html" with department=site.building_department %}</div>{% endblock %}

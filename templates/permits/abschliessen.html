@@ -1,0 +1,11 @@
+{% extends "permits/_step.html" %}{% block step %}
+{% if found.missing or not dossier.is_application and found.unclear %}{% include "permits/_points.html" %}{% endif %}
+<section><h2>Ihre Angaben</h2><dl class="answers">{% if kind %}<div><dt>Art des Vorhabens</dt><dd>{{ kind }}</dd></div>{% endif %}{% for step, title, entry in sections %}{% for q in entry.answered %}<div><dt>{{ q.label }}</dt><dd>{{ q.text|linebreaksbr }}</dd></div>{% endfor %}{% endfor %}
+<div><dt>Dateien</dt><dd>{% for f in files %}{{ f.name }}{% if not forloop.last %}<br>{% endif %}{% empty %}–{% endfor %}</dd></div></dl></section>
+{% if result %}<section><h2>Vorprüfung</h2>{% if result.rules_changed %}<p class="note">Die Gemeinde hat die Regeln seit Ihrem Vergleich geändert. Hier sehen Sie den Vergleich mit den neuen Regeln.</p>{% endif %}{% include "precheck/_result.html" %}<p>Die Bauverwaltung erhält diese Liste mit dem Gesuch. Senden können Sie mit jedem Ergebnis.</p>{% include "precheck/_disclaimer.html" %}</section>{% endif %}
+{% if signatures %}<section><h2>Diese Personen müssen unterschreiben</h2><ul>{% for role, person in signatures %}<li>{{ person }} ({{ role }})</li>{% endfor %}</ul></section>{% endif %}
+{% if found.blocked %}<p class="note">Senden können Sie, sobald die fehlenden Angaben da sind. Dokumente dürfen Sie nachreichen.</p>
+{% else %}<form class="form" method="post"><input type="hidden" name="stand" value="{{ state }}">
+{% if found.missing %}<div class="field"><label class="choice" for="spaeter"><input type="checkbox" id="spaeter" name="spaeter" value="ja"> <span>Ich reiche die fehlenden Unterlagen nach.</span></label></div>{% endif %}
+<p>{% if dossier.is_application %}Mit dem Senden erhält die Gemeinde alle Angaben und Dateien. Danach können Sie nichts mehr ändern. Gültig wird das Gesuch erst mit den Unterschriften auf Papier.{% else %}Eine Voranfrage ist eine gewöhnliche Nachricht. Sie hat keine rechtliche Wirkung und ersetzt kein Baugesuch.{% endif %}</p>
+<button>{% if dossier.is_application %}Senden und PDF erstellen{% else %}Voranfrage senden{% endif %}</button></form>{% endif %}{% endblock %}

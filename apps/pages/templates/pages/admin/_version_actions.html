@@ -1,0 +1,1 @@
+<div class="pb-version-actions"><a class="pb-button" href="{% url 'admin:pages_page_show_preview' page.pk %}?version={{ v.pk }}">Ansehen</a>{% if may_change %}<form method="post" action="{% url 'admin:pages_page_restore' page.pk v.pk %}">{% csrf_token %}<button class="pb-button">Als Entwurf übernehmen</button></form>{% endif %}</div>

@@ -1,0 +1,3 @@
+{% load ui %}{% if data.source == "events" %}{% agenda data.events lead=False empty="Im Moment ist nichts geplant." %}<p><a href="{% url 'events' %}">Alle Veranstaltungen</a></p>
+{% elif data.source == "news" %}<ul class="list">{% for a in data.articles %}<li><p class="meta">{{ a.published_on|date:"j. F Y" }}</p><a href="{{ a.get_absolute_url }}">{{ a }}</a></li>{% empty %}<li>Im Moment gibt es nichts Neues.</li>{% endfor %}</ul><p><a href="{% url 'articles' %}">Alle Neuigkeiten</a></p>
+{% else %}{% include "services/_list.html" with services=data.services %}<p><a href="{{ data.topic.get_absolute_url }}">Alles zum Thema {{ data.topic }}</a></p>{% endif %}

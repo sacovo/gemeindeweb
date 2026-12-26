@@ -1,0 +1,3 @@
+{% if original %}<section class="entry"><h2 class="entry-title">Schuljahre</h2>
+<ul>{% for year in original.years.all %}<li><a class="underline" href="{% url 'admin:school_schoolyear_change' year.pk %}">{{ year.label }}</a>, {{ year.starts_on|date:"d.m.Y" }} bis {{ year.ends_on|date:"d.m.Y" }}</li>{% empty %}<li>Noch keines erfasst.</li>{% endfor %}</ul>
+<p class="entry-actions"><a href="{% url 'admin:school_schoolyear_add' %}?kalender={{ original.pk }}">Schuljahr erfassen</a></p></section>{% endif %}

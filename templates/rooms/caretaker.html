@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load rooms %}{% block title %}Belegung {{ building }}{% endblock %}
+{% block h1 %}Belegung {{ building }}{% endblock %}
+{% block band %}<p class="lead">{{ first|date:"l, j. F" }} bis {{ last|date:"l, j. F Y" }}</p>{% endblock %}
+{% block content %}{% for day, rows in days %}<div class="caretaker-day"><h2 id="tag-{{ forloop.counter }}">{{ day|date:"l, j. F" }}</h2>
+{% if rows %}<div class="scroll" tabindex="0" role="region" aria-labelledby="tag-{{ forloop.counter }}"><table><thead><tr><th scope="col">Zeit</th><th scope="col">Raum</th><th scope="col">Was</th><th scope="col">Personen</th><th scope="col">Kontakt</th></tr></thead><tbody>{% for r in rows %}<tr><td><strong>{{ r.booking.starts_at|clock }} bis {{ r.booking.ends_at|clock }}</strong>{% if r.opens %}<br><span class="meta">Offen ab {{ r.opens|clock }}</span>{% endif %}{% if r.closes %}<br><span class="meta">Aufgeräumt bis {{ r.closes|clock }}</span>{% endif %}</td><td>{{ r.booking.space }}</td><td>{{ r.name }}</td><td>{{ r.booking.people|default_if_none:"" }}</td><td>{{ r.contact }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>Nichts reserviert.</p>{% endif %}</div>{% endfor %}
+<nav class="pager" aria-label="Andere Tage"><a href="?ab={{ previous|date:'Y-m-d' }}">Frühere Tage</a><a href="?ab={{ following|date:'Y-m-d' }}">Spätere Tage</a><a href="{% url 'rooms_caretaker_calendar' token %}">Als Kalender (iCal)</a></nav>
+<p class="meta">Diese Adresse ist privat. Geben Sie sie nicht weiter. Zum Ausdrucken die Druckfunktion des Browsers benützen.</p>{% endblock %}

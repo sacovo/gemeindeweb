@@ -2,4 +2,5 @@
 {% block h1 %}Amtliche Mitteilungen{% endblock %}
 {% block content %}<div class="with-aside"><div><form class="filter narrow" data-auto><div><label for="art">Art</label><select id="art" name="art"><option value="">Alle</option>{% for value, label in kinds %}<option value="{{ value }}"{% if value == kind %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><button>Anzeigen</button></form>
 <section><h2>Laufende Fristen</h2>{% agenda running kinds=True empty="Zurzeit laufen keine Fristen." %}</section>
+<section><h2>Amtliche Ausgaben</h2><p>Rechtlich massgebend ist die Ausgabe als PDF. <a href="{% url 'issues' %}">Alle Ausgaben ansehen</a></p></section>
 {% if other %}<section><h2>Weitere Mitteilungen</h2><ul class="list">{% for n in other %}<li><p class="meta">{{ n.get_kind_display }}, {{ n.published_on|date:"d.m.Y" }}</p><a href="{{ n.get_absolute_url }}">{{ n.title }}</a></li>{% endfor %}</ul></section>{% endif %}</div>{% include "_contact.html" %}</div>{% endblock %}

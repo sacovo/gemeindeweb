@@ -1,0 +1,29 @@
+# Settings for railguard, a checker for the structure of code that AI agents work on.
+# Optional: nothing in this repository needs it, and tests and CI run without it.
+mode = "strict"
+# Only what a change touches. Older code is not a reason to rewrite it on the way.
+scope = "diff"
+exclude_dirs = ["migrations", "demo", "staticfiles", "media", "private", "var"]
+
+[dag]
+enabled = true
+forbid_cycles = true  # also counts imports inside functions; celery tasks and pages/blocks keep theirs
+
+[failfast]
+enabled = true
+
+# Writing a model in several places is ordinary Django, and signals, admin and tasks all do it.
+[scatter]
+enabled = false
+
+# The rule cannot tell a clock or the network from our own logic, see tests: monkeypatch is fine at the border.
+[testguard]
+enabled = true
+forbid_mocks = false
+
+[agents]
+max_tokens = 500
+
+[hooks]
+auto_format = false  # ruff runs in the container
+max_diff_lines = 600

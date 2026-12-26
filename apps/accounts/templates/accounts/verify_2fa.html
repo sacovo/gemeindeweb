@@ -1,0 +1,33 @@
+{% extends "unfold/layouts/unauthenticated.html" %}
+{% load unfold %}
+
+{% block title %}{{ title }} | {{ site_title }}{% endblock %}
+
+{% block content %}
+    {% include "unfold/helpers/unauthenticated_title.html" with title="Zweiter Faktor" subtitle=site_title %}
+
+    <p class="accounts-lead mb-6">Geben Sie den aktuellen Code aus Ihrer Authenticator-App oder einen Wiederherstellungscode ein.</p>
+
+    {% if form.errors or form.non_field_errors %}
+        <div class="flex flex-col gap-3 mb-6">
+            {% include "unfold/helpers/messages/errornote.html" with errors=form.errors %}
+            {% include "unfold/helpers/messages/error.html" with errors=form.non_field_errors %}
+        </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'accounts_2fa_verify' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% include "unfold/helpers/field.html" with field=form.code %}
+        <div class="flex flex-col gap-3 mt-6">
+            {% component "unfold/components/button.html" with submit=1 variant="primary" class="w-full" %}
+                Anmelden
+            {% endcomponent %}
+        </div>
+    </form>
+
+    <form method="post" action="{% url 'admin:logout' %}" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="accounts-link-btn">Abmelden</button>
+    </form>
+{% endblock %}

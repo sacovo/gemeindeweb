@@ -1,0 +1,5 @@
+<div class="pb-media{% if not media %} is-empty{% endif %}" data-media-field data-kind="{{ kind }}">
+<input type="hidden" name="{{ widget.name }}" value="{% if media %}{{ media.pk }}{% endif %}" data-field="{{ widget.attrs.field }}">
+<img class="pb-media-thumb" src="{{ media.thumb }}" alt=""{% if not media or not media.is_image %} hidden{% endif %}>
+<div class="pb-media-text"><p data-media-title>{% if media %}{{ media.title }}{% elif is_gone %}Die Datei wurde gelöscht.{% endif %}</p><p class="pb-quiet" data-media-info>{{ media.info }}</p></div>
+<button type="button" id="{{ widget.attrs.id }}" class="pb-button" data-do="media"><span class="material-symbols-outlined" aria-hidden="true">{% if kind == "pdf" %}picture_as_pdf{% else %}image{% endif %}</span><span data-media-verb>{% if media %}Ersetzen{% elif kind == "pdf" %}PDF wählen{% else %}Bild wählen{% endif %}</span></button></div>

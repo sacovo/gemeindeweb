@@ -1,0 +1,4 @@
+{% extends "pages/admin/base.html" %}
+{% block step %}<form method="post" class="pb-form">{% csrf_token %}<section><h2>Seite von der Website nehmen?</h2><p>Wer {{ page.path }} aufruft, sieht dann «Seite nicht gefunden». Der Entwurf und alle Versionen bleiben. Sie können jederzeit wieder veröffentlichen.</p>
+{% if public_children %}<p class="pb-note">Diese Seiten darunter bleiben öffentlich: {% for c in public_children %}«{{ c }}»{% if not forloop.last %}, {% endif %}{% endfor %}.</p>{% endif %}</section>
+<div class="pb-actions"><button class="pb-button pb-danger">Zurückziehen</button><a class="pb-button" href="{{ back_url }}">Abbrechen</a></div></form>{% endblock %}

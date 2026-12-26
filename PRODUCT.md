@@ -28,4 +28,4 @@ Existing and to be kept: the commune's accent colour as one strong field, tear-o
 - Strict CSP on public pages: no inline styles or scripts, nothing from other hosts.
 - Under 200 KB per page, under 30 KB of JavaScript.
 - The prototype notice stays visible. All official notices are invented examples.
-- Demo content is invented. No real people, no content taken from real communes.
+- Demo content is invented, except the 3D view and the national and cantonal vote results, which are real open data of Guttannen. Real data of a commune is labelled on every page that shows it. No real people.

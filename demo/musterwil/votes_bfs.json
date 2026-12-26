@@ -1,0 +1,1731 @@
+{
+ "source": "Bundesamt für Statistik (BFS), opendata.swiss",
+ "datasets": {
+  "national": {
+   "title": "Echtzeitdaten am Abstimmungstag zu eidgenössischen Abstimmungsvorlagen",
+   "url": "https://opendata.swiss/de/dataset/echtzeitdaten-am-abstimmungstag-zu-eidgenoessischen-abstimmungsvorlagen"
+  },
+  "cantonal": {
+   "title": "Echtzeitdaten am Abstimmungstag zu kantonalen Abstimmungsvorlagen",
+   "url": "https://opendata.swiss/de/dataset/echtzeitdaten-am-abstimmungstag-zu-kantonalen-abstimmungsvorlagen"
+  }
+ },
+ "licence": "Nicht unter der EUPL dieses Repositorys. Es gelten die Nutzungsbedingungen von opendata.swiss: freie Nutzung, Quellenangabe mit Autor, Titel und Link, kommerzielle Nutzung nur mit Bewilligung des BFS (poku@bfs.admin.ch).",
+ "note": "Echte Resultate, Auszug für Guttannen (BFS-Nummer 782). Zahlen und Feldnamen unverändert.",
+ "fetched_on": "2026-12-26",
+ "bfs_number": 782,
+ "files": [
+  {
+   "level": "national",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20261129-eidgAbstimmung.json",
+   "data": {
+    "abstimmtag": "20261129",
+    "timestamp": "2026-12-01T11:17:00",
+    "schweiz": {
+     "geoLevelname": "Schweiz",
+     "vorlagen": [
+      {
+       "vorlagenId": 6900,
+       "reihenfolgeAnzeige": 6900,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Bundesbeschluss über die Zusatzfinanzierung der AHV durch eine Erhöhung der Mehrwertsteuer"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 1,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 1,
+        "neinStaendeGanz": 19,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 1,
+        "neinStaendeHalb": 5,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 44.797591971,
+        "jaStimmenAbsolut": 1212497,
+        "neinStimmenAbsolut": 1494115,
+        "stimmbeteiligungInProzent": 48.296606973,
+        "eingelegteStimmzettel": 2745013,
+        "anzahlStimmberechtigte": 5683656,
+        "gueltigeStimmen": 2706612
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 45.940981901,
+          "jaStimmenAbsolut": 169587,
+          "neinStimmenAbsolut": 199554,
+          "stimmbeteiligungInProzent": 49.851254229,
+          "eingelegteStimmzettel": 373518,
+          "anzahlStimmberechtigte": 749265,
+          "gueltigeStimmen": 369141
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 33.333333333,
+            "jaStimmenAbsolut": 33,
+            "neinStimmenAbsolut": 66,
+            "stimmbeteiligungInProzent": 51.020408163,
+            "eingelegteStimmzettel": 100,
+            "anzahlStimmberechtigte": 196,
+            "gueltigeStimmen": 99
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6910,
+       "reihenfolgeAnzeige": 6910,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «Für eine Einschränkung von Feuerwerk»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": true,
+       "vorlagenArtId": 3,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 20,
+        "neinStaendeGanz": 0,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 6,
+        "neinStaendeHalb": 0,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 59.763105833,
+        "jaStimmenAbsolut": 1618563,
+        "neinStimmenAbsolut": 1089735,
+        "stimmbeteiligungInProzent": 48.314271659,
+        "eingelegteStimmzettel": 2746017,
+        "anzahlStimmberechtigte": 5683656,
+        "gueltigeStimmen": 2708298
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 61.053283465,
+          "jaStimmenAbsolut": 225761,
+          "neinStimmenAbsolut": 144016,
+          "stimmbeteiligungInProzent": 49.853389655,
+          "eingelegteStimmzettel": 373534,
+          "anzahlStimmberechtigte": 749265,
+          "gueltigeStimmen": 369777
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 49.494949495,
+            "jaStimmenAbsolut": 49,
+            "neinStimmenAbsolut": 50,
+            "stimmbeteiligungInProzent": 51.020408163,
+            "eingelegteStimmzettel": 100,
+            "anzahlStimmberechtigte": 196,
+            "gueltigeStimmen": 99
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6920,
+       "reihenfolgeAnzeige": 6920,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «Ja zu fairen Bundessteuern auch für Ehepaare – Diskriminierung der Ehe endlich abschaffen!»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 3,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 2,
+        "neinStaendeGanz": 18,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 1,
+        "neinStaendeHalb": 5,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 41.117955676,
+        "jaStimmenAbsolut": 1094546,
+        "neinStimmenAbsolut": 1567420,
+        "stimmbeteiligungInProzent": 48.103896506,
+        "eingelegteStimmzettel": 2734060,
+        "anzahlStimmberechtigte": 5683656,
+        "gueltigeStimmen": 2661966
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 38.253621718,
+          "jaStimmenAbsolut": 139475,
+          "neinStimmenAbsolut": 225131,
+          "stimmbeteiligungInProzent": 49.842845989,
+          "eingelegteStimmzettel": 373455,
+          "anzahlStimmberechtigte": 749265,
+          "gueltigeStimmen": 364606
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 35.353535354,
+            "jaStimmenAbsolut": 35,
+            "neinStimmenAbsolut": 64,
+            "stimmbeteiligungInProzent": 51.020408163,
+            "eingelegteStimmzettel": 100,
+            "anzahlStimmberechtigte": 196,
+            "gueltigeStimmen": 99
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6930,
+       "reihenfolgeAnzeige": 6930,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Änderung des Bundesgesetzes über das Kriegsmaterial (KMG)"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": true,
+       "vorlagenArtId": 2,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": false,
+       "staende": {
+        "jaStaendeGanz": 16,
+        "neinStaendeGanz": 4,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 5,
+        "neinStaendeHalb": 1,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 54.297066635,
+        "jaStimmenAbsolut": 1439924,
+        "neinStimmenAbsolut": 1212013,
+        "stimmbeteiligungInProzent": 48.036914972,
+        "eingelegteStimmzettel": 2730253,
+        "anzahlStimmberechtigte": 5683656,
+        "gueltigeStimmen": 2651937
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 51.507132964,
+          "jaStimmenAbsolut": 187060,
+          "neinStimmenAbsolut": 176113,
+          "stimmbeteiligungInProzent": 49.842712525,
+          "eingelegteStimmzettel": 373454,
+          "anzahlStimmberechtigte": 749265,
+          "gueltigeStimmen": 363173
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 66.326530612,
+            "jaStimmenAbsolut": 65,
+            "neinStimmenAbsolut": 33,
+            "stimmbeteiligungInProzent": 51.020408163,
+            "eingelegteStimmzettel": 100,
+            "anzahlStimmberechtigte": 196,
+            "gueltigeStimmen": 98
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "level": "national",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20260927-eidgAbstimmung.json",
+   "data": {
+    "abstimmtag": "20260927",
+    "timestamp": "2026-10-01T09:10:20",
+    "schweiz": {
+     "geoLevelname": "Schweiz",
+     "vorlagen": [
+      {
+       "vorlagenId": 6880,
+       "reihenfolgeAnzeige": 6880,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «Wahrung der schweizerischen Neutralität (Neutralitätsinitiative)»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 3,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 0,
+        "neinStaendeGanz": 20,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 0,
+        "neinStaendeHalb": 6,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 29.844894538,
+        "jaStimmenAbsolut": 789082,
+        "neinStimmenAbsolut": 1854861,
+        "stimmbeteiligungInProzent": 47.074052376,
+        "eingelegteStimmzettel": 2672538,
+        "anzahlStimmberechtigte": 5677306,
+        "gueltigeStimmen": 2643943
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 26.646101691,
+          "jaStimmenAbsolut": 93377,
+          "neinStimmenAbsolut": 257057,
+          "stimmbeteiligungInProzent": 47.099157949,
+          "eingelegteStimmzettel": 352719,
+          "anzahlStimmberechtigte": 748886,
+          "gueltigeStimmen": 350434
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 28.571428571,
+            "jaStimmenAbsolut": 28,
+            "neinStimmenAbsolut": 70,
+            "stimmbeteiligungInProzent": 50.777202073,
+            "eingelegteStimmzettel": 98,
+            "anzahlStimmberechtigte": 193,
+            "gueltigeStimmen": 98
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6890,
+       "reihenfolgeAnzeige": 6890,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «Für eine sichere Ernährung – durch Stärkung einer nachhaltigen inländischen Produktion, mehr pflanzliche Lebensmittel und sauberes Trinkwasser (Ernährungsinitiative)»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 3,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 0,
+        "neinStaendeGanz": 20,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 0,
+        "neinStaendeHalb": 6,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 27.473127984,
+        "jaStimmenAbsolut": 722943,
+        "neinStimmenAbsolut": 1908512,
+        "stimmbeteiligungInProzent": 47.040656255,
+        "eingelegteStimmzettel": 2670642,
+        "anzahlStimmberechtigte": 5677306,
+        "gueltigeStimmen": 2631455
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 28.165933858,
+          "jaStimmenAbsolut": 98267,
+          "neinStimmenAbsolut": 250619,
+          "stimmbeteiligungInProzent": 47.093149024,
+          "eingelegteStimmzettel": 352674,
+          "anzahlStimmberechtigte": 748886,
+          "gueltigeStimmen": 348886
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 23.255813953,
+            "jaStimmenAbsolut": 20,
+            "neinStimmenAbsolut": 66,
+            "stimmbeteiligungInProzent": 44.559585492,
+            "eingelegteStimmzettel": 86,
+            "anzahlStimmberechtigte": 193,
+            "gueltigeStimmen": 86
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "level": "national",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20260614-eidgAbstimmung.json",
+   "data": {
+    "abstimmtag": "20260614",
+    "timestamp": "2026-06-23T15:50:54",
+    "schweiz": {
+     "geoLevelname": "Schweiz",
+     "vorlagen": [
+      {
+       "vorlagenId": 6860,
+       "reihenfolgeAnzeige": 6860,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «Keine 10-Millionen-Schweiz! (Nachhaltigkeitsinitiative)»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 3,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 8,
+        "neinStaendeGanz": 12,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 4,
+        "neinStaendeHalb": 2,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 45.209280268,
+        "jaStimmenAbsolut": 1492857,
+        "neinStimmenAbsolut": 1809246,
+        "stimmbeteiligungInProzent": 58.859948637,
+        "eingelegteStimmzettel": 3336837,
+        "anzahlStimmberechtigte": 5669113,
+        "gueltigeStimmen": 3302103
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 44.60321522,
+          "jaStimmenAbsolut": 198710,
+          "neinStimmenAbsolut": 246796,
+          "stimmbeteiligungInProzent": 59.937889444,
+          "eingelegteStimmzettel": 448348,
+          "anzahlStimmberechtigte": 748021,
+          "gueltigeStimmen": 445506
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 54.918032787,
+            "jaStimmenAbsolut": 67,
+            "neinStimmenAbsolut": 55,
+            "stimmbeteiligungInProzent": 61.0,
+            "eingelegteStimmzettel": 122,
+            "anzahlStimmberechtigte": 200,
+            "gueltigeStimmen": 122
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6870,
+       "reihenfolgeAnzeige": 6870,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Änderung des Bundesgesetzes über den zivilen Ersatzdienst (Zivildienstgesetz, ZDG)"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": true,
+       "vorlagenArtId": 2,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": false,
+       "staende": {
+        "jaStaendeGanz": 15,
+        "neinStaendeGanz": 5,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 5,
+        "neinStaendeHalb": 1,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 52.458466009,
+        "jaStimmenAbsolut": 1690622,
+        "neinStimmenAbsolut": 1532160,
+        "stimmbeteiligungInProzent": 58.264493934,
+        "eingelegteStimmzettel": 3303080,
+        "anzahlStimmberechtigte": 5669113,
+        "gueltigeStimmen": 3222782
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 50.189213247,
+          "jaStimmenAbsolut": 219894,
+          "neinStimmenAbsolut": 218236,
+          "stimmbeteiligungInProzent": 59.92131237,
+          "eingelegteStimmzettel": 448224,
+          "anzahlStimmberechtigte": 748021,
+          "gueltigeStimmen": 438130
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 61.157024793,
+            "jaStimmenAbsolut": 74,
+            "neinStimmenAbsolut": 47,
+            "stimmbeteiligungInProzent": 61.0,
+            "eingelegteStimmzettel": 122,
+            "anzahlStimmberechtigte": 200,
+            "gueltigeStimmen": 121
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "level": "national",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20260308-eidgAbstimmung.json",
+   "data": {
+    "abstimmtag": "20260308",
+    "timestamp": "2026-03-25T16:53:24",
+    "schweiz": {
+     "geoLevelname": "Schweiz",
+     "vorlagen": [
+      {
+       "vorlagenId": 6821,
+       "reihenfolgeAnzeige": 6821,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «Ja zu einer unabhängigen, freien Schweizer Währung mit Münzen oder Banknoten (Bargeld ist Freiheit)»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 4,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 9,
+        "neinStaendeGanz": 11,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 0,
+        "neinStaendeHalb": 6,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 45.613427317,
+        "jaStimmenAbsolut": 1381191,
+        "neinStimmenAbsolut": 1646845,
+        "stimmbeteiligungInProzent": 55.396472811,
+        "eingelegteStimmzettel": 3133322,
+        "anzahlStimmberechtigte": 5656176,
+        "gueltigeStimmen": 3081025
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 42.987283122,
+          "jaStimmenAbsolut": 172566,
+          "neinStimmenAbsolut": 228869,
+          "stimmbeteiligungInProzent": 55.460866656,
+          "eingelegteStimmzettel": 414362,
+          "anzahlStimmberechtigte": 747125,
+          "gueltigeStimmen": 409933
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 39.603960396,
+            "jaStimmenAbsolut": 40,
+            "neinStimmenAbsolut": 61,
+            "stimmbeteiligungInProzent": 53.465346535,
+            "eingelegteStimmzettel": 108,
+            "anzahlStimmberechtigte": 202,
+            "gueltigeStimmen": 108
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6822,
+       "reihenfolgeAnzeige": 6822,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Bundesbeschluss über die schweizerische Währung und die Bargeldversorgung (Gegenvorschlag zur Bargeldinitiative)"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": true,
+       "vorlagenArtId": 5,
+       "hauptvorlagenId": 6821,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 20,
+        "neinStaendeGanz": 0,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 6,
+        "neinStaendeHalb": 0,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 73.409654272,
+        "jaStimmenAbsolut": 2169303,
+        "neinStimmenAbsolut": 785762,
+        "stimmbeteiligungInProzent": 55.396472811,
+        "eingelegteStimmzettel": 3133322,
+        "anzahlStimmberechtigte": 5656176,
+        "gueltigeStimmen": 3081025
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 74.002041884,
+          "jaStimmenAbsolut": 291386,
+          "neinStimmenAbsolut": 102368,
+          "stimmbeteiligungInProzent": 55.460866656,
+          "eingelegteStimmzettel": 414362,
+          "anzahlStimmberechtigte": 747125,
+          "gueltigeStimmen": 409933
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 72.916666667,
+            "jaStimmenAbsolut": 70,
+            "neinStimmenAbsolut": 26,
+            "stimmbeteiligungInProzent": 53.465346535,
+            "eingelegteStimmzettel": 108,
+            "anzahlStimmberechtigte": 202,
+            "gueltigeStimmen": 108
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6823,
+       "reihenfolgeAnzeige": 6823,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Bargeldinitiative und Gegenvorschlag: Stichfrage"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 6,
+       "hauptvorlagenId": 6821,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 2,
+        "neinStaendeGanz": 18,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 0,
+        "neinStaendeHalb": 6,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 37.364269145,
+        "jaStimmenAbsolut": 1098341,
+        "neinStimmenAbsolut": 1841208,
+        "stimmbeteiligungInProzent": 55.396472811,
+        "eingelegteStimmzettel": 3133322,
+        "anzahlStimmberechtigte": 5656176,
+        "gueltigeStimmen": 3081025
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 35.228273785,
+          "jaStimmenAbsolut": 137565,
+          "neinStimmenAbsolut": 252931,
+          "stimmbeteiligungInProzent": 55.460866656,
+          "eingelegteStimmzettel": 414362,
+          "anzahlStimmberechtigte": 747125,
+          "gueltigeStimmen": 409933
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 31.428571429,
+            "jaStimmenAbsolut": 33,
+            "neinStimmenAbsolut": 72,
+            "stimmbeteiligungInProzent": 53.465346535,
+            "eingelegteStimmzettel": 108,
+            "anzahlStimmberechtigte": 202,
+            "gueltigeStimmen": 108
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6830,
+       "reihenfolgeAnzeige": 6830,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «200 Franken sind genug! (SRG-Initiative)»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 3,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 0,
+        "neinStaendeGanz": 20,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 0,
+        "neinStaendeHalb": 6,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 38.051655985,
+        "jaStimmenAbsolut": 1188459,
+        "neinStimmenAbsolut": 1934819,
+        "stimmbeteiligungInProzent": 55.823386684,
+        "eingelegteStimmzettel": 3157469,
+        "anzahlStimmberechtigte": 5656176,
+        "gueltigeStimmen": 3123278
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 35.314347569,
+          "jaStimmenAbsolut": 145505,
+          "neinStimmenAbsolut": 266523,
+          "stimmbeteiligungInProzent": 55.480943617,
+          "eingelegteStimmzettel": 414512,
+          "anzahlStimmberechtigte": 747125,
+          "gueltigeStimmen": 412028
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 37.614678899,
+            "jaStimmenAbsolut": 41,
+            "neinStimmenAbsolut": 68,
+            "stimmbeteiligungInProzent": 53.96039604,
+            "eingelegteStimmzettel": 109,
+            "anzahlStimmberechtigte": 202,
+            "gueltigeStimmen": 109
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6840,
+       "reihenfolgeAnzeige": 6840,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «Für eine gerechte Energie- und Klimapolitik: Investieren für Wohlstand, Arbeit und Umwelt (Klimafonds-Initiative)»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 3,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 0,
+        "neinStaendeGanz": 20,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 0,
+        "neinStaendeHalb": 6,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 29.294471868,
+        "jaStimmenAbsolut": 897355,
+        "neinStimmenAbsolut": 2165868,
+        "stimmbeteiligungInProzent": 55.577195618,
+        "eingelegteStimmzettel": 3143544,
+        "anzahlStimmberechtigte": 5656176,
+        "gueltigeStimmen": 3063223
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 31.113227138,
+          "jaStimmenAbsolut": 126451,
+          "neinStimmenAbsolut": 279971,
+          "stimmbeteiligungInProzent": 55.479203614,
+          "eingelegteStimmzettel": 414499,
+          "anzahlStimmberechtigte": 747125,
+          "gueltigeStimmen": 406422
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 21.296296296,
+            "jaStimmenAbsolut": 23,
+            "neinStimmenAbsolut": 85,
+            "stimmbeteiligungInProzent": 53.96039604,
+            "eingelegteStimmzettel": 109,
+            "anzahlStimmberechtigte": 202,
+            "gueltigeStimmen": 108
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6850,
+       "reihenfolgeAnzeige": 6850,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Bundesgesetz über die Individualbesteuerung"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": true,
+       "vorlageAngenommen": true,
+       "vorlagenArtId": 2,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": false,
+       "staende": {
+        "jaStaendeGanz": 9,
+        "neinStaendeGanz": 11,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 2,
+        "neinStaendeHalb": 4,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 54.261947341,
+        "jaStimmenAbsolut": 1662477,
+        "neinStimmenAbsolut": 1401322,
+        "stimmbeteiligungInProzent": 55.685537367,
+        "eingelegteStimmzettel": 3149672,
+        "anzahlStimmberechtigte": 5656176,
+        "gueltigeStimmen": 3063799
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 54.244662552,
+          "jaStimmenAbsolut": 219801,
+          "neinStimmenAbsolut": 185402,
+          "stimmbeteiligungInProzent": 55.48121131,
+          "eingelegteStimmzettel": 414514,
+          "anzahlStimmberechtigte": 747125,
+          "gueltigeStimmen": 405203
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 36.448598131,
+            "jaStimmenAbsolut": 39,
+            "neinStimmenAbsolut": 68,
+            "stimmbeteiligungInProzent": 53.96039604,
+            "eingelegteStimmzettel": 109,
+            "anzahlStimmberechtigte": 202,
+            "gueltigeStimmen": 107
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "level": "national",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20251130-eidgAbstimmung.json",
+   "data": {
+    "abstimmtag": "20251130",
+    "timestamp": "2026-08-12T16:22:51",
+    "schweiz": {
+     "geoLevelname": "Schweiz",
+     "vorlagen": [
+      {
+       "vorlagenId": 6800,
+       "reihenfolgeAnzeige": 6800,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «Für eine engagierte Schweiz (Service-citoyen-Initiative)»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": false,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 3,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 0,
+        "neinStaendeGanz": 20,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 0,
+        "neinStaendeHalb": 6,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 15.854424512,
+        "jaStimmenAbsolut": 379638,
+        "neinStimmenAbsolut": 2014886,
+        "stimmbeteiligungInProzent": 42.94406305,
+        "eingelegteStimmzettel": 2425850,
+        "anzahlStimmberechtigte": 5648860,
+        "gueltigeStimmen": 2394524
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 16.174479074,
+          "jaStimmenAbsolut": 50044,
+          "neinStimmenAbsolut": 259357,
+          "stimmbeteiligungInProzent": 41.534472523,
+          "eingelegteStimmzettel": 312046,
+          "anzahlStimmberechtigte": 751294,
+          "gueltigeStimmen": 309401
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 18.604651163,
+            "jaStimmenAbsolut": 16,
+            "neinStimmenAbsolut": 70,
+            "stimmbeteiligungInProzent": 41.747572816,
+            "eingelegteStimmzettel": 86,
+            "anzahlStimmberechtigte": 206,
+            "gueltigeStimmen": 86
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6810,
+       "reihenfolgeAnzeige": 6810,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «Für eine soziale Klimapolitik – steuerlich gerecht finanziert (Initiative für eine Zukunft)»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": false,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 3,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 0,
+        "neinStaendeGanz": 20,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 0,
+        "neinStaendeHalb": 6,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 21.723894267,
+        "jaStimmenAbsolut": 520173,
+        "neinStimmenAbsolut": 1874301,
+        "stimmbeteiligungInProzent": 42.954950202,
+        "eingelegteStimmzettel": 2426465,
+        "anzahlStimmberechtigte": 5648860,
+        "gueltigeStimmen": 2394474
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 23.744812776,
+          "jaStimmenAbsolut": 73527,
+          "neinStimmenAbsolut": 236128,
+          "stimmbeteiligungInProzent": 41.534738731,
+          "eingelegteStimmzettel": 312048,
+          "anzahlStimmberechtigte": 751294,
+          "gueltigeStimmen": 309655
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 26.744186047,
+            "jaStimmenAbsolut": 23,
+            "neinStimmenAbsolut": 63,
+            "stimmbeteiligungInProzent": 41.747572816,
+            "eingelegteStimmzettel": 86,
+            "anzahlStimmberechtigte": 206,
+            "gueltigeStimmen": 86
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "level": "national",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20250928-eidgAbstimmung.json",
+   "data": {
+    "abstimmtag": "20250928",
+    "timestamp": "2026-08-12T16:22:50",
+    "schweiz": {
+     "geoLevelname": "Schweiz",
+     "vorlagen": [
+      {
+       "vorlagenId": 6780,
+       "reihenfolgeAnzeige": 6780,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Bundesbeschluss über die kantonalen Liegenschaftssteuern auf Zweitliegenschaften"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": false,
+       "vorlageAngenommen": true,
+       "vorlagenArtId": 1,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 14,
+        "neinStaendeGanz": 6,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 5,
+        "neinStaendeHalb": 1,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 57.726325916,
+        "jaStimmenAbsolut": 1579379,
+        "neinStimmenAbsolut": 1156598,
+        "stimmbeteiligungInProzent": 49.532249372,
+        "eingelegteStimmzettel": 2794134,
+        "anzahlStimmberechtigte": 5641040,
+        "gueltigeStimmen": 2735977
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 55.263771048,
+          "jaStimmenAbsolut": 194492,
+          "neinStimmenAbsolut": 157442,
+          "stimmbeteiligungInProzent": 47.790394874,
+          "eingelegteStimmzettel": 358784,
+          "anzahlStimmberechtigte": 750745,
+          "gueltigeStimmen": 351934
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 61.363636364,
+            "jaStimmenAbsolut": 54,
+            "neinStimmenAbsolut": 34,
+            "stimmbeteiligungInProzent": 43.902439024,
+            "eingelegteStimmzettel": 90,
+            "anzahlStimmberechtigte": 205,
+            "gueltigeStimmen": 88
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "vorlagenId": 6790,
+       "reihenfolgeAnzeige": 6790,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Bundesgesetz über den elektronischen Identitätsnachweis und andere elektronische Nachweise (E-ID-Gesetz, BGEID)"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": false,
+       "vorlageAngenommen": true,
+       "vorlagenArtId": 2,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": false,
+       "staende": {
+        "jaStaendeGanz": 7,
+        "neinStaendeGanz": 13,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 1,
+        "neinStaendeHalb": 5,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 50.386179069,
+        "jaStimmenAbsolut": 1384586,
+        "neinStimmenAbsolut": 1363362,
+        "stimmbeteiligungInProzent": 49.581229702,
+        "eingelegteStimmzettel": 2796897,
+        "anzahlStimmberechtigte": 5641040,
+        "gueltigeStimmen": 2747948
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 48.501233913,
+          "jaStimmenAbsolut": 171771,
+          "neinStimmenAbsolut": 182387,
+          "stimmbeteiligungInProzent": 47.799852147,
+          "eingelegteStimmzettel": 358855,
+          "anzahlStimmberechtigte": 750745,
+          "gueltigeStimmen": 354158
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 44.444444444,
+            "jaStimmenAbsolut": 40,
+            "neinStimmenAbsolut": 50,
+            "stimmbeteiligungInProzent": 43.902439024,
+            "eingelegteStimmzettel": 90,
+            "anzahlStimmberechtigte": 205,
+            "gueltigeStimmen": 90
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "level": "national",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20250209-eidgAbstimmung.json",
+   "data": {
+    "abstimmtag": "20250209",
+    "timestamp": "2026-08-12T16:22:50",
+    "schweiz": {
+     "geoLevelname": "Schweiz",
+     "vorlagen": [
+      {
+       "vorlagenId": 6770,
+       "reihenfolgeAnzeige": 6770,
+       "vorlagenTitel": [
+        {
+         "langKey": "de",
+         "text": "Volksinitiative «Für eine verantwortungsvolle Wirtschaft innerhalb der planetaren Grenzen (Umweltverantwortungsinitiative)»"
+        }
+       ],
+       "vorlageBeendet": true,
+       "provisorisch": false,
+       "vorlageAngenommen": false,
+       "vorlagenArtId": 3,
+       "hauptvorlagenId": null,
+       "reserveInfoText": null,
+       "doppeltesMehr": true,
+       "staende": {
+        "jaStaendeGanz": 0,
+        "neinStaendeGanz": 20,
+        "anzahlStaendeGanz": 20,
+        "jaStaendeHalb": 0,
+        "neinStaendeHalb": 6,
+        "anzahlStaendeHalb": 6
+       },
+       "resultat": {
+        "gebietAusgezaehlt": true,
+        "jaStimmenInProzent": 30.24827056,
+        "jaStimmenAbsolut": 639005,
+        "neinStimmenAbsolut": 1473529,
+        "stimmbeteiligungInProzent": 38.052586848,
+        "eingelegteStimmzettel": 2137918,
+        "anzahlStimmberechtigte": 5618325,
+        "gueltigeStimmen": 2112534
+       },
+       "kantone": [
+        {
+         "geoLevelnummer": "2",
+         "geoLevelname": "Bern / Berne",
+         "resultat": {
+          "vorlageBeendet": true,
+          "gebietAusgezaehlt": true,
+          "jaStimmenInProzent": 31.993197976,
+          "jaStimmenAbsolut": 90495,
+          "neinStimmenAbsolut": 192362,
+          "stimmbeteiligungInProzent": 38.17013392,
+          "eingelegteStimmzettel": 285934,
+          "anzahlStimmberechtigte": 749104,
+          "gueltigeStimmen": 282857
+         },
+         "gemeinden": [
+          {
+           "geoLevelnummer": "782",
+           "geoLevelname": "Guttannen",
+           "geoLevelParentnummer": "250",
+           "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 28.08988764,
+            "jaStimmenAbsolut": 25,
+            "neinStimmenAbsolut": 64,
+            "stimmbeteiligungInProzent": 43.842364532,
+            "eingelegteStimmzettel": 89,
+            "anzahlStimmberechtigte": 203,
+            "gueltigeStimmen": 89
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "level": "cantonal",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20260927-kantAbstimmung.json",
+   "data": {
+    "abstimmtag": "20260927",
+    "timestamp": "2026-10-01T09:10:20",
+    "kantone": [
+     {
+      "geoLevelnummer": 2,
+      "geoLevelname": "BE",
+      "vorlagen": [
+       {
+        "vorlagenId": 595303,
+        "reihenfolgeAnzeige": 1,
+        "vorlagenTitel": [
+         {
+          "langKey": "de",
+          "text": "Volksinitiative «Berner Bildungsinitiative»"
+         }
+        ],
+        "vorlageBeendet": true,
+        "vorlageAngenommen": false,
+        "vorlagenArtId": 0,
+        "hauptvorlagenId": null,
+        "resultat": {
+         "gebietAusgezaehlt": true,
+         "jaStimmenInProzent": 40.074544659,
+         "jaStimmenAbsolut": 132785,
+         "neinStimmenAbsolut": 198560,
+         "stimmbeteiligungInProzent": 45.299017474,
+         "eingelegteStimmzettel": 339238,
+         "anzahlStimmberechtigte": 748886,
+         "gueltigeStimmen": 331345
+        },
+        "gemeinden": [
+         {
+          "geoLevelnummer": "782",
+          "geoLevelname": "Guttannen",
+          "geoLevelParentnummer": "250",
+          "resultat": {
+           "gebietAusgezaehlt": true,
+           "jaStimmenInProzent": 22.580645161,
+           "jaStimmenAbsolut": 21,
+           "neinStimmenAbsolut": 72,
+           "stimmbeteiligungInProzent": 48.186528497,
+           "eingelegteStimmzettel": 93,
+           "anzahlStimmberechtigte": 193,
+           "gueltigeStimmen": 93
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "level": "cantonal",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20260614-kantAbstimmung.json",
+   "data": {
+    "abstimmtag": "20260614",
+    "timestamp": "2026-08-12T16:22:57",
+    "kantone": [
+     {
+      "geoLevelnummer": 2,
+      "geoLevelname": "BE",
+      "vorlagen": [
+       {
+        "vorlagenId": 534886,
+        "reihenfolgeAnzeige": 1,
+        "vorlagenTitel": [
+         {
+          "langKey": "de",
+          "text": "Projektierungskredit für das Kunstmuseum Bern (Sanierung und Ersatzneubau)"
+         }
+        ],
+        "vorlageBeendet": true,
+        "vorlageAngenommen": false,
+        "vorlagenArtId": 0,
+        "hauptvorlagenId": null,
+        "resultat": {
+         "gebietAusgezaehlt": true,
+         "jaStimmenInProzent": 48.17745392,
+         "jaStimmenAbsolut": 199406,
+         "neinStimmenAbsolut": 214493,
+         "stimmbeteiligungInProzent": 56.731428663,
+         "eingelegteStimmzettel": 424363,
+         "anzahlStimmberechtigte": 748021,
+         "gueltigeStimmen": 413899
+        },
+        "gemeinden": [
+         {
+          "geoLevelnummer": "782",
+          "geoLevelname": "Guttannen",
+          "geoLevelParentnummer": "250",
+          "resultat": {
+           "gebietAusgezaehlt": true,
+           "jaStimmenInProzent": 29.357798165,
+           "jaStimmenAbsolut": 32,
+           "neinStimmenAbsolut": 77,
+           "stimmbeteiligungInProzent": 54.5,
+           "eingelegteStimmzettel": 109,
+           "anzahlStimmberechtigte": 200,
+           "gueltigeStimmen": 109
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "level": "cantonal",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20250928-kantAbstimmung.json",
+   "data": {
+    "abstimmtag": "20250928",
+    "timestamp": "2026-08-12T16:22:56",
+    "kantone": [
+     {
+      "geoLevelnummer": 2,
+      "geoLevelname": "BE",
+      "vorlagen": [
+       {
+        "vorlagenId": 261728,
+        "reihenfolgeAnzeige": 1,
+        "vorlagenTitel": [
+         {
+          "langKey": "de",
+          "text": "Volksinitiative «Für faire und bezahlbare Mieten dank transparenter Vormiete (Miet-Initiative)»"
+         }
+        ],
+        "vorlageBeendet": true,
+        "vorlageAngenommen": true,
+        "vorlagenArtId": 0,
+        "hauptvorlagenId": null,
+        "resultat": {
+         "gebietAusgezaehlt": true,
+         "jaStimmenInProzent": 51.193103748,
+         "jaStimmenAbsolut": 176972,
+         "neinStimmenAbsolut": 168723,
+         "stimmbeteiligungInProzent": 46.606104603,
+         "eingelegteStimmzettel": 349893,
+         "anzahlStimmberechtigte": 750745,
+         "gueltigeStimmen": 345695
+        },
+        "gemeinden": [
+         {
+          "geoLevelnummer": "782",
+          "geoLevelname": "Guttannen",
+          "geoLevelParentnummer": "250",
+          "resultat": {
+           "gebietAusgezaehlt": true,
+           "jaStimmenInProzent": 39.759036145,
+           "jaStimmenAbsolut": 33,
+           "neinStimmenAbsolut": 50,
+           "stimmbeteiligungInProzent": 40.487804878,
+           "eingelegteStimmzettel": 83,
+           "anzahlStimmberechtigte": 205,
+           "gueltigeStimmen": 83
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "level": "cantonal",
+   "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20250209-kantAbstimmung.json",
+   "data": {
+    "abstimmtag": "20250209",
+    "timestamp": "2026-08-12T16:22:56",
+    "kantone": [
+     {
+      "geoLevelnummer": 2,
+      "geoLevelname": "BE",
+      "vorlagen": [
+       {
+        "vorlagenId": 259972,
+        "reihenfolgeAnzeige": 1,
+        "vorlagenTitel": [
+         {
+          "langKey": "de",
+          "text": "Volksinitiative «Berner Solar-Initiative»"
+         }
+        ],
+        "vorlageBeendet": true,
+        "vorlageAngenommen": false,
+        "vorlagenArtId": 0,
+        "hauptvorlagenId": null,
+        "resultat": {
+         "gebietAusgezaehlt": true,
+         "jaStimmenInProzent": 28.760910247,
+         "jaStimmenAbsolut": 80534,
+         "neinStimmenAbsolut": 199478,
+         "stimmbeteiligungInProzent": 38.096312395,
+         "eingelegteStimmzettel": 285381,
+         "anzahlStimmberechtigte": 749104,
+         "gueltigeStimmen": 280012
+        },
+        "gemeinden": [
+         {
+          "geoLevelnummer": "782",
+          "geoLevelname": "Guttannen",
+          "geoLevelParentnummer": "250",
+          "resultat": {
+           "gebietAusgezaehlt": true,
+           "jaStimmenInProzent": 16.470588235,
+           "jaStimmenAbsolut": 14,
+           "neinStimmenAbsolut": 71,
+           "stimmbeteiligungInProzent": 42.36453202,
+           "eingelegteStimmzettel": 86,
+           "anzahlStimmberechtigte": 203,
+           "gueltigeStimmen": 85
+          }
+         }
+        ]
+       },
+       {
+        "vorlagenId": 259973,
+        "reihenfolgeAnzeige": 2,
+        "vorlagenTitel": [
+         {
+          "langKey": "de",
+          "text": "Gegenvorschlag des Grossen Rates"
+         }
+        ],
+        "vorlageBeendet": true,
+        "vorlageAngenommen": true,
+        "vorlagenArtId": 0,
+        "hauptvorlagenId": null,
+        "resultat": {
+         "gebietAusgezaehlt": true,
+         "jaStimmenInProzent": 66.729674555,
+         "jaStimmenAbsolut": 185337,
+         "neinStimmenAbsolut": 92406,
+         "stimmbeteiligungInProzent": 38.096312395,
+         "eingelegteStimmzettel": 285381,
+         "anzahlStimmberechtigte": 749104,
+         "gueltigeStimmen": 277743
+        },
+        "gemeinden": [
+         {
+          "geoLevelnummer": "782",
+          "geoLevelname": "Guttannen",
+          "geoLevelParentnummer": "250",
+          "resultat": {
+           "gebietAusgezaehlt": true,
+           "jaStimmenInProzent": 62.195121951,
+           "jaStimmenAbsolut": 51,
+           "neinStimmenAbsolut": 31,
+           "stimmbeteiligungInProzent": 42.36453202,
+           "eingelegteStimmzettel": 86,
+           "anzahlStimmberechtigte": 203,
+           "gueltigeStimmen": 82
+          }
+         }
+        ]
+       },
+       {
+        "vorlagenId": 259982,
+        "reihenfolgeAnzeige": 3,
+        "vorlagenTitel": [
+         {
+          "langKey": "de",
+          "text": "Stichfrage"
+         }
+        ],
+        "vorlageBeendet": true,
+        "vorlageAngenommen": false,
+        "vorlagenArtId": 0,
+        "hauptvorlagenId": null,
+        "resultat": {
+         "gebietAusgezaehlt": true,
+         "jaStimmenInProzent": 26.827194001,
+         "jaStimmenAbsolut": 72552,
+         "neinStimmenAbsolut": 197890,
+         "stimmbeteiligungInProzent": 38.096312395,
+         "eingelegteStimmzettel": 285381,
+         "anzahlStimmberechtigte": 749104,
+         "gueltigeStimmen": 270442
+        },
+        "gemeinden": [
+         {
+          "geoLevelnummer": "782",
+          "geoLevelname": "Guttannen",
+          "geoLevelParentnummer": "250",
+          "resultat": {
+           "gebietAusgezaehlt": true,
+           "jaStimmenInProzent": 17.721518987,
+           "jaStimmenAbsolut": 14,
+           "neinStimmenAbsolut": 65,
+           "stimmbeteiligungInProzent": 42.36453202,
+           "eingelegteStimmzettel": 86,
+           "anzahlStimmberechtigte": 203,
+           "gueltigeStimmen": 79
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

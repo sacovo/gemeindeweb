@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load static %}{% block head %}{% if has_parcels %}<script src="{% static 'js/addresses.js' %}" defer></script>{% endif %}{% endblock %}{% block title %}{% if problems %}Fehler: {% endif %}Masse vergleichen{% endblock %}{% block description %}Vergleichen Sie die Masse Ihres Vorhabens mit der Bauordnung.{% endblock %}
+{% block remark %}{% include "precheck/_remark.html" %}{% endblock %}
+{% block crumbs %}{% include "permits/_crumbs.html" %}{% endblock %}
+{% block h1 %}Passen Ihre Masse zur Bauordnung?{% endblock %}
+{% block band %}<p class="lead">Vergleichen Sie Höhe, Abstände und Dach mit den Regeln Ihrer Zone. Sie brauchen dazu die Zahlen aus Ihrem Plan oder Ihrer Skizze.</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% include "precheck/_problems.html" %}
+<form class="form" method="post" action="{% url 'precheck' %}">
+{% if token %}<input type="hidden" name="parzelle" value="{{ token }}">
+<p><strong>Grundstück Nr. {{ place.site.number }}{% if address %}, {{ address }}{% endif %}</strong><br><a href="{% url 'precheck' %}">Anderes Grundstück</a></p>
+{% if place.site.problem %}<p>{{ place.site.problem }} Darum kennen wir die Zone nicht.</p>{% endif %}
+{% if place.must_choose or place.is_own_choice %}{% include "precheck/_zone_select.html" %}{% endif %}
+{% elif rows %}<fieldset class="field" id="treffer-feld"><legend>Welches Grundstück meinen Sie?</legend><div class="choices">{% for r in rows %}<label class="choice" for="treffer{% if not forloop.first %}-{{ forloop.counter }}{% endif %}"><input type="radio" id="treffer{% if not forloop.first %}-{{ forloop.counter }}{% endif %}" name="parzelle" value="{{ r.token }}"> <span>{{ r.title }}<br><span class="meta">{{ r.note }}</span></span></label>{% endfor %}</div></fieldset>
+<p><a href="{% url 'precheck' %}">Neu suchen</a></p>
+{% else %}{% if has_parcels %}<div class="field"><label for="adresse">Adresse oder Grundstücknummer</label><p class="hint" id="adresse-hilfe">Wir lesen die Zone im amtlichen Auszug nach.</p>
+<input type="text" id="adresse" name="adresse" value="{{ query }}" maxlength="100" autocomplete="off" aria-describedby="adresse-hilfe"></div><span hidden data-addresses="{% url 'address_suggestions' %}" data-street="adresse"></span>
+<p><strong>Oder</strong> wählen Sie die Zone selbst, zum Beispiel bei unbebautem Land:</p>{% endif %}
+{% include "precheck/_zone_select.html" %}{% endif %}
+<fieldset class="field" id="art-feld"><legend>Was planen Sie?</legend><div class="choices">{% for k in kinds %}<label class="choice" for="art{% if not forloop.first %}-{{ k.pk }}{% endif %}"><input type="radio" id="art{% if not forloop.first %}-{{ k.pk }}{% endif %}" name="art" value="{{ k.pk }}"{% if k == kind %} checked{% endif %}> <span><strong>{{ k }}</strong>{% if k.examples %}<br>{{ k.examples }}{% endif %}</span></label>{% endfor %}</div></fieldset>
+<button>Weiter</button></form>
+<section><h2>Datenschutz</h2><p>Wir speichern nicht, was Sie hier eingeben. Die Gemeinde erfährt nichts davon.{% if has_parcels and not invented %} Den amtlichen Auszug holt unser Server beim Kanton. Wer Sie sind, erfährt der Kanton nicht.{% endif %}</p></section></div>
+{% include "_contact.html" %}</div>{% endblock %}

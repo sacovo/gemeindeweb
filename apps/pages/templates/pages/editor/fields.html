@@ -1,0 +1,5 @@
+{% for row in form.rows %}{% with field=row.field %}<div class="pb-field pb-field-{{ field.name }}{% if field.errors %} has-error{% endif %}"{% if row.source %} data-show-source="{{ row.source }}" data-show-value="{{ row.value }}"{% endif %}>
+<label for="{{ field.id_for_label }}">{{ field.label }}</label>
+{{ field }}
+{% if field.help_text %}<p class="pb-quiet">{{ field.help_text }}</p>{% endif %}
+{% for error in field.errors %}<p class="pb-error">{{ error }}</p>{% endfor %}</div>{% endwith %}{% endfor %}

@@ -1,0 +1,7 @@
+{% if problems or questions %}<div class="rounded-default border border-red-300 px-3 py-2 text-sm dark:border-red-800"><p class="font-semibold text-important">Das ist noch zu tun:</p><ul class="list-disc pl-5">{% for p in problems %}<li>{{ p }}</li>{% endfor %}{% for notice, q in questions %}<li><a class="underline" href="{% url 'admin:notices_notice_change' notice.pk %}">«{{ notice }}»</a>: Frage nach Personendaten beantworten</li>{% endfor %}</ul></div>{% endif %}
+{% if issue and not problems %}<div class="rounded-default border border-base-200 bg-base-50 px-3 py-2 text-sm dark:border-base-700 dark:bg-base-900">
+<p class="font-medium text-important">Erscheint am {{ issue.date|date:"l, j. F Y" }}</p>
+<ul class="list-disc pl-5">{% for r in rows %}<li>{{ r.notice.get_kind_display }}: {{ r.notice.title }}{% if r.attachment %} (Beilage {{ r.attachment }}, wird später gelöscht){% endif %}</li>{% endfor %}</ul>
+<p class="text-subtle">{% if sealed %}Die PDFs werden elektronisch signiert.{% else %}Kein Zertifikat eingerichtet: Die PDFs erscheinen ohne elektronische Signatur.{% endif %}</p></div>{% endif %}
+{% if missing %}<p class="pii-missing" role="alert">Bitte beantworten Sie zuerst die Frage.</p>{% endif %}
+{% for notice, q in questions %}{% url "admin:notices_notice_change" notice.pk as url %}{% include "admin/pii/question.html" with subject=notice confirm=True %}{% endfor %}

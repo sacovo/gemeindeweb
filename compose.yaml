@@ -1,10 +1,12 @@
 x-app: &app
-  build: .
+  build: { context: ., args: { PII_MODEL: "${PII_MODEL:-0}" } }
   env_file: [{ path: .env, required: false }]
   environment:
     DATABASE_URL: postgres://gemeinde:gemeinde@db:5432/gemeinde
     REDIS_URL: redis://redis:6379/0
-  volumes: [".:/app"]
+    MEDIA_ROOT: /media
+    PRIVATE_ROOT: /private
+  volumes: [".:/app", "media:/media", "private:/private"]
   depends_on:
     db: { condition: service_healthy }
     redis: { condition: service_started }
@@ -20,6 +22,12 @@ services:
   beat:
     <<: *app
     command: celery -A config beat -l info --schedule /tmp/celerybeat
+  # Prepares the 3D view: docker compose run --rm view3d build_view3d 4082
+  view3d:
+    profiles: [tools]
+    build: { context: ., dockerfile: apps/view3d/Dockerfile }
+    environment: { DEBUG: "1" }
+    volumes: [".:/app"]
   db:
     image: postgres:17-alpine
     environment: { POSTGRES_USER: gemeinde, POSTGRES_PASSWORD: gemeinde, POSTGRES_DB: gemeinde }
@@ -33,3 +41,5 @@ services:
 
 volumes:
   db:
+  media:
+  private:

@@ -6,3 +6,5 @@
         </span>
     </div>
 {% endif %}
+{% if missing %}<p class="pii-missing" role="alert">Bitte beantworten Sie zuerst die Frage.</p>{% endif %}
+{% for q in questions %}{% url "admin:notices_notice_change" notice.pk as url %}{% include "admin/pii/question.html" with confirm=True subject="" %}{% endfor %}

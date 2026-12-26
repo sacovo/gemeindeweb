@@ -1,0 +1,1 @@
+{% if token %}<input type="hidden" name="parzelle" value="{{ token }}">{% endif %}{% if place.is_own_choice %}<input type="hidden" name="zone" value="{{ place.zone.pk }}">{% endif %}<input type="hidden" name="art" value="{{ kind.pk }}">

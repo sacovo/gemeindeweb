@@ -1,0 +1,36 @@
+<div class="entry">
+    <p class="entry-meta">
+        <strong>{{ dossier.get_level_display }} {{ dossier }}</strong> · eingegangen am {{ dossier.submitted_at|date:"d.m.Y, H.i" }} Uhr
+        {% if dossier.is_application %}· {% if dossier.signed_on %}unterschrieben erhalten am {{ dossier.signed_on|date:"d.m.Y" }}{% else %}<strong>noch ohne Unterschriften</strong>{% endif %}{% endif %}
+        {% if dossier.notice %}· Mitteilung entworfen{% endif %}
+    </p>
+    {% if dossier.delete_on %}
+        <div class="admin-status-strip admin-status-strip--{% if dossier.downloaded_at %}info{% else %}danger{% endif %}">Übergeben. Wird am {{ dossier.delete_on|date:"d.m.Y" }} hier gelöscht.{% if not dossier.downloaded_at %} Niemand hat es bisher heruntergeladen.{% endif %}</div>
+    {% elif not dossier.downloaded_at %}
+        <div class="admin-status-strip admin-status-strip--warning">Noch nicht heruntergeladen. Legen Sie das Dossier in Ihrem eigenen System ab und bestätigen Sie dann die Übergabe.</div>
+    {% endif %}
+    {% if entries is None %}
+        <div class="admin-status-strip admin-status-strip--danger">Dieses Dossier ist nicht lesbar: Der Schlüssel FORMS_KEY passt nicht. Bitte melden Sie das der Technik.</div>
+    {% else %}
+        <p class="entry-actions">{% include "unfold/helpers/label.html" with text="ZIP" variant="info" %} <a href="{% url 'admin:permits_dossier_zip' dossier.pk %}">Alles herunterladen, PDF und Dateien</a></p>
+        {% for entry in entries reversed %}
+            <h2 class="entry-title">{% if entry.snapshot.number > 1 %}Nachreichung{% else %}Eingang{% endif %} vom {{ entry.snapshot.sent_at|date:"d.m.Y, H.i" }} Uhr · <a href="{% url 'admin:permits_dossier_pdf' dossier.pk entry.snapshot.number %}">PDF</a></h2>
+            {% if not entry.unchanged %}<div class="admin-status-strip admin-status-strip--danger">Die Prüfsumme stimmt nicht. Jemand hat diesen Eingang verändert.</div>{% endif %}
+            <dl class="entry-answers">
+                {% if entry.content.message %}<div><dt>Antwort</dt><dd>{{ entry.content.message|linebreaksbr }}</dd></div>{% endif %}
+                {% for title, lines in entry.content.sections %}{% for label, text in lines %}<div><dt>{{ label }}</dt><dd>{{ text|linebreaksbr }}</dd></div>{% endfor %}{% endfor %}
+                {% for file in entry.files %}<div><dt>{{ file.document }}</dt><dd><a href="{% url 'admin:permits_dossier_file' dossier.pk file.id %}">{{ file.name }}</a> ({{ file.size }}{% if file.seen %}, {{ file.seen }}{% endif %})</dd></div>{% endfor %}
+                {% for name, reason in entry.content.not_needed %}<div><dt>{{ name }}</dt><dd>Nicht beigelegt: {{ reason }}</dd></div>{% endfor %}
+                {% if entry.content.open %}<div><dt>Beim Senden noch offen</dt><dd>{% for text in entry.content.open %}{{ text }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
+            </dl>
+            {% if entry.content.precheck %}{% include "admin/permits/_precheck.html" with p=entry.content.precheck changes=entry.changes %}{% endif %}
+            <p class="entry-sum">Prüfsumme (SHA-256): {{ entry.snapshot.sha256 }}</p>
+        {% endfor %}
+        {% if asked %}<h2 class="entry-title">Verlangte Unterlagen</h2>
+            <dl class="entry-answers">{% for row in asked %}<div><dt>{{ row.at|date:"d.m.Y" }}{% if row.answered %}, beantwortet am {{ row.answered|date:"d.m.Y" }}{% else %}, noch offen{% endif %}</dt><dd>{{ row.text|linebreaksbr }}</dd></div>{% endfor %}</dl>{% endif %}
+    {% endif %}
+    <details class="entry-log">
+        <summary>Wer hat dieses Dossier geöffnet?</summary>
+        <ul>{% for row in log %}<li>{{ row.at|date:"d.m.Y, H.i" }} Uhr: {{ row.username }}, {{ row.get_action_display }}</li>{% endfor %}</ul>
+    </details>
+</div>

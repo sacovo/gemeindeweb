@@ -1,0 +1,45 @@
+{% load votes_tags %}<article class="vote-card">
+    <div class="vote-card-head">
+        <div>
+            <p class="meta">
+                {{ proposal.get_level_display }}
+                {% if proposal.relation != "normal" %} · {{ proposal.get_relation_display }}{% endif %}
+                {% if proposal.data_timestamp %} · Stand {{ proposal.data_timestamp|date:"j. F Y, H.i" }} Uhr{% endif %}
+                {% vote_origin proposal short=True as origin %}{% if origin %} · {{ origin }}{% endif %}
+            </p>
+            <h3><a href="{{ proposal.get_absolute_url }}">{{ proposal.display_title }}</a></h3>
+        </div>
+        <div class="vote-badges">
+            {% if proposal.is_interim %}
+                <span class="vote-badge vote-badge--interim">Zwischenresultat</span>
+            {% else %}
+                <span class="vote-badge">{{ proposal.outcome_label }}</span>
+            {% endif %}
+        </div>
+    </div>
+
+    {% include "votes/_result_bars.html" with proposal=proposal %}
+
+    {% if related %}
+        <div class="vote-related">
+            {% for child in related %}
+                <section class="vote-subcard" aria-label="{{ child.get_relation_display }}">
+                    <div class="vote-card-head">
+                        <div>
+                            <p class="meta">{{ child.get_relation_display }}{% vote_origin child short=True as origin %}{% if origin %} · {{ origin }}{% endif %}</p>
+                            <h4><a href="{{ child.get_absolute_url }}">{{ child.display_title }}</a></h4>
+                        </div>
+                        <div class="vote-badges">
+                            {% if child.is_interim %}
+                                <span class="vote-badge vote-badge--interim">Zwischenresultat</span>
+                            {% else %}
+                                <span class="vote-badge">{{ child.outcome_label }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% include "votes/_result_bars.html" with proposal=child %}
+                </section>
+            {% endfor %}
+        </div>
+    {% endif %}
+</article>

@@ -1,6 +1,8 @@
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, render
 
+from apps.core.personal_data import keep_out_of_archives
+
 from .models import Article, Event
 
 
@@ -10,7 +12,8 @@ def articles(request):
 
 
 def article(request, pk):
-    return render(request, "news/article.html", {"article": get_object_or_404(Article.objects.published(), pk=pk)})
+    obj = get_object_or_404(Article.objects.published(), pk=pk)
+    return keep_out_of_archives(render(request, "news/article.html", {"article": obj}), obj.personal_data == "yes")
 
 
 def events(request):
@@ -20,4 +23,5 @@ def events(request):
 
 
 def event(request, pk):
-    return render(request, "news/event.html", {"event": get_object_or_404(Event, pk=pk)})
+    obj = get_object_or_404(Event.objects.not_expired(), pk=pk)
+    return keep_out_of_archives(render(request, "news/event.html", {"event": obj}), obj.personal_data == "yes")

@@ -1,0 +1,6 @@
+{% extends "pages/admin/base.html" %}
+{% block step %}<form method="post" class="pb-form" novalidate>{% csrf_token %}<section><h2>Platz und Adresse</h2><p>Jetzt: <strong>{{ page.path }}</strong></p>
+<p>Gilt sofort, auch für die öffentliche Seite{% if below == 1 %} und die eine Seite darunter{% elif below %} und die {{ below }} Seiten darunter{% endif %}. Alte Adressen leiten weiter.</p>
+{% for error in form.non_field_errors %}<p class="pb-error">{{ error }}</p>{% endfor %}
+{% include "pages/admin/_field.html" with field=form.place %}{% include "pages/admin/_field.html" with field=form.slug %}{% include "pages/admin/_field.html" with field=form.position %}</section>
+<div class="pb-actions"><button class="pb-button pb-primary">Adresse ändern</button><a class="pb-button" href="{{ back_url }}">Abbrechen</a></div></form>{% endblock %}

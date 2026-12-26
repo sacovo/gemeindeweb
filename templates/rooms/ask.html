@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load rooms %}{% block title %}{% if problems or form.errors or taken %}Fehler: {% endif %}{{ space }} anfragen{% endblock %}
+{% block crumbs %}{% include "rooms/_crumbs.html" with up=space %}{% endblock %}
+{% block h1 %}{{ space }} anfragen{% endblock %}
+{% block band %}<p class="lead">Eine Anfrage ist noch keine Reservation. Gültig wird sie erst, wenn die Gemeinde sie bestätigt.</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% include "rooms/_demo.html" %}
+{% if taken %}<div class="errors" id="fehler" role="alert" tabindex="-1" autofocus><h2>{{ taken.reason }}</h2>
+{% if taken.times %}<h3>Freie Zeiten in der Nähe</h3><ul>{% for t in taken.times %}<li><a href="{% url 'room_ask' space.slug %}?datum={{ t.start|date:'Y-m-d' }}&amp;von={{ t.start|date:'H:i' }}&amp;bis={{ t.end|date:'H:i' }}&amp;personen={{ taken.people }}">{{ t.text }}</a></li>{% endfor %}</ul>{% endif %}
+{% if taken.rooms %}<h3>Zur gleichen Zeit frei</h3><ul>{% for r in taken.rooms %}<li><a href="{% url 'room_ask' r.slug %}?datum={{ taken.start|date:'Y-m-d' }}&amp;von={{ taken.start|date:'H:i' }}&amp;bis={{ taken.end|date:'H:i' }}&amp;personen={{ taken.people }}">{{ r }}{% if r.capacity %}, bis {{ r.capacity }} Personen{% endif %}</a></li>{% endfor %}</ul>{% endif %}
+{% if not taken.times and not taken.rooms %}<p>Ändern Sie unten die Zeit, oder <a href="{{ space.get_absolute_url }}">schauen Sie nach, wann frei ist</a>.</p>{% else %}<p>Oder ändern Sie unten die Zeit. Ihre Angaben sind noch da.</p>{% endif %}</div>
+{% elif problems or form.errors %}<div class="errors" id="fehler" role="alert" tabindex="-1" autofocus><h2>Noch nicht gesendet</h2><ul>{% for text in problems %}<li>{{ text }}</li>{% endfor %}{% for id, label, text in form.problems %}<li><a href="#{{ id }}">{{ label }}: {{ text }}</a></li>{% endfor %}</ul></div>{% endif %}
+<form class="form" method="post" action="{% url 'room_ask' space.slug %}" novalidate><input type="hidden" name="seite" value="{{ token }}">
+{% include "rooms/_field.html" with field=form.gruppe %}
+<fieldset class="field"><legend>Wann?</legend>{% include "rooms/_field.html" with field=form.datum %}<div class="pair">{% include "rooms/_field.html" with field=form.von %}{% include "rooms/_field.html" with field=form.bis %}</div>
+{% if form.wiederholen %}{% include "rooms/_field.html" with field=form.wiederholen %}<div class="repeat">{% include "rooms/_field.html" with field=form.letztmals hide_optional=1 %}{% include "rooms/_field.html" with field=form.ferien %}</div>{% endif %}</fieldset>
+{% include "rooms/_field.html" with field=form.personen %}{% include "rooms/_field.html" with field=form.anlass %}
+{% include "rooms/_field.html" with field=form.name %}{% include "rooms/_field.html" with field=form.organisation %}{% include "rooms/_field.html" with field=form.email %}{% include "rooms/_field.html" with field=form.telefon %}{% include "rooms/_field.html" with field=form.nachricht %}
+<div class="{% if show_honeypot %}field{% else %}trap{% endif %}"{% if not show_honeypot %} aria-hidden="true"{% endif %}><label for="{{ honeypot }}">Dieses Feld leer lassen</label><input type="text" id="{{ honeypot }}" name="{{ honeypot }}" autocomplete="off"{% if not show_honeypot %} tabindex="-1"{% endif %}></div>
+{% if not demo %}<p>Ihre Angaben sind verschlüsselt gespeichert. Wir brauchen sie nur für diese Anfrage und löschen sie {{ conf.keep_days }} Tage nach dem letzten Termin. <a href="{% url 'privacy' %}">Datenschutz</a></p>{% endif %}
+<button name="schritt" value="pruefen">Weiter zur Kontrolle</button></form></div>
+{% include "_contact.html" %}</div>{% endblock %}

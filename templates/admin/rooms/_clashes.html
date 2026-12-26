@@ -1,0 +1,3 @@
+{% load rooms %}{% for c in clashes %}<div class="desk-effect desk-effect--conflict"><p><strong>{{ c.occurrence.text }}</strong></p>
+{% for b in c.bookings %}<p>Belegt: <a href="{% url 'admin:rooms_booking_change' b.pk %}" target="_blank">{{ b|staff_label }}</a>, {{ b.space }}, {{ b.when_text }} ({{ b.group }})</p><label class="desk-check"><input type="checkbox" name="absagen" value="{{ b.pk }}"{% if b.pk in displace %} checked{% endif %}> Diesen bestehenden Termin absagen</label>{% endfor %}
+<p>{{ c|priority_for:group }}</p></div>{% endfor %}

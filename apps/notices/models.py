@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
@@ -59,6 +60,24 @@ class Notice(models.Model):
     )
     is_example = models.BooleanField("Erfundenes Beispiel", default=False)
     is_published = models.BooleanField("Veröffentlicht", default=False)
+    updated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="Zuletzt bearbeitet von",
+        editable=False,
+    )
+    published_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="Veröffentlicht von",
+        editable=False,
+    )
 
     objects = NoticeQuerySet.as_manager()
 
@@ -66,6 +85,7 @@ class Notice(models.Model):
         ordering = ["-published_on", "title"]
         verbose_name = "Amtliche Mitteilung"
         verbose_name_plural = "Amtliche Mitteilungen"
+        permissions = [("publish_notice", "Darf amtliche Mitteilungen veröffentlichen und zurückziehen")]
         constraints = [
             models.CheckConstraint(
                 name="personal_data_needs_expiry",
@@ -76,7 +96,19 @@ class Notice(models.Model):
     def __str__(self):
         return self.title
 
+    OFFICIAL = ["kind", "title", "body", "applicant", "location", "display_place", "published_on", "deadline"]
+
+    def in_official_issue(self):
+        return bool(self.pk) and self.issues.filter(published_at__isnull=False).exists()
+
     def clean(self):
+        if self.in_official_issue():
+            printed = type(self).objects.get(pk=self.pk)
+            if any(getattr(self, f) != getattr(printed, f) for f in self.OFFICIAL):
+                raise ValidationError(
+                    "Diese Mitteilung ist in einer amtlichen Ausgabe erschienen und lässt sich nicht mehr ändern. "
+                    "Erfassen Sie eine neue Mitteilung als Berichtigung."
+                )
         if self.kind != self.Kind.BUILDING:
             # The form hides these fields for other kinds. Leftovers would still be public.
             self.applicant = self.display_place = ""

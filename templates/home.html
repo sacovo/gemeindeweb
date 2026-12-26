@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load ui static django_htmx %}
+{% extends "base.html" %}{% load votes_tags %}{% load ui static django_htmx %}
 {% block head %}{% htmx_script %}{% endblock %}
 {% block title %}{% endblock %}
 {% block main %}
@@ -11,7 +11,8 @@
 <li><a href="{% url 'services' %}">Alle Dienstleistungen</a></li></ul>
 </div></section>
 <div class="wrap cols">
-<section aria-labelledby="ansteht"><h2 id="ansteht">Was ansteht</h2>
+<section aria-labelledby="ansteht">{% if "votes" in modules and recent_vote_day %}<div class="vote-home-box"><h2>Abstimmung vom {{ recent_vote_day.date|date:"j. F Y" }}</h2><ul class="list">{% for p in recent_vote_proposals %}<li><p class="meta">{{ p.get_level_display }} · {{ p.outcome_label }}</p><a href="{{ p.get_absolute_url }}">{{ p.display_title }}</a>{% vote_origin p as origin %}{% if origin %}<p class="meta">{{ origin }}</p>{% endif %}</li>{% endfor %}</ul><p><a href="{{ recent_vote_day.get_absolute_url }}">Alle Resultate ansehen</a></p></div>{% endif %}
+<h2 id="ansteht">Was ansteht</h2>
 {% agenda agenda kinds=True %}
 <ul class="more"><li><a href="{% url 'waste' %}">Alle Sammeltage</a></li><li><a href="{% url 'events' %}">Alle Veranstaltungen</a></li><li><a href="{% url 'notices' %}">Alle Fristen</a></li></ul></section>
 <div><section aria-labelledby="themen"><h2 id="themen">Themen</h2>

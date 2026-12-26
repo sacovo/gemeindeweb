@@ -3,4 +3,8 @@
 .env
 docs
 staticfiles
+private
+media
 **/__pycache__
+models
+var

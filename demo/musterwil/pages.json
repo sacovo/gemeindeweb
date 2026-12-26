@@ -1,0 +1,139 @@
+{
+ "media": [
+  {"file": "halle-neu.webp", "title": "Mehrzweckhalle nach der Sanierung", "alt": "Zeichnung der Mehrzweckhalle mit Solaranlage auf dem ganzen Dach, neuen Fenstern und einer roten Eingangstür."},
+  {"file": "halle-heute.webp", "title": "Mehrzweckhalle heute", "alt": "Zeichnung der Mehrzweckhalle heute: braunes Dach mit einer geflickten Stelle, rauchender Kamin."},
+  {"file": "halle-schnitt.webp", "title": "Schnitt durch die Halle", "alt": "Schnitt durch die Halle: Solarmodule auf dem Dach, gelbe Dämmung rundum, Wärmepumpe neben dem Haus mit zwei Sonden im Boden."},
+  {"file": "dorf.webp", "title": "Musterwil von Süden", "alt": "Zeichnung von Musterwil: Häuser mit roten Dächern und ein Uhrturm zwischen Hügeln, davor der Mühlebach."},
+  {"file": "muehle.webp", "title": "Alte Mühle", "alt": "Die alte Mühle mit grossem Wasserrad am Mühlebach."},
+  {"file": "dorfplatz.webp", "title": "Dorfplatz am Markttag", "alt": "Drei Marktstände mit gestreiften Dächern und ein Brunnen auf dem Dorfplatz."},
+  {"file": "umzug.webp", "title": "Haus mit Umzugskisten", "alt": "", "is_decorative": true},
+  {"file": "checkliste-umzug.pdf", "title": "Checkliste Umzug"},
+  {"file": "bericht-halle.pdf", "title": "Bericht zur Sanierung der Mehrzweckhalle"}
+ ],
+ "documents": [{"business": "107", "title": "Bericht zur Sanierung (PDF)", "file": "bericht-halle.pdf"}],
+ "pages": [
+  {
+   "slug": "nach-musterwil-ziehen",
+   "section": "leben",
+   "title": "Nach Musterwil ziehen",
+   "summary": "Willkommen! Hier steht, was Sie in den ersten Wochen erledigen und wo Sie Hilfe finden.",
+   "keywords": "zuziehen, neu in Musterwil, zügeln, anmelden, Neuzuzüger",
+   "department": "einwohnerdienste",
+   "reviewed_on": -20,
+   "blocks": [
+    {"type": "image_text", "title": "Zuerst anmelden", "image": "umzug.webp", "side": "right", "body": "<p>Melden Sie sich innert 14 Tagen nach dem Einzug an. Das geht online oder am Schalter der Einwohnerdienste.</p><p><a href=\"/dienstleistungen/umzug-melden/\">Umzug melden</a></p>"},
+    {"type": "steps", "title": "Ihre ersten Wochen", "items": [
+     {"title": "Umzug melden", "text": "Innert 14 Tagen. Melden Sie sich vorher am alten Wohnort ab.", "url": "/dienstleistungen/umzug-melden/", "link_label": "Zur Dienstleistung"},
+     {"title": "Abfuhrdaten nachschauen", "text": "Was an welchem Tag abgeholt wird, hängt von Ihrer Zone ab.", "url": "/entsorgung/", "link_label": "Zur Entsorgung"},
+     {"title": "Kinder anmelden", "text": "Die Schulverwaltung sagt Ihnen, welches Schulhaus und welcher Kindergarten zu Ihnen gehören.", "url": "/verwaltung/schulverwaltung/", "link_label": "Zur Schulverwaltung"},
+     {"title": "Musterwil kennenlernen", "text": "Am Dorfmarkt oder im Café International finden Sie schnell Anschluss.", "url": "/veranstaltungen/", "link_label": "Alle Veranstaltungen"}
+    ]},
+    {"type": "notice", "title": "Sie ziehen mit einem Hund um?", "tone": "info", "text": "Auch Hunde melden Sie bei den Einwohnerdiensten an. Nehmen Sie den Heimtierausweis mit."},
+    {"type": "list", "title": "Dienstleistungen rund um den Umzug", "source": "services", "topic": "umzug", "count": "10"},
+    {"type": "questions", "title": "Häufige Fragen", "items": [
+     {"question": "Ich spreche noch nicht gut Deutsch. Wer hilft mir?", "answer": "Am Schalter nehmen wir uns Zeit. Sie dürfen auch jemanden zum Übersetzen mitbringen.\n\nIm Café International können Sie Deutsch üben und Fragen stellen, ohne Anmeldung."},
+     {"question": "Muss ich mich anmelden, wenn ich nur unter der Woche hier bin?", "answer": "Ja. Melden Sie sich als Wochenaufenthalterin oder Wochenaufenthalter. Rufen Sie uns vorher an: +41 00 000 00 01."},
+     {"question": "Wo kann ich mein Auto parkieren?", "answer": "Auf öffentlichen Parkfeldern brauchen Sie über Nacht eine Parkkarte. Sie kaufen sie online oder am Schalter."}
+    ]},
+    {"type": "links", "title": "Zum Mitnehmen", "items": [
+     {"kind": "file", "label": "Checkliste für den Umzug", "file": "checkliste-umzug.pdf"},
+     {"kind": "url", "label": "Musterwil im Überblick", "url": "/seiten/portraet/"}
+    ]}
+   ]
+  },
+  {
+   "slug": "portraet",
+   "section": "leben",
+   "title": "Musterwil im Überblick",
+   "menu_title": "Porträt",
+   "summary": "Ein Dorf am Mühlebach mit eigenen Quellen, einem Markt und kurzen Wegen.",
+   "keywords": "Einwohnerzahl, Geschichte, Zahlen, Dorf",
+   "department": "gemeindekanzlei",
+   "reviewed_on": -35,
+   "blocks": [
+    {"type": "gallery", "title": "", "items": [{"image": "dorf.webp", "caption": "Musterwil von Süden, mit Uhrturm und Mühlebach"}]},
+    {"type": "facts", "title": "Musterwil in Zahlen", "items": [
+     {"term": "Einwohnerinnen und Einwohner", "value": "4'180"},
+     {"term": "Fläche", "value": "9,4 km²"},
+     {"term": "Wald", "value": "Gut ein Drittel der Fläche"},
+     {"term": "Höhe", "value": "512 m ü. M."},
+     {"term": "Trinkwasser", "value": "Zwei Drittel aus eigenen Quellen"},
+     {"term": "Vereine", "value": "38"}
+    ]},
+    {"type": "text", "title": "Vom Mühledorf zur Gemeinde von heute", "body": "<p>Der Mühlebach gab dem Dorf Arbeit und den Namen eines ganzen Quartiers. Zwei Mühlen und eine Sägerei nutzten seine Kraft, bis der Strom kam.</p><p>Heute arbeiten viele in den Städten der Umgebung und kommen am Abend gern zurück. Im Dorf geblieben sind eine Bäckerei, zwei Höfe mit Hofladen und die Werkstätten beim Bahnhof.</p>"},
+    {"type": "gallery", "title": "Zwei Orte, die alle kennen", "items": [
+     {"image": "muehle.webp", "caption": "Alte Mühle: Das Rad dreht sich am Mühlentag"},
+     {"image": "dorfplatz.webp", "caption": "Dorfplatz: Markt am Samstagvormittag"}
+    ]},
+    {"type": "text", "title": "So wird entschieden", "body": "<p>Fünf Personen bilden den Gemeinderat. Über Budget, Kredite und Reglemente entscheiden die Stimmberechtigten an der Gemeindeversammlung.</p><p><a href=\"/politik/\">Nächste Versammlung und Geschäfte</a></p>"},
+    {"type": "list", "title": "Was im Dorf läuft", "source": "events", "count": "3"}
+   ]
+  },
+  {
+   "slug": "mehrzweckhalle",
+   "section": "verwaltung",
+   "title": "Sanierung der Mehrzweckhalle",
+   "menu_title": "Mehrzweckhalle",
+   "summary": "Dach und Heizung sind über 40 Jahre alt. Die Gemeindeversammlung entscheidet über 1,85 Millionen Franken.",
+   "keywords": "Turnhalle, Umbau, Baustelle, Solaranlage, Kredit, Projekt",
+   "department": "bauverwaltung",
+   "reviewed_on": -9,
+   "blocks": [
+    {"type": "gallery", "title": "", "items": [{"image": "halle-neu.webp", "caption": "So soll die Halle nach der Sanierung aussehen."}]},
+    {"type": "timeline", "title": "Zeitplan", "items": [
+     {"when": "@-260|F Y", "title": "Zustand geprüft", "text": "Das Dach ist an drei Stellen undicht. Für die Heizung gibt es keine Ersatzteile mehr.", "state": "done"},
+     {"when": "@-9 mo|F Y", "title": "Antrag des Gemeinderats", "text": "Der Gemeinderat beantragt den Kredit und legt den Bericht auf.", "state": "done", "url": "business:107", "link_label": "Zum Geschäft mit allen Unterlagen"},
+     {"when": "Bis zur Versammlung", "title": "Informieren und Fragen stellen", "text": "Am Informationsabend in der Aula zeigen wir die Pläne. Fragen beantwortet auch die Bauverwaltung.", "state": "current", "url": "/politik/", "link_label": "Termine ansehen"},
+     {"when": "@38 mi|j. F Y", "title": "Entscheid der Gemeindeversammlung", "text": "Ohne Ja der Versammlung wird nicht gebaut.", "state": "planned"},
+     {"when": "@190|F Y", "title": "Baubeginn", "text": "Zuerst das Dach, danach Heizung und Fenster.", "state": "planned"},
+     {"when": "@430|F Y", "title": "Eröffnung", "text": "Mit einem Tag der offenen Tür.", "state": "planned"}
+    ]},
+    {"type": "facts", "title": "Das Wichtigste", "items": [
+     {"term": "Kredit", "value": "1,85 Millionen Franken"},
+     {"term": "Heizung", "value": "Wärmepumpe statt Öl"},
+     {"term": "Solaranlage", "value": "Deckt den Verbrauch der Halle"},
+     {"term": "Während des Baus", "value": "Vereine nutzen Aula und Schulhaus"}
+    ]},
+    {"type": "image_text", "title": "Was gemacht wird", "image": "halle-schnitt.webp", "side": "left", "body": "<ul><li>Neues Dach mit Dämmung und Solarmodulen</li><li>Wärmepumpe mit Sonden im Boden</li><li>Neue Fenster gegen Süden</li><li>Rollstuhlgängiger Eingang und WC</li></ul>"},
+    {"type": "questions", "title": "Fragen aus dem Dorf", "items": [
+     {"question": "Wo trainieren die Vereine während der Bauzeit?", "answer": "In der Aula und in der Turnhalle des Schulhauses. Der Belegungsplan wird mit den Vereinen besprochen, bevor die Arbeiten beginnen."},
+     {"question": "Warum nicht neu bauen?", "answer": "Ein Neubau würde rund dreimal so viel kosten. Wände und Boden sind in gutem Zustand."},
+     {"question": "Steigen deswegen die Steuern?", "answer": "Nein. Der Gemeinderat beantragt, den Steuerfuss unverändert zu lassen."}
+    ]},
+    {"type": "links", "title": "Unterlagen", "items": [
+     {"kind": "file", "label": "Bericht mit Kosten", "file": "bericht-halle.pdf"},
+     {"kind": "url", "label": "Geschäft 107 der Gemeindeversammlung", "url": "business:107"}
+    ]}
+   ],
+   "children": [
+    {
+     "slug": "heute",
+     "title": "Warum die Halle saniert werden muss",
+     "menu_title": "Zustand heute",
+     "summary": "Was die Prüfung des Gebäudes ergeben hat.",
+     "department": "bauverwaltung",
+     "reviewed_on": -9,
+     "blocks": [
+      {"type": "image_text", "title": "Das Dach ist undicht", "image": "halle-heute.webp", "side": "right", "body": "<p>Bei starkem Regen tropft es an drei Stellen in die Halle. Der Werkhof hat das Dach mehrmals geflickt. Das reicht nicht mehr.</p>"},
+      {"type": "text", "title": "Die Heizung braucht zu viel", "body": "<p>Die Ölheizung stammt aus der Bauzeit. Sie verbraucht mehr als alle anderen Gebäude der Gemeinde zusammen, und Ersatzteile gibt es keine mehr.</p>"},
+      {"type": "notice", "title": "Die Halle ist sicher", "tone": "info", "text": "Die Tragkonstruktion wurde geprüft und ist in Ordnung. Training und Anlässe finden wie geplant statt."}
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "zu-fuss-unterwegs",
+   "section": "leben",
+   "title": "Zu Fuss unterwegs",
+   "summary": "Wanderwege rund ums Dorf und in der ganzen Schweiz.",
+   "keywords": "wandern, Wanderweg, Spaziergang, Karte, Route",
+   "department": "gemeindekanzlei",
+   "reviewed_on": -12,
+   "blocks": [
+    {"type": "text", "title": "Am Mühlebach", "body": "<p>Vom Dorfplatz folgt ein Kiesweg dem Mühlebach bis zur alten Mühle. Er ist flach und geht auch mit Kinderwagen oder Rollstuhl.</p>"},
+    {"type": "embed", "title": "Wanderwege auf der Karte des Bundes", "url": "https://map.geo.admin.ch/#/map?lang=de&center=2660000,1190000&z=1&bgLayer=ch.swisstopo.pixelkarte-grau&layers=ch.astra.wanderland", "text": "Musterwil ist erfunden und fehlt darum auf dieser Karte. Die Karte ist echt und zeigt die Routen von Wanderland Schweiz."},
+    {"type": "notice", "title": "Weg gesperrt oder Schild kaputt?", "tone": "info", "text": "Melden Sie es der Gemeindekanzlei. Der Werkhof kümmert sich darum."}
+   ]
+  }
+ ]
+}

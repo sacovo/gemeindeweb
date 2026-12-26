@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% load static view3d %}{% block title %}{% if data %}{{ data.name }} in 3D{% else %}Die Gemeinde in 3D{% endif %}{% endblock %}
+{% block description %}{% if data %}{{ data.name }} als Modell mit Gelände und Gebäuden, dazu Karten seit {{ maps.0.year }}.{% endif %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/view3d.css' %}">{% if data %}<script src="{% static 'js/view3d.js' %}" type="module"></script>{% endif %}{% endblock %}
+{% block remark %}{% if data %}{% include "_example_place.html" with site=label %}{% endif %}{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'living' %}">Leben in {{ site.name }}</a></p>{% endblock %}
+{% block h1 %}{% if data %}{{ data.name }} in 3D{% else %}Die Gemeinde in 3D{% endif %}{% endblock %}
+{% block band %}{% if data %}<p class="lead">Die ganze Gemeinde als Modell, von rund {{ data.facts.low|metres }} bis rund {{ data.facts.high|metres }} über Meer. Dazu Karten seit {{ maps.0.year }}.</p>{% endif %}{% endblock %}
+{% block content %}{% if not data %}<p class="lead">Die 3D-Daten dieser Gemeinde sind noch nicht vorbereitet.</p>
+<p><a href="{% url 'living' %}">Zurück zu Leben in {{ site.name }}</a></p>{% else %}
+<section class="relief" id="ansicht" aria-labelledby="ansicht-titel"><h2 class="vh" id="ansicht-titel">Ansicht</h2>
+<div class="stage" data-stage>
+<figure data-still>
+<img src="{{ base }}{{ still.small.file }}" srcset="{{ base }}{{ still.small.file }} {{ still.small.width }}w, {{ base }}{{ still.large.file }} {{ still.large.width }}w" sizes="(min-width: 80rem) 76rem, 100vw" width="{{ still.large.width }}" height="{{ still.large.height }}" alt="Modell der Gemeinde {{ data.name }}, Blick von {{ still.title }}. Die Beschreibung steht unter dem Bild." fetchpriority="high">
+<figcaption>Blick von <span data-from>{{ still.title }}</span>. Luftbild, Gelände und Gebäude: © swisstopo</figcaption>
+</figure>
+<dialog class="viewer" data-viewer aria-label="3D-Modell der Gemeinde {{ data.name }}">
+<div class="scene" data-scene>
+<canvas tabindex="0" role="application" aria-label="3D-Modell" aria-describedby="bedienung"></canvas>
+<div class="labels" data-labels aria-hidden="true"></div>
+<p class="credit">© swisstopo</p>
+<div class="wait" data-wait><label for="laden">Modell wird geladen</label><progress id="laden" max="1" value="0"></progress></div>
+<p class="tip" data-tip hidden></p>
+</div>
+<div class="top"><button type="button" class="round" data-do="north" aria-label="Nach Norden ausrichten"><svg viewBox="0 0 40 40" aria-hidden="true" data-needle><path d="M20 4 27 21H13Z" class="n"/><path d="M20 36 13 21H27Z" class="s"/></svg><span aria-hidden="true">N</span></button>
+<span class="end"><button type="button" data-do="size" aria-pressed="false">Grossansicht</button><button type="button" class="strong" data-do="close">3D schliessen</button></span></div>
+<div class="tools" role="group" aria-label="Ansicht steuern">
+<button type="button" class="round" data-do="left" aria-label="Nach links drehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7 7 0 1 1 2 6M5 5v6h6"/></svg></button>
+<button type="button" class="round" data-do="right" aria-label="Nach rechts drehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11a7 7 0 1 0-2 6M19 5v6h-6"/></svg></button>
+<button type="button" class="round" data-do="in" aria-label="Näher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" class="round" data-do="out" aria-label="Weiter weg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" data-do="reset">Alles zeigen</button></div>
+<div class="goto" role="group" aria-label="Orte">{% for place in places %}<button type="button" data-place="{{ forloop.counter0 }}" aria-pressed="false">{{ place.name }}</button>{% endfor %}</div>
+<p class="now" data-now role="status"></p>
+</dialog></div>
+<div class="open" data-open hidden><button type="button" data-start>In 3D öffnen <small>lädt {{ megabytes|floatformat:1 }} MB</small></button><p data-note class="meta" hidden></p></div>
+<p class="meta how" id="bedienung" data-how hidden>Finger: seitlich wischen dreht, zwei Finger vergrössern und verschieben. Maus: ziehen dreht, mit gedrückter Umschalttaste verschiebt. Tastatur: Pfeile drehen und neigen, + und − vergrössern, 0 zeigt alles.</p>
+<nav aria-label="Blickrichtung"><ul class="switch">{% for s in stills %}<li><a href="?blick={{ s.direction }}{% if request.GET.jahr %}&amp;jahr={{ map.year }}{% endif %}#ansicht"{% if s == still %} aria-current="true"{% endif %} data-direction data-small="{{ s.small.file }}" data-large="{{ s.large.file }}" data-small-width="{{ s.small.width }}" data-large-width="{{ s.large.width }}">{{ s.title }}</a></li>{% endfor %}</ul></nav></section>
+<div class="cols words"><section aria-labelledby="worte"><h2 id="worte">Was zu sehen ist</h2>
+{% if description %}{{ description|linebreaks }}{% else %}<p>Das Gelände steigt nach {{ data.facts.rises }} an.</p>{% endif %}
+{% if places %}<h3>Orte</h3><dl class="places">{% for place in places %}<div><dt>{{ place.name }}</dt>{% if place.text %}<dd>{{ place.text }}</dd>{% endif %}</div>{% endfor %}</dl>{% endif %}</section>
+<section aria-labelledby="zahlen"><h2 id="zahlen">In Zahlen</h2><dl class="facts"><dt>Fläche</dt><dd>{{ data.facts.area|floatformat }} km²</dd><dt>Tiefster Punkt</dt><dd>rund {{ data.facts.low|metres }} ü.&nbsp;M.</dd><dt>Höchster Punkt</dt><dd>rund {{ data.facts.high|metres }} ü.&nbsp;M.</dd><dt>Gebäude im Modell</dt><dd>{{ data.facts.buildings|thousands }}</dd></dl></section></div>
+<section class="time" id="karten" aria-labelledby="karten-titel"><h2 id="karten-titel">{{ data.name }} auf der Karte seit {{ maps.0.year }}</h2>
+<div class="slide" data-slide hidden><label for="jahr">Jahr</label><input type="range" id="jahr" min="0" max="{{ maps|length|add:'-1' }}" step="1"></div>
+<nav aria-label="Jahr der Karte"><ol class="years">{% for m in maps %}<li><a href="?jahr={{ m.year }}{% if request.GET.blick %}&amp;blick={{ still.direction }}{% endif %}#karten"{% if m == map %} aria-current="true"{% endif %} data-year="{{ m.year }}" data-small="{{ m.small.file }}" data-large="{{ m.large.file }}" data-small-width="{{ m.small.width }}" data-large-width="{{ m.large.width }}">{{ m.year }}</a></li>{% endfor %}</ol></nav>
+<figure><img src="{{ base }}{{ map.small.file }}" srcset="{{ base }}{{ map.small.file }} {{ map.small.width }}w, {{ base }}{{ map.large.file }} {{ map.large.width }}w" sizes="(min-width: 50rem) 44rem, 55vw" width="{{ map.large.width }}" height="{{ map.large.height }}" loading="lazy" alt="Landeskarte von {{ data.name }}, Ausgabe gültig im Jahr {{ map.year }}">
+<figcaption>Karte, wie sie <span data-year-now>{{ map.year }}</span> gültig war. Rot: heutige Gemeindegrenze. © swisstopo</figcaption></figure></section>
+<section class="sources" aria-labelledby="quellen"><h2 id="quellen">Quellen</h2>
+<p>Offene Daten des Bundes, aufbereitet am {{ data.version|isodate }}. Das Luftbild ist vergröbert: Ein Bildpunkt misst mindestens {{ data.metres_per_pixel|floatformat }} Meter, Personen sind nicht erkennbar.</p>
+<ul>{% for source in data.sources %}<li><strong>{{ source.name }}</strong>, Stand {{ source.state }}. {{ source.credit }}</li>{% endfor %}</ul></section>
+{{ viewer|json_script:"view3d-daten" }}<span hidden data-three="{% static 'js/vendor/three/three.view3d.min.js' %}" data-module="{% static 'js/view3d-scene.js' %}"></span>{% endif %}{% endblock %}

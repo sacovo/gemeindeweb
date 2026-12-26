@@ -1,0 +1,44 @@
+{% load ui %}<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>{% if draft %}Entwurf {% endif %}Amtliche Ausgabe{% if issue.number %} {{ issue.label }}{% endif %}{% if attachment %}, Beilage {{ attachment }}{% endif %}, {{ site.full_name }}</title>
+<meta name="author" content="{{ site.full_name }}">
+<style>
+@font-face{font-family:Atkinson;src:url(gemeindeweb:fonts/atkinson-next.woff2);font-weight:200 800}
+@page{size:A4;margin:22mm 20mm 24mm;
+ @bottom-left{content:"{{ site.full_name }}";font:9pt Atkinson;color:#57534b}
+ @bottom-right{content:"Seite " counter(page) " von " counter(pages);font:9pt Atkinson;color:#57534b}
+ {% if draft %}@top-center{content:"ENTWURF, NICHT AMTLICH";font:700 10pt Atkinson;color:#b3261e}{% endif %}}
+body{font:10.5pt/1.5 Atkinson,sans-serif;color:#1c1b19;margin:0}
+header{border-bottom:3pt solid {{ site.accent }};margin-bottom:9mm;padding-bottom:4mm}
+h1{font-size:23pt;line-height:1.15;margin:0 0 1mm;letter-spacing:-.02em}
+h2{font-size:14pt;line-height:1.25;margin:0 0 2mm;break-after:avoid}
+h3,h4{font-size:11pt;margin:4mm 0 1mm;break-after:avoid}
+p{margin:0 0 2.5mm}
+.lead{font-size:12pt;margin:0}
+.kind{color:#57534b;margin:0}
+section{margin-bottom:8mm;padding-bottom:6mm;border-bottom:.5pt solid #cfcac0}
+section:last-of-type{border:0}
+table{border-collapse:collapse;width:100%;margin:0 0 3mm}
+th,td{text-align:left;vertical-align:top;padding:1mm 4mm 1mm 0;font-weight:400}
+th{width:36mm;font-weight:700}
+.deadline{font-weight:700}
+a{color:inherit}
+</style></head><body>
+<header><p class="kind">{{ site.full_name }}</p>
+<h1>{% if attachment %}Beilage {{ attachment }}{% else %}Amtliche Ausgabe{% endif %}{% if issue.number and not attachment %} {{ issue.label }}{% endif %}</h1>
+<p class="lead">{% if attachment %}zur amtlichen Ausgabe {{ issue.label }} vom {{ issue.date|date:"j. F Y" }}{% else %}{{ issue.date|date:"l, j. F Y" }}{% endif %}</p></header>
+<main>{% for row in rows %}{% with n=row.notice %}<section>
+{% if row.attachment %}<p class="kind">Beilage {{ row.attachment }}</p><h2>{{ n.get_kind_display }}</h2>
+<p>Diese Mitteilung enthält Personendaten und erscheint als eigenes Dokument. Sie ist bis {{ n.public_until|date:"j. F Y" }} auf der Website der Gemeinde öffentlich.</p>
+{% if n.deadline %}<p class="deadline">{{ n.deadline_label }} {{ n.deadline|date:"l, j. F Y" }}</p>{% endif %}
+{% else %}<p class="kind">{{ n.get_kind_display }}</p><h2>{{ n.title }}</h2>
+{% if n.applicant or n.location or n.display_place or n.deadline %}<table>
+{% if n.applicant %}<tr><th scope="row">Bauherrschaft</th><td>{{ n.applicant }}</td></tr>{% endif %}
+{% if n.location %}<tr><th scope="row">Standort</th><td>{{ n.location }}</td></tr>{% endif %}
+{% if n.display_place %}<tr><th scope="row">Auflage</th><td>{{ n.display_place }}</td></tr>{% endif %}
+{% if n.deadline %}<tr><th scope="row">{{ n.deadline_label }}</th><td class="deadline">{{ n.deadline|date:"l, j. F Y" }}</td></tr>{% endif %}
+</table>{% endif %}
+{{ n.body|rich }}
+{% if n.kind == "baugesuch" %}<p>Einwendungen gehen schriftlich an: {{ site.objection_authority }}, {{ site.full_name }}, {{ site.address }}, {{ site.city }}.</p>{% endif %}
+{% if n.is_example %}<p class="kind">Erfundenes Beispiel. Personen und Vorhaben gibt es nicht.</p>{% endif %}{% endif %}
+</section>{% endwith %}{% endfor %}</main></body></html>

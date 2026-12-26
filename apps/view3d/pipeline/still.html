@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><title>Standbild</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block;width:1600px;height:1100px}</style>
+<canvas></canvas>
+<script type="module">
+import * as THREE from "/static/js/vendor/three/three.view3d.min.js";
+import { Relief } from "/static/js/view3d-scene.js";
+const query = new URLSearchParams(location.search);
+const relief = new Relief(THREE, document.querySelector("canvas"), { still: true });
+await relief.load("/daten/", query.get("scene"));
+relief.resize(1600, 1100, 1);
+for (const azimuth of query.getAll("azimuth")) {
+  relief.overview(Number(azimuth));
+  relief.draw();
+  const picture = await new Promise((done) => document.querySelector("canvas").toBlob(done));
+  await fetch("/bild", { method: "POST", body: picture });
+}
+</script></html>

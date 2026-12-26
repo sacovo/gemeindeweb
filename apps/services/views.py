@@ -47,7 +47,7 @@ def topic(request, slug):
 
 def detail(request, slug):
     service = get_object_or_404(
-        Service.objects.published().select_related("department").prefetch_related("routes"), slug=slug
+        Service.objects.published().select_related("department", "form").prefetch_related("routes"), slug=slug
     )
     # Visitors who come from a topic keep it: the way back and the related services belong to their situation.
     topics = list(Topic.objects.filter(Q(services=service) | Q(groups__services=service)).distinct())

@@ -1,0 +1,48 @@
+{
+  "calendars": [
+    {
+      "name": "Primarschule Musterwil",
+      "slug": "primarschule",
+      "description": "Kindergarten bis 6. Klasse",
+      "is_default": true,
+      "source": "Erfundener Ferienplan der Schulverwaltung Musterwil",
+      "checked_on": -24,
+      "years": 2,
+      "holidays": [
+        {"name": "Herbstferien", "week": 40, "weeks": 2},
+        {"name": "Weihnachtsferien", "week": 52, "weeks": 2},
+        {"name": "Sportferien", "week": 5, "weeks": 2},
+        {"name": "Frühlingsferien", "week": 15, "weeks": 2},
+        {"name": "Sommerferien", "week": 28, "weeks": 5}
+      ],
+      "feasts": ["Karfreitag", "Ostermontag", "Auffahrt", "Pfingstmontag"],
+      "free": [
+        {"name": "Weiterbildung der Lehrpersonen", "week": 46, "weekday": 2, "note": "Der Mittagstisch ist offen."},
+        {"name": "Letzter Schultag vor Weihnachten", "week": 51, "weekday": 4, "part": "afternoon", "note": "Schulschluss um 11.45 Uhr."},
+        {"name": "Freitag nach Auffahrt", "easter": 40},
+        {"name": "Letzter Schultag", "week": 27, "weekday": 4, "part": "afternoon", "note": "Schulschluss um 11.45 Uhr."}
+      ]
+    },
+    {
+      "name": "Kreisschule Mühlebach",
+      "slug": "kreisschule",
+      "description": "7. bis 9. Klasse, zusammen mit den Nachbargemeinden",
+      "source": "Erfundener Ferienplan der Kreisschule Mühlebach",
+      "checked_on": -61,
+      "years": 1,
+      "holidays": [
+        {"name": "Herbstferien", "week": 40, "weeks": 2},
+        {"name": "Weihnachtsferien", "week": 52, "weeks": 2},
+        {"name": "Sportferien", "week": 6, "weeks": 2},
+        {"name": "Frühlingsferien", "week": 15, "weeks": 2},
+        {"name": "Sommerferien", "week": 28, "weeks": 5}
+      ],
+      "feasts": ["Karfreitag", "Ostermontag", "Auffahrt", "Pfingstmontag"],
+      "free": [
+        {"name": "Elterngespräche", "week": 48, "weekday": 0},
+        {"name": "Letzter Schultag vor Weihnachten", "week": 51, "weekday": 4, "part": "afternoon", "note": "Schulschluss um 11.45 Uhr."},
+        {"name": "Freitag nach Auffahrt", "easter": 40}
+      ]
+    }
+  ]
+}

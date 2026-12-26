@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Abstimmung vom {{ day.date|date:"j. F Y" }}{% endblock %}
+{% block remark %}{% if show_example_place %}{% include "_example_place.html" %}{% endif %}{% endblock %}
+{% block crumbs %}<nav class="crumbs" aria-label="Brotkrümel"><a href="{% url 'votes' %}">Abstimmungsresultate</a></nav>{% endblock %}
+{% block h1 %}Abstimmung vom {{ day.date|date:"j. F Y" }}{% endblock %}
+{% block band %}
+    <p class="lead">
+        {% if is_interim %}Zwischenresultat – die Auszählung läuft noch.{% else %}Alle Stimmen sind ausgezählt.{% endif %}
+        {% if data_timestamp %}Stand: {{ data_timestamp|date:"j. F Y, H.i" }}&nbsp;Uhr.{% endif %}
+    </p>
+{% endblock %}
+{% block content %}
+    {% include "votes/_remarks.html" %}
+    {% if is_interim %}
+        <p class="note"><strong>Zwischenresultat:</strong> Noch nicht alle Gebiete sind ausgezählt.{% if data_timestamp %} Stand der Daten: {{ data_timestamp|date:"j. F Y, H.i" }} Uhr.{% endif %}</p>
+    {% endif %}
+
+    {% for section in sections %}
+        <section aria-labelledby="ebene-{{ section.level }}">
+            <h2 id="ebene-{{ section.level }}">{{ section.label }}</h2>
+            {% for group in section.groups %}
+                {% include "votes/_proposal_card.html" with proposal=group.proposal related=group.related %}
+            {% endfor %}
+        </section>
+    {% empty %}
+        <p class="note">Für diesen Abstimmungstag liegen noch keine Resultate vor.</p>
+    {% endfor %}
+
+    {% include "votes/_source.html" %}
+{% endblock %}

@@ -1,0 +1,9 @@
+<section aria-labelledby="t-hazard"><h2 id="t-hazard">Naturgefahren</h2>
+{% if hazards.known %}<p class="meta">Laut Gefahrenkarte des Kantons.</p>
+{% if hazards.present %}<div class="hazard present"><h3>Gefährdung vorhanden</h3><ul>{% for h in hazards.present %}<li><strong>{{ h.name }}:</strong> {{ h.levels|join:", " }}</li>{% endfor %}</ul><p>Das betrifft mindestens einen Teil des Grundstücks. Fragen Sie vor einem Bauvorhaben die Bauverwaltung.</p></div>{% endif %}
+{% if hazards.clear %}<div class="hazard"><h3>Beurteilt, keine Gefährdung eingetragen</h3><ul>{% for name in hazards.clear %}<li>{{ name }}</li>{% endfor %}</ul></div>{% endif %}
+{% if hazards.open %}<div class="hazard open"><h3>Nicht oder nicht fertig beurteilt</h3><p>Hier ist nicht bekannt, ob eine Gefährdung besteht.</p><ul>{% for h in hazards.open %}<li>{{ h.reason|capfirst }}: {{ h.names|join:", " }}</li>{% endfor %}</ul></div>{% endif %}
+{% if not hazards.whole %}<p>Die Grenze des Grundstücks fehlt uns im Moment. Darum zeigen wir nur Gefahren am Ort der Gebäude.</p>{% endif %}
+<details><summary>Was heissen die Stufen?</summary><dl class="facts"><dt>Erheblich</dt><dd>Menschen sind auch in Gebäuden gefährdet.</dd><dt>Mittel</dt><dd>Menschen sind vor allem im Freien gefährdet, in Gebäuden kaum.</dd><dt>Gering</dt><dd>Menschen sind kaum gefährdet. Schäden an Gebäuden sind möglich.</dd><dt>Rest</dt><dd>Das Ereignis ist sehr selten, kann aber stark sein.</dd></dl></details>
+{% else %}<p><strong>Unbekannt.</strong> Die Gefahrenkarte steht uns nicht zur Verfügung. Das heisst nicht, dass es keine Gefahr gibt. Die Bauverwaltung gibt Auskunft.</p>{% endif %}
+{% if hazard_section.entries %}<h3>Das steht im amtlichen Auszug</h3>{% include "geo/_entries.html" with entries=hazard_section.entries %}{% endif %}</section>

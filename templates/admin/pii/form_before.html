@@ -1,0 +1,3 @@
+{% include "admin/includes/publication_status_banner.html" %}
+{% for q in pii_warnings %}{% include "admin/pii/question.html" %}{% endfor %}
+{% if pii_warnings %}<input type="hidden" name="{{ pii_button }}" value="1">{% include "admin/pii/buttons.html" with note=pii_note %}{% endif %}

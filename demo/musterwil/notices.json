@@ -5,10 +5,9 @@
   "applicant": "Beispiel Immobilien AG, Musterstrasse 1, Musterwil",
   "location": "Beispielweg 4, Parzelle 0001",
   "display_place": "Bauverwaltung, Dorfstrasse 1",
-  "published_on": -12,
-  "deadline": 18,
+  "published_on": "-14 fr",
   "contains_personal_data": true,
-  "public_until": 48,
+  "public_until": 52,
   "body": "<p>Einwendungen sind während der Auflagefrist schriftlich und mit Antrag und Begründung einzureichen.</p>"
  },
  {
@@ -17,17 +16,16 @@
   "applicant": "Familie Beispiel, Beispielweg 9, Musterwil",
   "location": "Beispielweg 9, Parzelle 0002",
   "display_place": "Bauverwaltung, Dorfstrasse 1",
-  "published_on": -4,
-  "deadline": 26,
+  "published_on": "-7 fr",
   "contains_personal_data": true,
-  "public_until": 56,
+  "public_until": 58,
   "body": "<p>Einwendungen sind während der Auflagefrist schriftlich und mit Antrag und Begründung einzureichen.</p>"
  },
  {
   "kind": "verkehr",
   "title": "Baustelle Mühlestrasse, Sperrung für Autos",
   "location": "Mühlestrasse, Abschnitt Bahnhof bis Dorfplatz",
-  "published_on": -6,
+  "published_on": "-7 fr",
   "deadline": 24,
   "contains_personal_data": false,
   "body": "<p>Die Strasse ist während der Bauarbeiten für Autos gesperrt. Zu Fuss und mit dem Velo kommen Sie durch.</p>"
@@ -35,7 +33,7 @@
  {
   "kind": "abstimmung",
   "title": "Abstimmungssonntag: Urne im Gemeindehaus",
-  "published_on": -5,
+  "published_on": "-14 fr",
   "contains_personal_data": false,
   "body": "<p>Die Urne im Gemeindehaus ist am Sonntag von 9 bis 11 Uhr offen. Briefe müssen bis dann im Briefkasten der Gemeinde sein.</p>"
  }

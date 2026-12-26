@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Schulferien und freie Tage{% endblock %}{% block description %}Nächste Ferien, Feiertage und schulfreie Tage in {{ site.name }}, auch als Kalender zum Abonnieren.{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'living' %}">Leben in {{ site.name }}</a></p>{% endblock %}
+{% block h1 %}Schulferien und freie Tage{% endblock %}
+{% block band %}<div class="holiday-answers">{% for a in answers %}<div>{% if answers|length > 1 %}<h2>{{ a.calendar }}</h2>{% endif %}
+{% if a.state == "now" %}<p class="holiday-answer">Jetzt sind Ferien: <strong>{{ a.entry }}</strong>, noch bis {{ a.last|date:"l, j. F Y" }}</p>
+{% elif a.state == "next" %}<p class="holiday-answer">Nächste Ferien: <strong>{{ a.entry }}</strong>, {{ a.text }}</p><p>{% if a.wait == 1 %}Morgen geht es los{% else %}Noch {{ a.wait }} Tage{% endif %}</p>
+{% else %}<p class="holiday-answer">Die nächsten Ferien sind noch nicht erfasst</p>{% if a.known_until %}<p>Unsere Angaben reichen bis {{ a.known_until|date:"j. F Y" }}.</p>{% endif %}{% endif %}
+{% if a.back %}<p>Die Schule beginnt wieder am {{ a.back|date:"l, j. F Y" }}</p>{% elif a.entry %}<p>Wann die Schule wieder beginnt, ist noch nicht erfasst.</p>{% endif %}</div>{% empty %}<p>Noch kein Kalender erfasst.</p>{% endfor %}</div>{% endblock %}
+{% block content %}{% if calendars|length > 1 %}<form class="filter holiday-choice" method="get"><fieldset><legend>Welche Schule?</legend>{% for c in calendars %}<label class="choice" for="k-{{ c.slug }}"><input type="checkbox" id="k-{{ c.slug }}" name="k" value="{{ c.slug }}"{% if c in chosen %} checked{% endif %}> <span>{{ c }}{% if c.description %} <span class="meta">{{ c.description }}</span>{% endif %}</span></label>{% endfor %}</fieldset><button>Anzeigen</button></form>{% endif %}
+{% for y in years %}<section aria-labelledby="jahr-{{ forloop.counter }}"><h2 id="jahr-{{ forloop.counter }}">Schuljahr {{ y.label }}</h2>
+{% for c in y.missing %}<p class="note">{{ c }}: Das Schuljahr {{ y.label }} ist noch nicht erfasst. Wir tragen es ein, sobald die Daten feststehen.</p>{% endfor %}
+<p>{% for f in y.facts %}{% if chosen|length > 1 %}{{ f.calendar }}: {% endif %}Erster Schultag {{ f.year.starts_on|date:"l, j. F Y" }}, letzter Schultag {{ f.year.ends_on|date:"l, j. F Y" }}.{% if not forloop.last %}<br>{% endif %}{% endfor %}</p>
+{% if y.holidays %}<h3>Ferien</h3>{% include "school/_entries.html" with entries=y.holidays %}{% endif %}
+{% if y.single %}<h3>Feiertage und einzelne freie Tage</h3>{% include "school/_entries.html" with entries=y.single %}{% endif %}</section>{% endfor %}
+{% for c in next_missing %}{% if years|length < 2 %}<p class="note">{{ c }}: Das nächste Schuljahr ist noch nicht erfasst. Wir tragen es ein, sobald die Daten feststehen.</p>{% endif %}{% endfor %}
+{% if chosen %}<section aria-labelledby="abo"><h2 id="abo">In den eigenen Kalender übernehmen</h2><p>Abonnieren Sie den Kalender. Änderungen kommen dann von selbst.</p>
+<ul class="plain">{% for c in chosen %}<li><a href="{% url 'school_calendar' c.slug %}">Kalender {{ c }} (iCal)</a></li>{% endfor %}</ul></section>
+<section aria-labelledby="quelle"><h2 id="quelle">Woher die Daten stammen</h2><dl class="facts stack">{% for c in chosen %}<dt>{{ c }}</dt><dd>{% if c.source_url %}<a href="{{ c.source_url|target }}">{{ c.source }}</a>{% else %}{{ c.source }}{% endif %}. {% if c.checked_on %}Zuletzt geprüft am {{ c.checked_on|date:"j. F Y" }}.{% else %}Noch nicht geprüft.{% endif %}</dd>{% endfor %}</dl>
+<p class="meta">Bei Ferien zählen wir das Wochenende davor und danach mit. Halbe freie Tage sind angeschrieben.</p></section>{% endif %}{% endblock %}

@@ -1,0 +1,20 @@
+{% load unfold %}
+<div class="admin-status-strip{% if config.is_ready %} admin-status-strip--info{% endif %}">
+    <span>{% if config.is_ready %}<strong>Eingeschaltet.</strong> Texte gehen an {{ config.writer }}.{% if config.reader_is_ready %} Dokumente liest {{ config.reader }}.{% endif %}{% else %}<strong>Ausgeschaltet.</strong> Nichts geht an einen KI-Anbieter. Alles funktioniert auch so.{% endif %}</span>
+    <span>Diesen Monat: {{ used.requests }} von {{ config.monthly_requests }} Anfragen, {{ used.tokens }} von {{ config.monthly_tokens }} Tokens.</span>
+</div>
+<div class="assist-facts">
+    <h2>Schlüssel</h2>
+    <p>Schlüssel stehen nur in der Umgebung des Servers und werden hier nie angezeigt.</p>
+    <ul>{% for label, name, present, used_here in keys %}
+        <li><strong>{{ label }}</strong> ({{ name }}): {% if not present %}nicht vorhanden{% elif used_here %}vorhanden{% else %}vorhanden, gilt aber nicht für die Adresse unten{% endif %}</li>
+    {% endfor %}</ul>
+    <h2>Was darf gesendet werden?</h2>
+    <ul>{% for item in releases %}
+        <li><strong>{{ item.target }}</strong>:
+            {% if not item.release or item.problem %}nur öffentliche Inhalte{% if item.problem %} (Freigabe {{ item.problem }}){% endif %}{% else %}{{ item.release.get_level_display }}, Vertrag bis {{ item.release.valid_until|date:"d.m.Y" }}{% endif %}.
+            {% if item.possible %}<a href="{{ item.url }}">{% if item.release %}Freigabe ansehen{% else %}Mehr freigeben{% endif %}</a>{% endif %}</li>
+    {% endfor %}
+        <li>Besonders schützenswerte Personendaten gehen nie an einen fremden Anbieter.</li>
+    </ul>
+</div>

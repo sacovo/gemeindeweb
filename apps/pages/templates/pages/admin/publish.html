@@ -1,0 +1,16 @@
+{% extends "pages/admin/base.html" %}
+{% block step %}<form method="post" class="pb-form" novalidate>{% csrf_token %}{{ form.revision }}
+{% if pii %}<div>{% include "admin/pii/question.html" with q=pii %}{% include "admin/pii/buttons.html" with verb="veröffentlichen" note="Noch nichts veröffentlicht." %}</div>{% endif %}
+{% for error in form.non_field_errors %}<p class="pb-error">{{ error }}</p>{% endfor %}
+<section><h2>{% if last %}Das ändert sich{% else %}Neue Seite{% endif %}</h2>
+{% if last and changes %}<p class="pb-quiet">Verglichen mit {{ last }} vom {{ last.created_at|date:"j. F Y" }}.</p>{% include "pages/admin/_changes.html" %}
+{% elif last %}<p>Der Entwurf ist gleich wie {{ last }}. {% if not page.live_since %}Damit wird die Seite wieder öffentlich.{% else %}Sie können aber neue Daten festlegen.{% endif %}</p>
+{% else %}<p>Die Seite erscheint unter <strong>{{ page.path }}</strong>.</p>{% endif %}
+{% if not page.blocks %}<p class="pb-note">Die Seite hat noch keinen Inhalt.</p>{% endif %}
+{% if hidden_parent %}<p class="pb-note">«{{ hidden_parent }}» darüber ist nicht öffentlich. Diese Seite findet man vorerst nur über die Suche oder einen Link.</p>{% endif %}
+<p><a href="{% url 'admin:pages_page_show_preview' page.pk %}">Vorschau ansehen</a></p></section>
+<section><h2>Personendaten</h2>
+{% for file in files %}<p class="pb-note">«{{ file }}» enthält Personendaten und verschwindet am {{ file.delete_on|date:"j. F Y" }} von allen Seiten. Darum gilt die Antwort auch für diese Seite.</p>{% endfor %}
+{% include "pages/admin/_field.html" with field=form.personal_data %}{% include "pages/admin/_field.html" with field=form.delete_on yes=True %}</section>
+<section><h2>Zeitraum</h2><div class="pb-pair">{% include "pages/admin/_field.html" with field=form.public_from %}{% include "pages/admin/_field.html" with field=form.public_until %}</div></section>
+<div class="pb-actions"><button class="pb-button pb-primary">Veröffentlichen</button><a class="pb-button" href="{{ back_url }}">Weiter bearbeiten</a></div></form>{% endblock %}

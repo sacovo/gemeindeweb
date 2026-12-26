@@ -1,0 +1,1 @@
+<ul class="list">{% for row in rows %}<li><a href="{{ row.url }}">{{ row.name }}</a>{% if row.summary %}<p class="meta">{{ row.summary }}</p>{% endif %}</li>{% endfor %}</ul>

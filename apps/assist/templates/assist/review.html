@@ -1,0 +1,19 @@
+{% extends "assist/base.html" %}
+{% block step %}
+<p class="pb-back"><a href="{% url 'admin:assist_calendarimport_changelist' %}"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Alle Kalender</a></p>
+{% if entry.state == "undone" %}<div class="admin-status-strip"><span>Dieser Import wurde rückgängig gemacht.</span></div>
+{% elif look or quiet %}<div class="admin-status-strip admin-status-strip--warning"><span><strong>Vorschlag, bitte prüfen.</strong> {% if entry.proposed_by %}Eine KI hat die Zeilen zugeordnet ({{ entry.proposed_by }}).{% endif %} Auf der Website ändert sich erst etwas, wenn Sie übernehmen.</span></div>{% endif %}
+{% if entry.notice %}<p class="pb-note assist-notice">{{ entry.notice }}</p>{% endif %}
+{% for warning in rest.warnings %}<div class="admin-status-strip admin-status-strip--danger" role="alert"><span>{{ warning }}</span></div>{% endfor %}
+{% if can_undo %}<form method="post" action="{% url 'admin:assist_calendarimport_undo' entry.pk %}" class="assist-undo">{% csrf_token %}{% if changed %}<label class="pb-check"><input type="checkbox" name="changed" required><span>Seither geändert: {{ changed|join:"; " }}. Diese Änderungen gehen verloren.</span></label>{% endif %}<button class="pb-button">Import rückgängig machen</button></form>{% endif %}
+{% if is_open %}<form id="apply" method="post" action="{% url 'admin:assist_calendarimport_apply' entry.pk %}">{% csrf_token %}</form>{% endif %}
+{% if look %}<section class="assist-group" aria-labelledby="look"><h2 id="look">Hier bitte genau hinsehen</h2><p class="pb-quiet">Nicht angekreuzt. Kreuzen Sie an, was stimmt.</p><ul class="assist-cards">{% for card in look %}{% include "assist/_card.html" %}{% endfor %}</ul></section>{% endif %}
+{% if rest.days or rest.rhythms or rest.types or rest.absent %}<section class="assist-group assist-rest" aria-labelledby="rest"><h2 id="rest">Was in keinem Eintrag vorkommt</h2>
+{% if rest.absent %}<p><strong>Ohne Eintrag:</strong> {{ rest.absent|join:", " }}. Fehlt etwas, fügen Sie es unten an.</p>{% endif %}
+{% if rest.types %}<p><strong>Bleibt, wie es ist:</strong> {{ rest.types|join:"; " }}.</p>{% endif %}
+{% if rest.days %}<h3>Daten im Dokument</h3><ul>{% for item in rest.days %}<li><strong>{{ item.days }}</strong><q>{{ item.line.text }}</q> <span class="pb-quiet">Seite {{ item.line.page }}</span></li>{% endfor %}</ul>{% endif %}
+{% if rest.rhythms %}<h3>Zeilen mit einem Wochentag</h3><ul>{% for line in rest.rhythms %}<li><q>{{ line.text }}</q> <span class="pb-quiet">Seite {{ line.page }}</span></li>{% endfor %}</ul>{% endif %}</section>{% endif %}
+{% if quiet %}<section class="assist-group" aria-labelledby="quiet"><h2 id="quiet">Ohne Auffälligkeit</h2><p class="pb-quiet">Angekreuzt. Vergleichen Sie trotzdem kurz mit dem Kalender.</p><ul class="assist-cards">{% for card in quiet %}{% include "assist/_card.html" %}{% endfor %}</ul></section>{% endif %}
+{% if applied %}<section class="assist-group" aria-labelledby="done"><h2 id="done">Übernommen</h2><p><a href="{% url 'waste' %}">Auf der Website ansehen</a></p><ul class="assist-cards">{% for card in applied %}{% include "assist/_card.html" %}{% endfor %}</ul></section>{% endif %}
+{% if is_open %}<div class="assist-bar">{% if look or quiet %}<button class="pb-button pb-primary" form="apply">Angekreuzte übernehmen</button>{% endif %}<a class="pb-button" href="{% url 'admin:assist_calendarimport_add_group' entry.pk %}">Eintrag hinzufügen</a></div>{% endif %}
+{% endblock %}

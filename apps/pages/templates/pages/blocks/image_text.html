@@ -1,0 +1,1 @@
+{% load pages %}<div class="duo{% if data.side == 'right' %} flip{% endif %}">{% if data.image %}<figure>{% picture data.image "(min-width: 56rem) 23rem, (min-width: 40rem) 45vw, 92vw" %}</figure>{% endif %}<div class="prose">{{ data.body }}</div></div>

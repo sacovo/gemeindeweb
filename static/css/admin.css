@@ -173,3 +173,273 @@ trix-editor {
     justify-content: flex-start;
   }
 }
+
+/* Form entries */
+.entry {
+  margin-bottom: 1.5rem;
+  max-width: 56rem;
+}
+
+.entry-meta {
+  margin-bottom: 1rem;
+}
+
+.entry-answers {
+  border: 1px solid var(--color-base-200);
+  border-radius: 0.375rem;
+}
+
+.dark .entry-answers {
+  border-color: var(--color-base-700);
+}
+
+.entry-answers > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.625rem 1rem;
+}
+
+.entry-answers > div + div {
+  border-top: 1px solid var(--color-base-200);
+}
+
+.dark .entry-answers > div + div {
+  border-color: var(--color-base-700);
+}
+
+.entry-answers dd {
+  color: var(--color-base-900);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dark .entry-answers dd {
+  color: var(--color-base-100);
+}
+
+.entry-answers a {
+  text-decoration: underline;
+}
+
+.entry-log {
+  margin-top: 1rem;
+}
+
+.entry-log summary {
+  cursor: pointer;
+}
+
+/* Form editor: move a field without a mouse */
+.field-move {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-inline: auto 0.25rem;
+}
+
+.field-move button {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.field-move button:hover,
+.field-move button:focus-visible {
+  background-color: var(--color-base-100);
+}
+
+.dark .field-move button:hover,
+.dark .field-move button:focus-visible {
+  background-color: var(--color-base-800);
+}
+
+@media (max-width: 640px) {
+  .entry-answers > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* "Nein" to personal data, but the text looks like it (apps/pii) */
+.pii-warning {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #fdba74;
+  border-radius: 0.375rem;
+  background-color: #fff7ed;
+  color: #431407;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.pii-warning--officials {
+  border-color: #bfdbfe;
+  background-color: #eff6ff;
+  color: #1e3a8a;
+}
+.dark .pii-warning {
+  border-color: rgba(249, 115, 22, 0.45);
+  background-color: rgba(249, 115, 22, 0.16);
+  color: #ffedd5;
+}
+.dark .pii-warning--officials {
+  border-color: rgba(59, 130, 246, 0.35);
+  background-color: rgba(59, 130, 246, 0.12);
+  color: #dbeafe;
+}
+section.pii-warning h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.pii-warning h3 {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+.pii-warning ul {
+  max-height: 16rem;
+  margin-top: 0.25rem;
+  overflow-y: auto;
+}
+.pii-warning li {
+  padding-block: 0.125rem;
+  overflow-wrap: anywhere;
+}
+.pii-warning mark {
+  padding: 0 0.15em;
+  border-radius: 0.15em;
+  background-color: #fde047;
+  color: #1c1917;
+}
+.pii-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+.pii-buttons button {
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--color-base-400);
+  border-radius: 0.375rem;
+  background-color: #fff;
+  color: var(--color-base-900);
+  font-weight: 500;
+  cursor: pointer;
+}
+.dark .pii-buttons button {
+  background-color: var(--color-base-900);
+  color: var(--color-base-100);
+}
+.pii-buttons button:hover {
+  border-color: currentColor;
+}
+.pii-warning a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.pii-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pii-confirm input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.125rem;
+}
+.pii-missing {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+.dark .pii-missing {
+  color: #fca5a5;
+}
+.pii-change {
+  margin: 0.5rem 0 0 1.625rem;
+}
+/* The buttons of the dialog stay in sight however much there is to look at */
+#dialog-form:has(.pii-warning) {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+/* Building dossiers */
+.entry-title {
+  margin: 1.5rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.entry-title a,
+.entry-actions a {
+  text-decoration: underline;
+}
+
+.entry-actions {
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.entry-sum {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+/* Pages with a task of their own: school year, reservations (apps/school, apps/rooms) */
+.desk { max-width: 72rem; }
+.desk > * + *, .desk-form > * + * { margin-top: 1rem; }
+.desk a:not([class]) { text-decoration: underline; text-underline-offset: 0.15em; }
+.desk ul { padding-left: 1.25rem; list-style: disc; }
+.desk .errorlist { padding: 0; list-style: none; color: #b91c1c; font-weight: 600; }
+.dark .desk .errorlist { color: #fca5a5; }
+.desk-help { color: var(--color-base-600); font-size: 0.875rem; }
+.dark .desk-help { color: var(--color-base-300); }
+.desk-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; align-items: start; }
+.desk-row label, .desk-field > label, .desk-row legend, .desk-field legend { display: block; margin-bottom: 0.25rem; font-weight: 600; }
+.desk-row :is(input:not([type=checkbox], [type=radio]), select, textarea), .desk-field textarea { width: 100%; }
+.desk .desk-check { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0; font-weight: 400; }
+.desk-check { min-height: 1.75rem; }
+.desk-check input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; }
+.desk-buttons { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.desk-scroll { overflow-x: auto; }
+.desk-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.desk-table :is(th, td) { padding: 0.375rem 0.625rem 0.375rem 0; border-bottom: 1px solid var(--color-base-200); text-align: left; vertical-align: top; }
+.dark .desk-table :is(th, td) { border-color: var(--color-base-700); }
+.desk-table th { font-weight: 600; }
+.desk-table input[name$="-name"] { min-width: 14rem; }
+.desk-review { padding: 1rem 1.25rem; border: 1px solid #fdba74; border-radius: 0.375rem; background-color: #fff7ed; color: #431407; }
+.dark .desk-review { border-color: rgba(249, 115, 22, 0.45); background-color: rgba(249, 115, 22, 0.16); color: #ffedd5; }
+.desk-review > * + * { margin-top: 0.75rem; }
+.desk-review h2 { font-size: 1.0625rem; font-weight: 600; }
+.desk-review h3 { font-weight: 600; }
+.desk-effect { padding-left: 0.75rem; border-left: 3px solid currentColor; }
+.desk-effect--conflict { border-left-color: #dc2626; }
+.desk-review ul { max-height: 20rem; overflow-y: auto; }
+.desk--wide { max-width: none; }
+.desk-box { padding: 1rem 1.25rem; border: 1px solid var(--color-base-200); border-radius: 0.375rem; }
+.dark .desk-box { border-color: var(--color-base-700); }
+.desk-box > legend { padding-inline: 0.375rem; font-weight: 600; }
+.desk-box > * + * { margin-top: 1rem; }
+.desk-box .entry-title:first-child, .desk-box .entry-title { margin-top: 0; }
+.desk-days { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.desk ul.desk-dates { padding: 0; list-style: none; }
+.desk-dates li { padding-block: 0.375rem; border-top: 1px solid var(--color-base-200); }
+.dark .desk-dates li { border-color: var(--color-base-700); }
+.desk summary { min-height: 1.5rem; cursor: pointer; font-weight: 600; }
+.desk-plan-tools { align-items: center; justify-content: space-between; }
+.desk-plan { table-layout: fixed; min-width: 64rem; }
+.desk-plan th:first-child { width: 9rem; }
+.desk-plan .today { text-decoration: underline; }
+.desk-plan p { margin-bottom: 0.25rem; padding: 0.25rem 0.375rem; border-left: 3px solid var(--accent-base, #1d5c4a); overflow-wrap: anywhere; }
+.desk-plan .plan-asked { border-left-style: dashed; border-left-color: #c2410c; }
+.desk-plan .plan-blocked, .desk-plan .plan-closed { border-left-color: var(--color-base-400); color: var(--color-base-600); }
+.dark .desk-plan .plan-blocked, .dark .desk-plan .plan-closed { color: var(--color-base-300); }
+.desk-plan .plan-cancelled { border-left-color: #dc2626; text-decoration: line-through; }
+.desk-plan .plan-add { display: inline-block; min-width: 1.5rem; min-height: 1.5rem; padding-inline: 0.375rem; text-decoration: none; }
+@media print { .desk-plan-tools, .plan-add { display: none !important; } }

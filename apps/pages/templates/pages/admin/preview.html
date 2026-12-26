@@ -1,0 +1,8 @@
+{% extends "pages/admin/base.html" %}
+{% block step %}<div class="pb-preview" data-preview>
+<div class="pb-preview-bar"><fieldset class="pb-switch"><legend class="vh-admin">Breite der Vorschau</legend><label><input type="radio" name="breite" value="390" checked><span class="material-symbols-outlined" aria-hidden="true">smartphone</span>Handy</label><label><input type="radio" name="breite" value="1280"><span class="material-symbols-outlined" aria-hidden="true">computer</span>Computer</label></fieldset>
+<p class="pb-quiet">{% if version %}{{ version }} vom {{ version.created_at|date:"j. F Y" }}{% else %}So sieht der gespeicherte Entwurf auf der Website aus.{% endif %}</p>
+{% if may_publish %}<a class="pb-button pb-primary" href="{% url 'admin:pages_page_publish' page.pk %}">Veröffentlichen …</a>{% endif %}</div>
+<div class="pb-frame"><iframe src="{{ frame_url }}" title="Vorschau von {{ page }}" width="390" height="844"></iframe></div>
+{% if share_url %}<section class="pb-share"><h2>Entwurf jemandem zeigen</h2><p>Wer diesen Link hat, sieht den neusten Entwurf ohne Anmeldung, bis {{ share_until|date:"j. F Y, H.i" }} Uhr.</p>
+<div><input type="text" readonly value="{{ share_url }}" aria-label="Link zum Entwurf" data-share><button type="button" class="pb-button" data-copy>Link kopieren</button><span role="status" data-copied></span></div></section>{% endif %}</div>{% endblock %}

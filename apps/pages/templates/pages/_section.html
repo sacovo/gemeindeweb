@@ -1,0 +1,2 @@
+{% if rows %}<section aria-labelledby="seiten"><h2 id="seiten">Gut zu wissen</h2>
+<ul class="topics">{% for row in rows %}<li><a href="{{ row.url }}">{{ row.name }}</a>{% if row.summary %}<p>{{ row.summary }}</p>{% endif %}</li>{% endfor %}</ul></section>{% endif %}

@@ -1,0 +1,124 @@
+{
+ "type": "FeatureCollection",
+ "numberMatched": 3,
+ "name": "gefahrengebiet_wasser",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "datenherr": "XX",
+    "kommentar": "",
+    "hauptprozess": "Wasser",
+    "gefahrenstufe": "erheblich",
+    "teilprozesse_vollstaendig": "vollstaendig",
+    "prozessquellen_vollstaendig": "vollstaendig",
+    "kanton": "XX"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       1999800,
+       999910
+      ],
+      [
+       2000300,
+       999910
+      ],
+      [
+       2000300,
+       999934
+      ],
+      [
+       1999800,
+       999938
+      ],
+      [
+       1999800,
+       999910
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "datenherr": "XX",
+    "kommentar": "",
+    "hauptprozess": "Wasser",
+    "gefahrenstufe": "mittel",
+    "teilprozesse_vollstaendig": "vollstaendig",
+    "prozessquellen_vollstaendig": "vollstaendig",
+    "kanton": "XX"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       1999800,
+       999938
+      ],
+      [
+       2000300,
+       999934
+      ],
+      [
+       2000300,
+       999948
+      ],
+      [
+       1999800,
+       999950
+      ],
+      [
+       1999800,
+       999938
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "datenherr": "XX",
+    "kommentar": "",
+    "hauptprozess": "Wasser",
+    "gefahrenstufe": "gering",
+    "teilprozesse_vollstaendig": "vollstaendig",
+    "prozessquellen_vollstaendig": "vollstaendig",
+    "kanton": "XX"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       1999800,
+       999950
+      ],
+      [
+       2000300,
+       999948
+      ],
+      [
+       2000300,
+       999970
+      ],
+      [
+       1999800,
+       999974
+      ],
+      [
+       1999800,
+       999950
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

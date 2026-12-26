@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}{% if dossier.is_application %}Ihr Baugesuch{% else %}Ihre Voranfrage{% endif %} {{ dossier }}{% endblock %}
+{% block crumbs %}{% include "permits/_crumbs.html" %}{% endblock %}
+{% block h1 %}{% if dossier.is_application %}Ihr Baugesuch{% else %}Ihre Voranfrage{% endif %}{% endblock %}
+{% block band %}<p class="lead">Entwurf {{ dossier }}. Die Gemeinde sieht ihn erst, wenn Sie ihn senden.</p>
+<div class="action"><a class="button" href="{% url 'permit_step' dossier.token first_step %}">{% if found.done %}Weitermachen{% else %}Ausfüllen{% endif %}</a></div>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% include "permits/_demo.html" %}
+<section class="first" aria-labelledby="link"><h2 id="link">Ihr Link</h2>
+<p>Mit diesem Link machen Sie später weiter.{% if not demo %} Wir haben ihn Ihnen auch per E-Mail geschickt.{% endif %}</p>
+<p class="field secret-link"><label class="vh" for="adresse">Ihr Link</label><input type="text" id="adresse" value="{{ link }}" readonly></p>
+<p><strong>Wer den Link hat, kann alles lesen und ändern.</strong> Geben Sie ihn nur weiter, wenn Sie das wollen, zum Beispiel ans Architekturbüro.</p>
+<form method="post" action="{% url 'permit_renew' dossier.token %}"><button class="button quiet">Neuen Link machen</button> <p class="hint">Der alte Link funktioniert dann nicht mehr.</p></form></section>
+<section aria-labelledby="schritte"><h2 id="schritte">Schritte</h2>
+<ol class="list">{% for step, title in steps %}<li><a href="{% url 'permit_step' dossier.token step %}">{{ title }}</a>{% if title in found.done %} <span class="meta">ausgefüllt</span>{% endif %}</li>{% endfor %}</ol></section>
+<section aria-labelledby="loeschen"><h2 id="loeschen">Löschen</h2>
+<p>{% if demo %}Der Entwurf verschwindet nach einer Stunde.{% else %}Am {{ dossier.delete_on|date:"j. F Y" }} löschen wir den Entwurf, wenn Sie vorher nichts mehr speichern. Wir erinnern Sie eine Woche vorher.{% endif %}</p>
+<p><a href="{% url 'permit_discard' dossier.token %}">Entwurf jetzt löschen</a></p></section></div>
+{% include "_contact.html" %}</div>{% endblock %}

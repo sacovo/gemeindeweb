@@ -23,7 +23,7 @@
 <button class="menu-button" type="button" data-menu aria-expanded="false" aria-controls="hauptmenue">Menü</button>
 <nav class="nav" id="hauptmenue" aria-label="Hauptmenü"><ul>
 <li><a href="{% url 'services' %}" {% section '/dienstleistungen/' %}>Dienstleistungen</a></li>
-<li><a href="{% url 'living' %}" {% section '/leben/' '/entsorgung/' '/veranstaltungen/' %}>Leben in {{ site.name }}</a></li>
+<li><a href="{% url 'living' %}" {% section '/leben/' '/entsorgung/' '/veranstaltungen/' '/schulferien/' %}>Leben in {{ site.name }}</a></li>
 <li><a href="{% url 'politics' %}" {% section '/politik/' %}>Politik</a></li>
 <li><a href="{% url 'notices' %}" {% section '/mitteilungen/' %}>Amtliches</a></li>
 <li><a href="{% url 'articles' %}" {% section '/aktuelles/' %}>Aktuelles</a></li>
@@ -44,5 +44,5 @@
 <p class="opening{% if opening.open %} yes{% endif %}">{{ opening.text }}</p>
 {% regroup hours by get_weekday_display as days %}
 <table><caption class="vh">Öffnungszeiten</caption>{% for day in days %}<tr><th scope="row">{{ day.grouper }}</th><td>{% for h in day.list %}{{ h.opens|time:"H.i" }}–{{ h.closes|time:"H.i" }}{% if not forloop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}</table></section>
-</div><div class="wrap"><ul class="legal"><li><a href="{% url 'accessibility' %}">Barrierefreiheit</a></li><li><a href="{% url 'privacy' %}">Datenschutz</a></li>{% if site.is_prototype %}<li><a href="{% url 'about' %}">Über {% if site.original_url %}den Prototyp{% else %}diese Demo{% endif %}</a></li>{% endif %}<li><a href="{{ source_url }}">Quellcode</a></li></ul></div></footer>
+</div><div class="wrap"><ul class="legal"><li><a href="{% url 'accessibility' %}">Barrierefreiheit</a></li><li><a href="{% url 'privacy' %}">Datenschutz</a></li>{% if "assistants" in modules %}<li><a href="{% url 'mcp_info' %}">Zugang für KI-Assistenten</a></li>{% endif %}{% if site.is_prototype %}<li><a href="{% url 'about' %}">Über {% if site.original_url %}den Prototyp{% else %}diese Demo{% endif %}</a></li>{% endif %}<li><a href="{{ source_url }}">Quellcode</a></li></ul></div></footer>
 </body></html>

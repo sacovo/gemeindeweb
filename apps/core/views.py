@@ -3,10 +3,12 @@ from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
 
+from apps.core.modules import is_enabled
 from apps.news.models import Article, Event
 from apps.notices.models import Notice
 from apps.politics.models import Session
 from apps.services.models import Service, Topic
+from apps.votes.queries import home_vote_day, proposals_for_day, upcoming_vote_days
 from apps.waste.models import CollectionDate
 from apps.waste.views import current_zone
 
@@ -35,8 +37,19 @@ def agenda(zone, limit=7):
     """What is coming up, across all departments, in one list."""
     collection = next_collection(zone)
     deadlines = Notice.objects.public().filter(deadline__gte=timezone.localdate()).order_by("deadline")[:3]
+    next_vote = (
+        {
+            "date": d.date,
+            "kind": "Abstimmung",
+            "title": "Abstimmungstag",
+            "meta": d.description,
+            "url": reverse("votes"),
+        }
+        for d in (upcoming_vote_days()[:1] if is_enabled("votes") else [])
+    )
     items = [
         *([collection] if collection else []),
+        *next_vote,
         *(
             {**n.agenda_row, "kind": "Frist", "meta": f"{n.get_kind_display()}, {n.time_left.replace('Noch', 'noch')}"}
             for n in deadlines
@@ -49,6 +62,8 @@ def agenda(zone, limit=7):
 
 def home(request):
     zone = current_zone(request)
+    vote_day = home_vote_day()
+    vote_proposals = proposals_for_day(vote_day)[:4] if vote_day else []
     return render(
         request,
         "home.html",
@@ -59,6 +74,8 @@ def home(request):
             "zone": zone,
             "topics": Topic.objects.in_use(),
             "articles": Article.objects.published()[:4],
+            "recent_vote_day": vote_day,
+            "recent_vote_proposals": vote_proposals,
         },
     )
 

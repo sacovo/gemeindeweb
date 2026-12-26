@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{% if reference %}Gesendet: {% endif %}{{ form }}{% endblock %}
+{% block h1 %}{% if reference %}Ihre Angaben sind angekommen{% else %}So sähe die Bestätigung aus{% endif %}{% endblock %}
+{% block band %}{% if reference %}<p class="lead">Referenznummer</p><p class="reference">{{ reference }}</p>
+{% else %}<p class="lead"><strong>Es wurde nichts gespeichert und nichts verschickt.</strong> {% if demo %}Das ist eine Demo.{% else %}Das Formular ist noch ein Entwurf.{% endif %}</p>{% endif %}{% endblock %}
+{% block content %}<div class="with-aside"><div class="body"><section><h2>So geht es weiter</h2>
+<ol class="steps">{% if reference %}<li><h3>Notieren Sie die Referenznummer</h3><p>Damit finden wir Ihre Angaben, wenn Sie Fragen haben.{% if mail %} Sie erhalten sie auch per E-Mail.{% endif %}</p></li>{% endif %}
+<li><h3>Wir sind an der Reihe</h3><p>{{ form.confirmation|linebreaksbr }}</p></li>
+{% if submission %}<li><h3>Wir löschen Ihre Angaben</h3><p>Am {{ submission.delete_on|date:"j. F Y" }}, automatisch.</p></li>{% endif %}</ol></section>
+<ul class="more"><li><a href="{% url 'home' %}">Zur Startseite</a></li><li><a href="{% url 'services' %}">Alle Dienstleistungen</a></li></ul></div>
+{% include "_contact.html" with department=form.department %}</div>{% endblock %}

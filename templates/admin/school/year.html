@@ -1,0 +1,24 @@
+{% extends "admin/base_site.html" %}{% load unfold %}
+{% block content %}<div id="content-main" class="desk">
+{% if errors %}<div class="admin-status-strip admin-status-strip--danger" role="alert"><div><strong>Noch nicht gespeichert.</strong><ul>{% for text in errors %}<li>{{ text }}</li>{% endfor %}</ul></div></div>{% endif %}
+{% if invalid %}<div class="admin-status-strip admin-status-strip--danger" role="alert"><strong>Noch nicht gespeichert. Bitte die markierten Felder prüfen.</strong></div>{% endif %}
+<form method="post" class="desk-form" novalidate>{% csrf_token %}
+{% if seal %}{# Seen by the clerk, and only then saved #}
+<section class="desk-review" role="alert" tabindex="-1" autofocus><h2>{% if deleting %}Schuljahr {{ original.label }} wirklich löschen?{% else %}Noch nicht gespeichert. Bitte prüfen Sie zuerst:{% endif %}</h2>
+{% if warnings or names_only %}<ul>{% for text in warnings %}<li>{{ text }}</li>{% endfor %}{% for name in names_only %}<li>«{{ name }}» hat kein Datum und wird nicht gespeichert.</li>{% endfor %}</ul>{% endif %}
+{% if effects %}<h3>Folgen für die Raumreservationen</h3>{% for e in effects %}<div class="desk-effect{% if e.is_conflict %} desk-effect--conflict{% endif %}"><p><strong>{% if e.url %}<a href="{{ e.url }}" target="_blank">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</strong></p><ul>{% for line in e.lines %}<li>{{ line }}</li>{% endfor %}</ul></div>{% endfor %}
+<label class="desk-check"><input type="checkbox" name="informieren" value="1"{% if inform %} checked{% endif %}> Betroffene per E-Mail informieren, soweit eine Adresse erfasst ist</label>{% endif %}
+<input type="hidden" name="gesehen" value="{{ seal }}">
+<p>{% if deleting %}{% component "unfold/components/button.html" with submit=1 name="schritt" value="loeschen" variant="danger" %}Ja, löschen{% endcomponent %}{% else %}{% component "unfold/components/button.html" with submit=1 name="schritt" value="speichern" %}So speichern{% endcomponent %}{% endif %} oder unten ändern und nochmals speichern.</p></section>{% endif %}
+{% if calendars|length > 1 %}<p class="desk-switch">Kalender: {% for c in calendars %}{% if c == calendar %}<strong>{{ c }}</strong>{% else %}<a class="underline" href="?kalender={{ c.pk }}">{{ c }}</a>{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+<input type="hidden" name="kalender" value="{{ calendar.pk }}">
+<fieldset class="desk-row"{% if not may_change %} disabled{% endif %}><div>{{ form.starts_on.label_tag }}{{ form.starts_on }}{{ form.starts_on.errors }}</div><div>{{ form.ends_on.label_tag }}{{ form.ends_on }}{{ form.ends_on.errors }}</div></fieldset>
+<h2 class="entry-title">Ferien, Feiertage und schulfreie Tage</h2>
+<p class="desk-help">{% if is_new and has_last_year %}Die Namen stammen vom letzten Schuljahr, dessen Daten stehen daneben. Tragen Sie die neuen Daten ein. Bei den Feiertagen sind sie berechnet. {% elif is_new %}Tragen Sie die Daten ein. {% endif %}Zeilen ohne Datum werden nicht gespeichert. Bei einem einzelnen Tag genügt der erste Tag.</p>
+{{ formset.management_form }}{{ formset.non_form_errors }}
+<fieldset class="desk-scroll"{% if not may_change %} disabled{% endif %}><table class="desk-table"><thead><tr><th scope="col">Art</th><th scope="col">Name</th><th scope="col">Erster freier Tag</th><th scope="col">Letzter freier Tag</th><th scope="col">Tageszeit</th><th scope="col">Hinweis für Eltern</th>{% if is_new %}<th scope="col">Letztes Jahr</th>{% else %}<th scope="col">Löschen</th>{% endif %}</tr></thead>
+<tbody>{% for row in formset %}<tr>{% for field in row.visible_fields %}{% if field.name != "DELETE" %}<td>{{ field }}{{ field.errors }}</td>{% endif %}{% endfor %}{% if is_new %}<td class="desk-help">{{ row.last_year }}</td>{% else %}<td>{% if row.instance.pk %}{{ row.DELETE }}{% endif %}</td>{% endif %}{% for field in row.hidden_fields %}{{ field }}{% endfor %}</tr>{% endfor %}</tbody></table></fieldset>
+{% if may_change %}<p class="desk-buttons">{% component "unfold/components/button.html" with submit=1 name="schritt" value="speichern" %}Speichern{% endcomponent %}
+{% component "unfold/components/button.html" with submit=1 name="schritt" value="zeilen" variant="default" %}Weitere Zeilen{% endcomponent %}
+{% if may_delete %}{% component "unfold/components/button.html" with submit=1 name="schritt" value="loeschen" variant="default" %}Schuljahr löschen{% endcomponent %}{% endif %}</p>{% endif %}
+</form></div>{% endblock %}

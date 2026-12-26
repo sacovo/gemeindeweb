@@ -1,0 +1,5 @@
+{% extends "admin/base_site.html" %}{% load unfold %}
+{% block extrahead %}{{ block.super }}{{ media }}{% endblock %}
+{% block content_title %}{{ title }}{% endblock %}{% block content_subtitle %}{{ page }}{% endblock %}
+{% block content %}<div class="pb-step"><p class="pb-back"><a href="{{ back_url }}"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Zurück zu «{{ page }}»</a></p>
+{% block step %}{% endblock %}</div>{% endblock %}

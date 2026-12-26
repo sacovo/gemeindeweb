@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load static %}{% block title %}{% if problems or entry.errors %}Fehler: {% endif %}{{ form }}{% endblock %}{% block description %}{{ form.intro }}{% endblock %}
+{% block head %}<script src="{% static 'js/forms.js' %}" defer></script>{% endblock %}
+{% block crumbs %}{% include "forms/_crumbs.html" %}{% endblock %}
+{% block h1 %}{{ form }}{% endblock %}
+{% block band %}{% if form.intro %}<p class="lead">{{ form.intro }}</p>{% endif %}{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% include "forms/_dry.html" %}
+{% if problems or entry.errors %}<div class="errors" id="fehler" role="alert" tabindex="-1" autofocus><h2>Noch nicht gesendet</h2>
+<ul>{% for text in problems %}<li>{{ text }}</li>{% endfor %}{% for e in entry.errors %}<li><a href="#{{ e.id }}">{{ e.text }}</a></li>{% endfor %}</ul></div>{% endif %}
+<form class="form" method="post" action="{{ form.get_absolute_url }}"{% if entry.has_files %} enctype="multipart/form-data"{% endif %}>
+<input type="hidden" name="seite" value="{{ token }}">
+{% for q in entry.questions %}{% include "forms/_question.html" %}{% endfor %}
+<div class="{% if show_honeypot %}field{% else %}trap{% endif %}"{% if not show_honeypot %} aria-hidden="true"{% endif %}><label for="{{ honeypot }}">Dieses Feld leer lassen</label><input type="text" id="{{ honeypot }}" name="{{ honeypot }}" autocomplete="off"{% if not show_honeypot %} tabindex="-1"{% endif %}></div>
+<p class="privacy">{{ form.privacy }} {% if not demo %}Wir löschen sie nach {{ form.keep_days }} Tag{{ form.keep_days|pluralize:"en" }}. {% endif %}<a href="{% url 'privacy' %}">Datenschutz</a></p>
+<button>{% if form.check_step %}Weiter zur Kontrolle{% else %}Absenden{% endif %}</button>
+</form></div>
+{% include "_contact.html" with department=form.department %}</div>{% endblock %}

@@ -1,0 +1,4 @@
+<div class="mb-4 rounded-default border border-base-200 p-4 dark:border-base-800">
+{% if dataset %}<p>3D-Daten der Gemeinde <strong>{{ dataset.name }}</strong> vom {{ dataset.version }}. Einmal im Jahr sollten sie neu aufbereitet werden. Solange hier keine Orte erfasst sind, zeigt die Website {{ dataset.places|length }} mitgelieferte.</p>
+{% else %}<p>Es sind noch keine 3D-Daten installiert. Die Seite erscheint deshalb nicht in der Navigation. Die technische Betreuung findet die Anleitung im README.</p>{% endif %}
+</div>

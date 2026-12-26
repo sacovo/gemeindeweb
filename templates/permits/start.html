@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Baugesuch vorbereiten{% endblock %}{% block description %}Vorhaben anfragen oder das Baugesuch mit allen Unterlagen vorbereiten.{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'services' %}">Dienstleistungen</a>{% if conf.service %} / <a href="{{ conf.service.get_absolute_url }}">{{ conf.service }}</a>{% endif %}</p>{% endblock %}
+{% block h1 %}Was möchten Sie bauen?{% endblock %}
+{% block band %}<p class="lead">Fragen Sie zuerst an{% if conf.offers_application %}, oder bereiten Sie das Baugesuch hier vor{% endif %}. Sie brauchen kein Konto.</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% include "permits/_demo.html" %}
+<section aria-label="Wege"><div class="routes">
+<section><h2>Voranfrage</h2><p>Beschreiben Sie Ihr Vorhaben und fragen Sie, ob es eine Bewilligung braucht. Eine Skizze oder ein Foto genügt.</p>
+<p class="meta">Eine gewöhnliche Nachricht ohne rechtliche Wirkung. Sie ersetzt kein Baugesuch.</p>
+<p><a class="button{% if conf.offers_application %} quiet{% endif %}" href="{% url 'permit_begin' 'voranfrage' %}">Voranfrage stellen</a></p></section>
+{% if conf.offers_application %}<section><h2>Baugesuch</h2><p>Sie füllen alles hier aus und laden die Pläne hoch. Wir zeigen, was noch fehlt. Am Schluss drucken Sie ein PDF aus und lassen es unterschreiben.</p>
+<p class="meta">Gültig wird das Gesuch erst mit den Unterschriften auf Papier.</p>
+<p><a class="button" href="{% url 'permit_begin' 'gesuch' %}">Baugesuch vorbereiten</a></p></section>
+{% elif conf.use_portal and conf.portal_url %}<section><h2>Baugesuch</h2><p>Baugesuche nimmt der Kanton über sein Portal entgegen. Unten sehen Sie, welche Unterlagen Sie dafür bereitlegen können.</p>
+<p><a class="button" href="{{ conf.portal_url }}">Zum Portal des Kantons</a></p></section>{% endif %}</div></section>
+{% if precheck %}<section aria-labelledby="masse"><h2 id="masse">Passen Ihre Masse zur Bauordnung?</h2><p>Geben Sie Höhe, Abstände und Dach ein. Sie sehen Zeile für Zeile, was die Regeln Ihrer Zone dazu sagen. Wir speichern nichts.</p>
+<p><a class="button quiet" href="{% url 'precheck' %}">Masse vergleichen</a></p></section>{% endif %}
+<section aria-labelledby="unterlagen"><h2 id="unterlagen">Diese Unterlagen brauchen Sie</h2>
+{% for kind in kinds %}<details class="kind"><summary><strong>{{ kind }}</strong>{% if kind.examples %} <span class="meta">{{ kind.examples }}</span>{% endif %}</summary>
+{% if not kind.checked_on %}<p class="hint">Vorschlag. Die Bauverwaltung hat diese Liste noch nicht geprüft.</p>{% endif %}
+<ul>{% for r in kind.requirements.all %}<li><strong>{{ r }}</strong>{% if r.needed == "maybe" %} (je nach Vorhaben){% endif %}{% if r.help_text %}: {{ r.help_text }}{% endif %}{% if r.who_helps %} <span class="meta">Hilfe: {{ r.who_helps }}</span>{% endif %}</li>{% endfor %}</ul></details>{% endfor %}
+<p>Die Bauverwaltung kann weitere Unterlagen verlangen.</p></section></div>
+{% include "_contact.html" %}</div>{% endblock %}

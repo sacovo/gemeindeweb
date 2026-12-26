@@ -1,0 +1,49 @@
+{% extends "unfold/layouts/unauthenticated.html" %}
+{% load unfold %}
+
+{% block title %}{{ title }} | {{ site_title }}{% endblock %}
+
+{% block content %}
+    {% include "unfold/helpers/unauthenticated_title.html" with title="Zweiter Faktor einrichten" subtitle=site_title %}
+
+    {% if reset_notice_at %}
+        <div class="accounts-alert accounts-alert--warning mb-6" role="status">
+            Ihr zweiter Faktor wurde am {{ reset_notice_at|date:"d.m.Y, H.i" }} Uhr{% if reset_by %} von {{ reset_by.username }}{% endif %} zurückgesetzt. Bitte richten Sie ihn neu ein.
+        </div>
+    {% else %}
+        <p class="accounts-lead mb-6">Scannen Sie den QR-Code mit einer Authenticator-App und bestätigen Sie mit einem Code.</p>
+    {% endif %}
+
+    {% if form.errors or form.non_field_errors %}
+        <div class="flex flex-col gap-3 mb-6">
+            {% include "unfold/helpers/messages/errornote.html" with errors=form.errors %}
+            {% include "unfold/helpers/messages/error.html" with errors=form.non_field_errors %}
+        </div>
+    {% endif %}
+
+    <div class="accounts-qr-card mb-6">
+        <div class="accounts-qr" aria-label="QR-Code für die Authenticator-App">
+            {{ qr_svg|safe }}
+        </div>
+        <div class="accounts-secret">
+            <span class="accounts-secret-label">Schlüssel als Text</span>
+            <code class="accounts-secret-code">{{ secret_key }}</code>
+        </div>
+    </div>
+
+    <form method="post" action="{% url 'accounts_2fa_setup' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% include "unfold/helpers/field.html" with field=form.code %}
+        <div class="flex flex-col gap-3 mt-6">
+            {% component "unfold/components/button.html" with submit=1 variant="primary" class="w-full" %}
+                Bestätigen und weiter
+            {% endcomponent %}
+        </div>
+    </form>
+
+    <form method="post" action="{% url 'admin:logout' %}" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="accounts-link-btn">Abmelden</button>
+    </form>
+{% endblock %}

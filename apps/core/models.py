@@ -1,8 +1,10 @@
 import nh3
 from django.core.exceptions import ValidationError
-from django.core.validators import RegexValidator
+from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
 from django.utils import timezone
+
+from apps.pages.embeds import default_providers
 
 ALLOWED_TAGS = {
     "p",
@@ -29,15 +31,19 @@ ALLOWED_TAGS = {
 
 
 class HtmlField(models.TextField):
-    """Rich text that is sanitised on every save."""
+    """Rich text, sanitised on every save. Templates show it with the `rich` filter, which is for nothing else."""
 
-    def pre_save(self, instance, add):
-        value = nh3.clean(
-            getattr(instance, self.attname) or "",
+    @staticmethod
+    def sanitise(value):
+        return nh3.clean(
+            value or "",
             tags=ALLOWED_TAGS,
             attributes={"a": {"href"}},
             url_schemes={"http", "https", "mailto", "tel"},
         )
+
+    def pre_save(self, instance, add):
+        value = self.sanitise(getattr(instance, self.attname))
         setattr(instance, self.attname, value)
         return value
 
@@ -81,6 +87,34 @@ class SiteConfig(models.Model):
     )
     is_prototype = models.BooleanField(
         "Prototyp", default=True, help_text="Zeigt einen Hinweis und sperrt Suchmaschinen aus."
+    )
+    modules = models.JSONField("Module", default=list, blank=True)
+    bfs_number = models.PositiveIntegerField(
+        "BFS-Nummer", null=True, blank=True, help_text="Amtliche Gemeindenummer. Module holen damit ihre Daten."
+    )
+    example_place = models.CharField(
+        "Beispielgemeinde",
+        max_length=80,
+        blank=True,
+        help_text="Nur für Demos: Name der echten Gemeinde, zu der die BFS-Nummer gehört. Steht auf jeder Modulseite.",
+    )
+    embed_providers = models.JSONField(
+        "Videos und Karten von anderen Anbietern",
+        default=default_providers,
+        blank=True,
+        help_text="Abgewählt: Schon eingebettete Inhalte zeigen sofort nur noch den Link.",
+    )
+    four_eyes_notices = models.BooleanField(
+        "Vier-Augen-Prinzip",
+        default=False,
+        help_text="Mitteilungen müssen von einer zweiten Person veröffentlicht werden.",
+    )
+
+    upload_answer_days = models.PositiveSmallIntegerField(
+        "Offene Uploads löschen nach (Tage)",
+        default=20,
+        validators=[MinValueValidator(1), MaxValueValidator(90)],
+        help_text="Betrifft Dateien, bei denen noch niemand gesagt hat, ob sie Personendaten enthalten.",
     )
 
     class Meta:
@@ -168,3 +202,20 @@ class LegacyRedirect(models.Model):
 
     def __str__(self):
         return f"{self.old_path} → {self.new_path}"
+
+
+class Erasure(models.Model):
+    """Shows that personal data was deleted on time, without repeating any of it."""
+
+    kind = models.CharField("Art", max_length=80)
+    object_id = models.BigIntegerField("Nummer")
+    due_on = models.DateField("Fällig am")
+    erased_at = models.DateTimeField("Gelöscht am", auto_now_add=True)
+
+    class Meta:
+        ordering = ["-erased_at"]
+        verbose_name = "Löschung"
+        verbose_name_plural = "Löschprotokoll"
+
+    def __str__(self):
+        return f"{self.kind} {self.object_id}"

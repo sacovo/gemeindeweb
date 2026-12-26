@@ -1,6 +1,12 @@
-{% extends "base.html" %}{% load ui %}{% block title %}Politik{% endblock %}
+{% extends "base.html" %}{% load votes_tags %}{% load ui %}{% block title %}Politik{% endblock %}
 {% block h1 %}Politik{% endblock %}
-{% block content %}<div class="cols even"><div><section aria-labelledby="s"><h2 id="s">Nächste Sitzungen</h2>
+{% block content %}{% if "votes" in modules %}<section aria-labelledby="ab"><h2 id="ab">Abstimmungsresultate</h2>
+{% if latest_vote_day %}<p class="meta">Letzter Abstimmungstag: {{ latest_vote_day.date|date:"j. F Y" }}</p>
+<ul class="list">{% for p in latest_vote_proposals %}<li><p class="meta">{{ p.get_level_display }} · {{ p.outcome_label }}</p><a href="{{ p.get_absolute_url }}">{{ p.display_title }}</a>{% vote_origin p as origin %}{% if origin %}<p class="meta">{{ origin }}</p>{% endif %}</li>{% endfor %}</ul>
+{% else %}<p>Zurzeit sind noch keine Abstimmungsresultate erfasst.</p>{% endif %}
+{% if next_vote_day %}<p class="meta">Nächster Abstimmungstag: {{ next_vote_day.date|date:"j. F Y" }}{% if next_vote_day.is_example %} (erfundenes Beispiel){% endif %}</p>{% endif %}
+<p><a href="{% url 'votes' %}">Alle Abstimmungsresultate</a></p></section>{% endif %}
+<div class="cols even"><div><section aria-labelledby="s"><h2 id="s">Nächste Sitzungen</h2>
 {% agenda upcoming empty="Keine Termine erfasst." %}
 <p><a class="button quiet" href="{% url 'politics_calendar' %}">Termine in den Kalender übernehmen</a></p></section>
 <section aria-labelledby="v"><h2 id="v">Vergangene Sitzungen</h2><ul class="list">{% for s in past %}<li><p class="meta">{{ s.local_date|date:"j. F Y" }}</p><a href="{{ s.get_absolute_url }}">{{ s.title }}</a></li>{% empty %}<li>Keine erfasst.</li>{% endfor %}</ul></section></div>

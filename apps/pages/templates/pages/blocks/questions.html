@@ -1,0 +1,1 @@
+{% load pages %}<div class="questions">{% for i in data.items %}<details><summary><span>{{ i.question }}</span></summary><div class="prose">{{ i.answer|plain_text }}</div></details>{% endfor %}</div>

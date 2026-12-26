@@ -1,0 +1,74 @@
+{
+  "settings": {
+    "level": 2,
+    "service": "baugesuch-einreichen",
+    "copies": 2,
+    "display_place": "Bauverwaltung, Dorfstrasse 1"
+  },
+  "examples": [
+    {
+      "level": 2,
+      "kind": "Anbauen oder umbauen",
+      "fields": {
+        "titel": "Wintergarten anbauen",
+        "strasse": "Birkenweg 14",
+        "parzelle": "0815",
+        "name": "Familie Beispiel",
+        "adresse": {"strasse": "Birkenweg 14", "plz": "0000", "ort": "Musterwil"},
+        "email": "beispiel@example.org",
+        "telefon": "+41 00 000 00 90",
+        "eigentum": "Ja, mir allein",
+        "projekt": "Ein Architekturbüro oder jemand anderes",
+        "verfasser": "Büro Muster, Dorfstrasse 9, 0000 Musterwil",
+        "beschrieb": "Unbeheizter Wintergarten auf der Südseite, auf der bestehenden Terrasse.",
+        "material": "Holz und Glas",
+        "flaeche": "14",
+        "hoehe": "2.8",
+        "kosten": "45000"
+      }
+    },
+    {
+      "level": 2,
+      "kind": "Neu bauen",
+      "fields": {
+        "titel": "Zweites Wohnhaus im Garten",
+        "strasse": "Beispielweg 4",
+        "parzelle": "0001",
+        "name": "Mara Beispiel",
+        "adresse": {"strasse": "Beispielweg 4", "plz": "0000", "ort": "Musterwil"},
+        "email": "mara@example.org",
+        "telefon": "+41 00 000 00 91",
+        "eigentum": "Ja, mir allein",
+        "projekt": "Ein Architekturbüro oder jemand anderes",
+        "verfasser": "Büro Muster, Dorfstrasse 9, 0000 Musterwil",
+        "beschrieb": "Kleines Wohnhaus mit zwei Geschossen neben dem bestehenden Haus.",
+        "material": "Holz, naturbelassen",
+        "flaeche": "96",
+        "hoehe": "9.7",
+        "kosten": "780000"
+      },
+      "precheck": {
+        "hoehe": "9.7",
+        "geschosse": "2",
+        "grenzabstand_klein": "3.8",
+        "grenzabstand_gross": "8,2",
+        "laenge": "12",
+        "ueberbauung": "216",
+        "grundstueck": "1'680",
+        "dachform": "Satteldach",
+        "gelaende": "Nein, es ist flach"
+      }
+    },
+    {
+      "level": 1,
+      "fields": {
+        "titel": "Gartenhaus aufstellen",
+        "beschrieb": "Ein Gartenhaus aus Holz für Velos und Werkzeug, 3 auf 2 Meter.",
+        "strasse": "Mühlegasse 3",
+        "frage": "Braucht es dafür eine Bewilligung, und wie weit weg vom Nachbarn muss es stehen?",
+        "name": "Toni Beispiel",
+        "email": "toni@example.org"
+      }
+    }
+  ]
+}

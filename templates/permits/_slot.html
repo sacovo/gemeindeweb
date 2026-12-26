@@ -1,0 +1,13 @@
+<section class="slot" id="unterlage-{{ slot.id|default:'weitere' }}" aria-labelledby="titel-{{ slot.id|default:'weitere' }}">
+<h{{ level|default:2 }} id="titel-{{ slot.id|default:'weitere' }}">{{ slot.name }}{% if slot.requirement.needed == "maybe" %} <span class="optional">(je nach Vorhaben)</span>{% endif %}</h{{ level|default:2 }}>
+{% if slot.requirement.help_text or slot.requirement.who_helps %}<p class="hint">{{ slot.requirement.help_text }}{% if slot.requirement.who_helps %} Hilfe: {{ slot.requirement.who_helps }}.{% endif %}</p>{% endif %}
+{% if problem and problem_slot|default:"" == slot.id %}<p class="error" id="fehler" role="alert" tabindex="-1" autofocus>{{ problem }}</p>{% endif %}
+{% if slot.files %}<ul class="files">{% for f in slot.files %}<li><div><strong>{{ f.name }}</strong> <span class="meta">{{ f.size|filesizeformat }}{% if f.seen %}, {{ f.seen }}{% endif %}</span>
+{% if not f.is_complete %}<p class="error">Nicht ganz angekommen. Wählen Sie dieselbe Datei nochmals, dann geht es dort weiter.</p>{% endif %}
+{% for text in f.hints %}<p class="hint">Hinweis: {{ text }}</p>{% endfor %}</div>
+<form method="post" action="{% url 'permit_file_remove' dossier.token f.pk %}"><button class="button quiet">Entfernen<span class="vh">: {{ f.name }}</span></button></form></li>{% endfor %}</ul>{% endif %}
+<form class="upload" method="post" enctype="multipart/form-data" action="{% url 'permit_upload' dossier.token %}" data-begin="{% url 'permit_upload_begin' dossier.token %}">
+<input type="hidden" name="unterlage" value="{{ slot.id }}">
+<label for="datei-{{ slot.id|default:'weitere' }}">Dateien wählen<span class="vh">: {{ slot.name }}</span></label>
+<input type="file" id="datei-{{ slot.id|default:'weitere' }}" name="datei" accept="{{ accept }}" multiple aria-describedby="grenzen">
+<button>Hochladen<span class="vh">: {{ slot.name }}</span></button></form></section>

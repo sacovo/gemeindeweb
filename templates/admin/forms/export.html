@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+{% load unfold %}
+
+{% block content %}
+    <form method="post" class="flex flex-col gap-4 max-w-2xl">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="{{ action }}">
+        <input type="hidden" name="bestaetigt" value="1">
+        {% for entry in entries %}<input type="hidden" name="_selected_action" value="{{ entry.pk }}">{% endfor %}
+        <p><strong>{{ entries|length }}</strong> {{ entries|length|pluralize:"Eintrag,Einträge" }} aus «{{ form_title }}»</p>
+        <div class="admin-status-strip admin-status-strip--warning">Löschen Sie die Datei und alle Kopien spätestens am {{ due|date:"d.m.Y" }}, dann wird auch der erste Eintrag hier gelöscht.</div>
+        <div class="admin-quick-actions">
+            {% component "unfold/components/button.html" with submit=1 variant="primary" %}CSV herunterladen{% endcomponent %}
+            {% component "unfold/components/button.html" with href="." variant="default" %}Zurück zur Liste{% endcomponent %}
+        </div>
+    </form>
+{% endblock %}

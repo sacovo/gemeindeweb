@@ -1,0 +1,2 @@
+{% load ui %}{% if form.state == "open" %}<a class="button" href="{{ form.get_absolute_url }}">{{ service.button }}</a>{% if service.action_cost %}<p>Kosten: {{ service.action_cost }}</p>{% endif %}
+{% else %}{% firstof form.department.phone service.department.phone site.phone as phone %}<a class="button" href="{{ phone|tel }}">{{ phone }} anrufen</a><p>{{ form.state_text }}</p>{% endif %}

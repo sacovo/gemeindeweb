@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load ui static %}{% block title %}{{ page.title }}{% endblock %}{% block description %}{{ page.summary }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'pages/blocks.css' %}">{% if has_frames %}<script src="{% static 'pages/embed.js' %}" defer></script>{% endif %}{% if in_frame %}<base target="_blank">{% endif %}{% endblock %}
+{% block remark %}{% if shared_until %}<aside class="bar remark" aria-label="Entwurf"><div class="wrap"><p>Entwurf, noch nicht öffentlich. Dieser Link gilt bis {{ shared_until|date:"j. F Y, H.i" }} Uhr.</p></div></aside>{% endif %}{% endblock %}
+{% block crumbs %}{% if section != "ohne" or crumbs %}<p class="crumbs">{% if section == "leben" %}<a href="{% url 'living' %}">Leben in {{ site.name }}</a>{% elif section == "verwaltung" %}<a href="{% url 'departments' %}">Verwaltung</a>{% endif %}{% for c in crumbs %}{% if section != "ohne" or not forloop.first %} / {% endif %}<a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}</p>{% endif %}{% endblock %}
+{% block h1 %}{{ page.title }}{% endblock %}
+{% block band %}{% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}{% endblock %}
+{% block content %}<div class="with-aside"><div class="body blocks">
+{% for block in blocks %}{% with data=block.data level=block.level %}<section class="block-{{ block.key }}"{% if data.title %} aria-labelledby="b-{{ block.id }}"{% endif %}>{% if data.title %}<h2 id="b-{{ block.id }}">{{ data.title }}</h2>{% endif %}
+{% include block.template with first=forloop.first %}</section>
+{% endwith %}{% endfor %}</div>
+{% include "_contact.html" %}
+<div class="after">{% if children %}<section aria-labelledby="mehr"><h2 id="mehr">Mehr dazu</h2>{% include "pages/_rows.html" with rows=children %}</section>{% endif %}
+{% if reviewed_on %}<p class="meta">Geprüft am {{ reviewed_on|date:"j. F Y" }}</p>{% endif %}</div></div>{% endblock %}

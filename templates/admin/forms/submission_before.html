@@ -1,0 +1,23 @@
+<div class="entry">
+    <p class="entry-meta">
+        <strong>{{ entry.definition.title }}</strong> · Referenznummer <strong>{{ entry }}</strong> ·
+        eingegangen am {{ entry.created_at|date:"d.m.Y, H.i" }} Uhr · wird am {{ entry.delete_on|date:"d.m.Y" }} gelöscht
+        {% if not entry.notified_at %}· Meldung per E-Mail noch nicht verschickt{% endif %}
+    </p>
+    {% if entry_rows is None %}
+        <div class="admin-status-strip admin-status-strip--danger">Dieser Eintrag ist nicht lesbar: Der Schlüssel FORMS_KEY passt nicht. Bitte melden Sie das der Technik.</div>
+    {% else %}
+        <dl class="entry-answers">
+            {% for row in entry_rows %}
+                <div>
+                    <dt>{{ row.label }}</dt>
+                    <dd>{% if row.files %}{% for file in row.files %}<a href="{{ file.url }}">{{ file.name }}</a> ({{ file.size }}){% if not forloop.last %}<br>{% endif %}{% endfor %}{% elif row.kind == "email" and "@" in row.text %}<a href="mailto:{{ row.text|urlencode:'@' }}">{{ row.text }}</a>{% else %}{{ row.text|linebreaksbr }}{% endif %}</dd>
+                </div>
+            {% endfor %}
+        </dl>
+    {% endif %}
+    <details class="entry-log">
+        <summary>Wer hat diesen Eintrag geöffnet?</summary>
+        <ul>{% for log in entry_log %}<li>{{ log.at|date:"d.m.Y, H.i" }} Uhr: {{ log.username }}, {{ log.get_action_display }}</li>{% endfor %}</ul>
+    </details>
+</div>

@@ -1,0 +1,1 @@
+{% load pages %}{% if data.tone == "warning" %}<svg class="sign" viewBox="0 0 36 36" role="img" aria-label="Wichtig"><path d="M18 4 34 32H2Z" fill="#ffd84d" stroke="#1c1b19" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 14v8.5M18 26v2" stroke="#1c1b19" stroke-width="3" stroke-linecap="round"/></svg>{% endif %}{% if data.text %}{{ data.text|plain_text }}{% endif %}

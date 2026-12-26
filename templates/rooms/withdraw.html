@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Zurückziehen: {{ wish }}{% endblock %}
+{% block crumbs %}{% include "rooms/_crumbs.html" %}{% endblock %}
+{% block h1 %}{% if wish.is_open %}Anfrage zurückziehen?{% else %}Reservation absagen?{% endif %}{% endblock %}
+{% block band %}<p class="lead">{{ wish.space }}, {{ wish.when_text }}</p>{% endblock %}
+{% block content %}<p>{% if wish.is_open %}Wir bearbeiten sie dann nicht weiter.{% else %}Alle Termine, die noch kommen, werden frei. Wir können sie anderen geben.{% endif %} Das lässt sich nicht rückgängig machen.</p>
+<form method="post"><p class="buttons"><button>{% if wish.is_open %}Ja, zurückziehen{% else %}Ja, absagen{% endif %}</button><a class="button quiet" href="{{ wish.private_path }}">Nein, zurück</a></p></form>{% endblock %}

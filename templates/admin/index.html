@@ -192,6 +192,45 @@
                             {% endcomponent %}
                         {% endif %}
 
+                        {% if dashboard_reminders %}
+                            {% component "unfold/components/card.html" with title="Zu erledigen" %}
+                                <ul class="divide-y divide-base-200 dark:divide-base-800 border-t border-base-200 dark:border-base-800">
+                                    {% for item in dashboard_reminders %}
+                                        <li class="admin-list-row flex items-center justify-between gap-3">
+                                            <a href="{{ item.url }}" class="font-medium text-important hover:underline">{{ item.title }}</a>
+                                            <span class="text-xs text-subtle shrink-0">{{ item.text }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endcomponent %}
+                        {% endif %}
+
+                        {% if dashboard_personal_data %}
+                            {% component "unfold/components/card.html" with title="Personendaten" %}
+                                <div class="flex flex-col gap-3">
+                                    {% if dashboard_personal_data.due %}
+                                        <h3 class="font-semibold text-sm text-important">Wird bald gelöscht</h3>
+                                        <ul class="divide-y divide-base-200 dark:divide-base-800 border-t border-base-200 dark:border-base-800">
+                                            {% for item in dashboard_personal_data.due %}
+                                                <li class="admin-list-row flex items-center justify-between gap-3">
+                                                    <a href="{{ item.url }}" class="font-medium text-important hover:underline truncate">{{ item.title }}</a>
+                                                    <span class="text-xs text-subtle tabular-nums shrink-0">am {{ item.date|date:"d.m.Y" }}</span>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% endif %}
+                                    {% if dashboard_personal_data.hints %}
+                                        <p class="flex flex-wrap items-center justify-between gap-2"><span class="text-important"><strong class="tabular-nums">{{ dashboard_personal_data.hints }}</strong> {{ dashboard_personal_data.hints|pluralize:"Inhalt enthält,Inhalte enthalten" }} wahrscheinlich Personendaten ohne Löschdatum.</span>
+                                            <a href="{% url 'admin:pii_hint_changelist' %}" class="text-xs underline underline-offset-2 text-subtle hover:text-important">Liste öffnen</a></p>
+                                    {% endif %}
+                                    {% for item in dashboard_personal_data.unanswered %}
+                                        <p class="flex flex-wrap items-center justify-between gap-2"><span class="text-important"><strong class="tabular-nums">{{ item.count }}</strong> {{ item.label }}: Frage nach Personendaten offen.</span>
+                                            <a href="{{ item.url }}" class="text-xs underline underline-offset-2 text-subtle hover:text-important">Liste öffnen</a></p>
+                                    {% endfor %}
+                                </div>
+                            {% endcomponent %}
+                        {% endif %}
+
                         {% if dashboard_services %}
                             {% component "unfold/components/card.html" with title="Dienstleistungen" %}
                                 <div class="flex flex-col gap-3">

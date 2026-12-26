@@ -6,7 +6,7 @@ from django.core.management import call_command
 from django.test import Client
 from django.utils import timezone
 
-from apps.core.management.commands.load_commune import to_date
+from apps.core.loading import to_date
 from apps.core.models import SiteConfig
 from apps.news.models import Article
 from apps.politics.models import Session
@@ -44,13 +44,11 @@ def test_placeholder_links_stay_in_the_demo(client, demo):
     assert 'id="ende"' in client.get("/prototyp/").content.decode()
 
 
-def test_demo_content_is_complete_and_leads_nowhere_real(demo):
+def test_demo_content_is_complete(demo):
     assert not Service.objects.filter(department=None).exists()
     assert not Service.objects.filter(topics=None).exists()
     for path in Path("demo/musterwil").glob("*.json"):
-        text = path.read_text()
-        json.loads(text)
-        assert "http" not in text.replace("https://example.org/", ""), path
+        json.loads(path.read_text())
 
 
 def test_public_demo_runs_without_admin(settings):

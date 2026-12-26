@@ -1,0 +1,16 @@
+{% with kind=block.kind uid=block.uid %}<li class="pb-block{% if block.has_errors %} has-error{% endif %}" data-block data-type="{{ kind.key }}" data-uid="{{ uid }}"{% if open or block.has_errors %} data-open{% endif %}>
+<input type="hidden" name="blocks" value="{{ uid }}:{{ kind.key }}">
+<div class="pb-head">
+<span class="pb-grip material-symbols-outlined" aria-hidden="true" title="Ziehen">drag_indicator</span>
+<button type="button" class="pb-toggle" data-do="toggle" aria-expanded="{% if open or block.has_errors %}true{% else %}false{% endif %}" aria-controls="b-{{ uid }}-body"><span class="material-symbols-outlined pb-icon" aria-hidden="true">{{ kind.icon }}</span><span class="pb-name">{{ kind.label }}</span><span class="pb-excerpt" data-excerpt>{{ block.excerpt }}</span><span class="material-symbols-outlined pb-chevron" aria-hidden="true">expand_more</span></button>
+<div class="pb-tools">
+<button type="button" data-do="up" title="Nach oben" aria-label="{{ kind.label }} nach oben"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+<button type="button" data-do="down" title="Nach unten" aria-label="{{ kind.label }} nach unten"><span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></button>
+<button type="button" data-do="duplicate" title="Kopieren" aria-label="{{ kind.label }} kopieren"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+<button type="button" data-do="remove" title="Löschen" aria-label="{{ kind.label }} löschen"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button></div></div>
+<div class="pb-body" id="b-{{ uid }}-body"{% if not open and not block.has_errors %} hidden{% endif %}>
+{% include "pages/editor/fields.html" with form=block.form %}
+{% if kind.item_form %}<ol class="pb-items" data-items x-data x-sort x-sort:config="{handle: '.pb-item-grip', draggable: '.pb-item', onEnd: () => window.pageEditor.moved($el)}">{% for item in block.items %}{% include "pages/editor/item.html" %}{% endfor %}</ol>
+{% for error in block.errors %}<p class="pb-error">{{ error }}</p>{% endfor %}
+<button type="button" class="pb-button" data-do="add-item"><span class="material-symbols-outlined" aria-hidden="true">add</span>{{ kind.item_label }} hinzufügen</button>{% endif %}</div>
+<div class="pb-gap"><button type="button" data-do="insert" aria-label="Abschnitt unter {{ kind.label }} einfügen"><span class="material-symbols-outlined" aria-hidden="true">add</span>Abschnitt einfügen</button></div></li>{% endwith %}

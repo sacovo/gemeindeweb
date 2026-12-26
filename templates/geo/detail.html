@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load ui %}{% block head %}<meta name="robots" content="noindex">{% endblock %}{% block title %}Grundstück{% endblock %}
+{% block remark %}{% include "geo/_remark.html" %}{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'parcel' %}">Was gilt für mein Grundstück?</a></p>{% endblock %}
+{% block h1 %}Grundstück Nr. {{ number }}{% endblock %}
+{% block band %}<p class="lead">{% if lines %}{{ lines|join:", " }}{% if more_lines > 0 %} und {{ more_lines }} weitere{% endif %}, {% endif %}{{ place }}</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+<p class="note">Diese Seite dient der Information. Rechtlich massgebend sind die verlinkten Pläne und Vorschriften. Fragen beantwortet die Bauverwaltung.</p>
+{% if problem %}<section class="errors" role="status"><h2>{% if row %}Kein neuer Auszug{% else %}Im Moment kein Auszug{% endif %}</h2><p>{{ problem }} {% if row %}Sie sehen den Auszug vom {{ row.fetched_at|date:"j. F Y" }}.{% else %}Zone, Baulinien und Schutzgebiete können wir darum nicht zeigen. Das heisst nicht, dass keine gelten.{% endif %}</p>
+<ul><li><a href="{% url 'parcel_detail' token %}">Nochmals versuchen</a></li>{% if pdf_url %}<li><a href="{{ pdf_url|target }}">Auszug direkt beim Kanton holen (PDF)</a></li>{% endif %}{% if geo.viewer_url %}<li><a href="{{ geo.viewer_url|target }}">Karte des Kantons</a></li>{% endif %}</ul></section>{% endif %}
+{% if path %}<figure class="plan"><svg viewBox="0 0 {{ map_size.0 }} {{ map_size.1 }}" role="img" aria-labelledby="plan-text"><image href="{% url 'parcel_map' token %}" width="{{ map_size.0 }}" height="{{ map_size.1 }}"/><path d="{{ path }}"/></svg>
+<figcaption><span id="plan-text">Plan: Das Grundstück Nr. {{ number }} ist rot umrandet.{% if data.area %} Es ist {{ data.area|floatformat:"0g" }} m² gross.{% endif %}{% if lines %} Adresse: {{ lines|join:", " }}.{% endif %}</span> {% if geo.is_invented %}Der Plan ist erfunden.{% else %}<small>Amtliche Vermessung © Kantone, swisstopo</small>{% endif %}</figcaption></figure>{% elif data.area %}<p>Das Grundstück ist {{ data.area|floatformat:"0g" }} m² gross.</p>{% endif %}
+{% if precheck %}<section aria-labelledby="masse"><h2 id="masse">Sie planen etwas?</h2><p>Vergleichen Sie Höhe, Abstände und Dach mit den Regeln der Zone. Ob Sie bauen dürfen, entscheidet die Behörde.</p><p><a class="button quiet" href="{% url 'precheck_parcel' token %}">Masse vergleichen</a></p></section>{% endif %}
+{% for s in sections %}{% include "geo/_section.html" %}{% endfor %}
+{% include "geo/_hazards.html" %}
+<section aria-labelledby="amtlich"><h2 id="amtlich">Amtlicher Auszug</h2>
+{% if pdf_url %}<div class="action"><a class="button" href="{{ pdf_url|target }}">Amtlicher Auszug (PDF)</a><p>Von {{ pdf_url|host }}</p></div>{% endif %}
+<p>Zuständig für Bauvorhaben: {% if site.building_department %}<a href="{{ site.building_department.get_absolute_url }}">{{ site.building_department }}</a>{% else %}{{ site.full_name }}{% endif %}{% if geo.office_name %}<br>Zuständig für den Auszug: {{ geo.office_name }}{% if geo.office_phone %}, <a href="{{ geo.office_phone|tel }}">{{ geo.office_phone }}</a>{% endif %}{% endif %}</p></section>
+{% if row %}<section aria-labelledby="hinweise"><h2 id="hinweise">Hinweise des Kantons</h2>{% for text in data.general %}{% if text %}<p>{{ text }}</p>{% endif %}{% endfor %}
+{% for d in data.disclaimers %}<details><summary>{{ d.title }}</summary><p>{{ d.text }}</p></details>{% endfor %}
+{% if laws %}<details><summary>Alle Dokumente und Gesetze ({{ laws|length }})</summary><ul>{% for d in laws %}<li><a href="{{ d.url|target }}">{{ d.title|default:"Dokument" }}</a>{% if d.number %} ({{ d.number }}){% endif %}</li>{% endfor %}</ul></details>{% endif %}</section>{% endif %}
+<section aria-labelledby="stand"><h2 id="stand">Quellen und Stand</h2><dl class="facts">
+{% if row %}<dt>Auszug</dt><dd>{{ created|default:row.fetched_at|date:"j. F Y" }}, {{ data.authority|default:"Kanton" }}, Kataster der öffentlich-rechtlichen Eigentumsbeschränkungen (ÖREB)</dd>{% endif %}
+<dt>Naturgefahren</dt><dd>{% if geo.hazards_date %}{{ geo.hazards_date|date:"j. F Y" }}, Kanton {{ geo.canton }}, {% if geo.is_invented %}erfunden{% else %}geodienste.ch{% endif %}{% else %}Keine Daten{% endif %}</dd>
+<dt>Adressen</dt><dd>{% if geo.register_date %}{{ geo.register_date|date:"j. F Y" }}, {% endif %}{% if geo.is_invented %}erfunden{% else %}Bundesamt für Statistik; Eidg. Gebäude- und Wohnungsregister{% endif %}</dd></dl>
+<p class="meta">Der Link zu dieser Seite gilt einen Tag. Zum Weitergeben eignet sich der amtliche Auszug.</p></section></div>
+{% include "_contact.html" with department=site.building_department %}</div>{% endblock %}

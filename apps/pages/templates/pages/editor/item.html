@@ -1,0 +1,8 @@
+<li class="pb-item" data-item>
+<input type="hidden" name="b-{{ uid }}-item" value="{{ item.uid }}">
+<span class="pb-grip pb-item-grip material-symbols-outlined" aria-hidden="true" title="Ziehen">drag_indicator</span>
+<div class="pb-item-fields" role="group" aria-label="{{ kind.item_label }}">{% include "pages/editor/fields.html" with form=item.form %}</div>
+<div class="pb-tools">
+<button type="button" data-do="up" title="Nach oben" aria-label="{{ kind.item_label }} nach oben"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+<button type="button" data-do="down" title="Nach unten" aria-label="{{ kind.item_label }} nach unten"><span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></button>
+<button type="button" data-do="remove" title="Entfernen" aria-label="{{ kind.item_label }} entfernen"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div></li>

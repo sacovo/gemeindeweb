@@ -107,6 +107,15 @@ class Service(models.Model):
     duration = models.CharField("Dauer", max_length=160, blank=True)
     action = models.CharField("Weg", max_length=10, choices=Action, default=Action.CONTACT)
     action_url = models.URLField("Adresse", max_length=500, blank=True)
+    form = models.ForeignKey(
+        "forms.FormDefinition",
+        models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="services",
+        verbose_name="Formular dieser Website",
+        help_text="Beim Weg «Online-Formular». Braucht keine Adresse.",
+    )
     button_label = models.CharField(
         "Text auf dem Knopf", max_length=60, blank=True, help_text="Zum Beispiel: Auszug online bestellen."
     )
@@ -135,15 +144,22 @@ class Service(models.Model):
         return self.title
 
     def clean(self):
-        if self.action != self.Action.CONTACT and not self.action_url:
+        has_form = self.action == self.Action.FORM and self.form_id
+        if self.action != self.Action.CONTACT and not self.action_url and not has_form:
             raise ValidationError({"action_url": "Für diesen Weg braucht es eine Adresse."})
 
     def get_absolute_url(self):
         return reverse("service", args=[self.slug])
 
     @property
+    def online_form(self):
+        """The form of this website, as long as it is public. Otherwise the address applies, as before."""
+        form = self.form if self.action == self.Action.FORM else None
+        return form if form and form.is_published and not form.is_expired else None
+
+    @property
     def button(self):
-        return (self.button_label or self.BUTTONS.get(self.action, "")) if self.action_url else ""
+        return (self.button_label or self.BUTTONS.get(self.action, "")) if self.action_url or self.online_form else ""
 
     @property
     def short_action(self):

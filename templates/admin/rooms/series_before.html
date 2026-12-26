@@ -1,0 +1,1 @@
+{% for series, day in waiting %}<div class="admin-status-strip admin-status-strip--warning"><span><strong><a class="underline" href="{% url 'admin:rooms_series_change' series.pk %}">{{ series.space }}, {{ series.time_text }}</a></strong>: Ab {{ day|date:"d.m.Y" }} fehlen Termine, weil das Schuljahr noch nicht erfasst ist.</span></div>{% endfor %}

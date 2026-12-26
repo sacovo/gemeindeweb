@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Link abgelaufen{% endblock %}{% block h1 %}Dieser Link ist abgelaufen{% endblock %}
+{% block band %}<p class="lead">Links zu Entwürfen gelten sieben Tage.</p>{% endblock %}
+{% block content %}<div class="prose"><p>Bitten Sie die Person, die Ihnen den Link geschickt hat, um einen neuen. Vielleicht ist die Seite inzwischen öffentlich.</p><p><a href="{% url 'search' %}">Auf der Website suchen</a></p></div>{% endblock %}

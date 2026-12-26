@@ -1,0 +1,18 @@
+{% extends "permits/_step.html" %}{% block remark %}{% if place.zone.is_invented %}{% include "precheck/_remark.html" with invented=True %}{% endif %}{% endblock %}
+{% block step %}
+<div id="inhalt-vorpruefung"><p class="lead">Dieser Schritt ist freiwillig. Sie vergleichen Ihre Masse mit den Regeln der Zone. Das Gesuch können Sie in jedem Fall senden.</p></div>
+{% if not kind %}<p class="note">Sagen Sie uns zuerst, <a href="{% url 'permit_step' dossier.token 'was' %}">was Sie planen</a>.</p>
+{% else %}
+{% if outdated and not result %}<p class="note">Ort oder Art des Vorhabens haben sich geändert. Bitte vergleichen Sie nochmals.</p>{% endif %}
+{% if conflict %}<section class="note"><h2>Jemand anderes hat diese Seite inzwischen geändert</h2><p>Ihre Angaben stehen noch im Formular. Speichern Sie nochmals, dann gelten sie. Gespeichert ist im Moment:</p><dl class="answers">{% for label, text in theirs %}<div><dt>{{ label }}</dt><dd>{{ text }}</dd></div>{% endfor %}</dl></section>{% endif %}
+{% if place.reason %}<section><h2>Hier können wir nichts vergleichen</h2><p>{{ place.reason }} Die Bauverwaltung schaut es an.</p></section>
+{% elif result %}<section id="ergebnis" aria-labelledby="t-ergebnis"><h2 id="t-ergebnis">Ergebnis</h2>{% if result.rules_changed %}<p class="note">Die Gemeinde hat die Regeln seit Ihrem Vergleich geändert. Hier sehen Sie den Vergleich mit den neuen Regeln.</p>{% endif %}{% include "precheck/_result.html" %}{% include "precheck/_disclaimer.html" %}</section>
+{% elif place.site.concerns and not place.must_choose %}{% include "precheck/_concerns.html" %}{% endif %}
+<form class="form" method="post"><input type="hidden" name="stand" value="{{ revision }}">
+{% if place.site.status == "none" and not place.zone %}<p>Wir haben das Grundstück nicht eindeutig gefunden oder keinen Auszug dazu.</p>{% endif %}
+{% if zones %}{% include "precheck/_zone_select.html" with chosen=place.zone.pk %}{% elif place.zone %}<p>Zone: <strong>{{ place.zone }}</strong>, laut amtlichem Auszug.</p>{% endif %}
+{% if place.must_choose %}<div class="buttons"><button name="weiter" value="zone">Zone wählen</button>
+{% else %}{% if not place.reason %}<h2>{% if result %}Zahlen ändern{% else %}Ihre Zahlen{% endif %}</h2><p>Was Sie nicht wissen, lassen Sie leer. Bei einem Anbau zählt das ganze Gebäude, so wie es nachher dasteht.</p>
+{% for q in entry.questions %}{% include "forms/_question.html" %}{% endfor %}{% endif %}
+<div class="buttons">{% if not place.reason %}<button name="weiter" value="vergleichen">Speichern und vergleichen</button><button class="button quiet" name="weiter" value="weiter">Speichern und weiter</button>{% else %}<button name="weiter" value="weiter">Weiter</button>{% endif %}{% endif %}
+<button class="button quiet" name="weiter" value="ohne">Ohne Vorprüfung weiter</button></div></form>{% endif %}{% endblock %}

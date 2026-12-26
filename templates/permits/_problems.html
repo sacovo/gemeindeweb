@@ -1,0 +1,2 @@
+{% if problems or email_error or entry.errors and not quiet %}<div class="errors" id="fehler" role="alert" tabindex="-1" autofocus><h2>{% if entry %}{% if conflict %}Noch nicht gespeichert{% else %}Gespeichert, aber etwas stimmt nicht{% endif %}{% else %}Noch nicht gesendet{% endif %}</h2>
+<ul>{% for text in problems %}<li>{{ text }}</li>{% endfor %}{% if email_error %}<li><a href="#email">{{ email_error }}</a></li>{% endif %}{% for e in entry.errors %}<li><a href="#{{ e.id }}">{{ e.text }}</a></li>{% endfor %}</ul></div>{% endif %}

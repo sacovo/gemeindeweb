@@ -1,0 +1,12 @@
+{% extends "assist/base.html" %}
+{% block step %}
+<p class="pb-back"><a href="{% url 'admin:assist_calendarimport_change' entry.pk %}"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Zurück zum Vergleich</a></p>
+<form method="post" class="pb-form" novalidate>{% csrf_token %}<input type="hidden" name="mark" value="{{ mark }}">{{ weeks.management_form }}{{ moves.management_form }}
+{% for error in form.non_field_errors %}<p class="pb-error" role="alert">{{ error }}</p>{% endfor %}
+{% if lines %}<section class="assist-source"><h2>Im Dokument steht</h2>{% for line in lines %}<blockquote>{{ line.text }}<cite>Seite {{ line.page }}</cite></blockquote>{% endfor %}</section>{% endif %}
+<section><h2>Was und wo</h2><div class="pb-pair">{% include "assist/_field.html" with field=form.waste_type %}{% include "assist/_field.html" with field=form.zone %}</div></section>
+<section><h2>Jede Woche</h2><p class="pb-quiet">Ohne Von und Bis gilt es das ganze Jahr {{ entry.year }}.</p>{% for row in weeks %}<div class="assist-row">{% include "assist/_field.html" with field=row.weekday %}{% include "assist/_field.html" with field=row.start %}{% include "assist/_field.html" with field=row.end %}</div>{% endfor %}</section>
+<section><h2>Ausnahmen</h2><p class="pb-quiet">Ohne Ersatz fällt die Sammlung aus. Leere Zeilen werden nicht gespeichert.</p>{% for row in moves %}<div class="assist-row">{% include "assist/_field.html" with field=row.original %}{% include "assist/_field.html" with field=row.new %}{% include "assist/_field.html" with field=row.reason %}</div>{% endfor %}</section>
+<section><h2>Einzelne Tage</h2>{% include "assist/_field.html" with field=form.dates %}{% include "assist/_field.html" with field=form.note %}</section>
+<div class="pb-actions"><button class="pb-button pb-primary">Speichern</button><a class="pb-button" href="{% url 'admin:assist_calendarimport_change' entry.pk %}">Abbrechen</a>{% if group %}<button class="pb-delete" name="remove" value="1" formnovalidate>Eintrag entfernen</button>{% endif %}</div></form>
+{% endblock %}

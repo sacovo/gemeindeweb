@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
 from apps.core.ics import calendar_response
+from apps.core.personal_data import keep_out_of_archives
 
 from .models import Notice
 
@@ -26,7 +27,10 @@ def index(request):
 
 
 def detail(request, pk):
-    return render(request, "notices/detail.html", {"notice": get_object_or_404(Notice.objects.public(), pk=pk)})
+    notice = get_object_or_404(Notice.objects.public(), pk=pk)
+    issues = notice.issues.public()
+    response = render(request, "notices/detail.html", {"notice": notice, "issues": issues})
+    return keep_out_of_archives(response, notice.contains_personal_data)
 
 
 def calendar(request, pk):

@@ -1,0 +1,108 @@
+{% load votes_tags %}
+<div class="vote-grid">
+    {% if proposal.commune_result %}
+        {% with res=proposal.commune_result %}
+            <div class="vote-scope">
+                <p class="vote-scope-head">
+                    <strong>{% if res.area_name %}{{ res.area_name }}{% else %}Gemeinde{% endif %}</strong>
+                    <span class="meta">Gemeinde{% if not res.counted %} · Auszählung läuft{% endif %}</span>
+                </p>
+                {% if res.yes_percent is not None %}
+                    <p class="vote-percent">
+                        {% if proposal.is_tiebreak %}
+                            <strong>{{ res.yes_percent|ch_pct }} {{ proposal.tiebreak_option_a }}</strong>
+                            <span>{{ res.no_percent|ch_pct }} {{ proposal.tiebreak_option_b }}</span>
+                        {% else %}
+                            <strong>{{ res.yes_percent|ch_pct }} Ja</strong>
+                            <span>{{ res.no_percent|ch_pct }} Nein</span>
+                        {% endif %}
+                    </p>
+                    <div class="vote-track" aria-hidden="true">
+                        <progress class="vote-bar" value="{{ res.yes_percent|stringformat:'g' }}" max="100"></progress>
+                    </div>
+                    <p class="meta">
+                        {% if proposal.is_tiebreak %}
+                            {{ res.yes_votes|ch_int }} zu {{ res.no_votes|ch_int }} Stimmen · {{ res.outcome_text }}
+                        {% else %}
+                            {{ res.yes_votes|ch_int }} Ja, {{ res.no_votes|ch_int }} Nein · {{ res.outcome_text }}
+                        {% endif %}
+                        {% if res.turnout_percent is not None %} · Beteiligung {{ res.turnout_percent|ch_pct }}{% endif %}
+                    </p>
+                {% else %}
+                    <p class="meta">Noch keine Stimmen ausgezählt.</p>
+                {% endif %}
+            </div>
+        {% endwith %}
+    {% endif %}
+
+    {% if proposal.canton_result %}
+        {% with res=proposal.canton_result %}
+            <div class="vote-scope">
+                <p class="vote-scope-head">
+                    <strong>{% if res.area_name %}{{ res.area_name }}{% else %}Kanton{% endif %}</strong>
+                    <span class="meta">Kanton{% if not res.counted %} · Auszählung läuft{% endif %}</span>
+                </p>
+                {% if res.yes_percent is not None %}
+                    <p class="vote-percent">
+                        {% if proposal.is_tiebreak %}
+                            <strong>{{ res.yes_percent|ch_pct }} {{ proposal.tiebreak_option_a }}</strong>
+                            <span>{{ res.no_percent|ch_pct }} {{ proposal.tiebreak_option_b }}</span>
+                        {% else %}
+                            <strong>{{ res.yes_percent|ch_pct }} Ja</strong>
+                            <span>{{ res.no_percent|ch_pct }} Nein</span>
+                        {% endif %}
+                    </p>
+                    <div class="vote-track" aria-hidden="true">
+                        <progress class="vote-bar vote-bar--ref" value="{{ res.yes_percent|stringformat:'g' }}" max="100"></progress>
+                    </div>
+                    <p class="meta">
+                        {% if proposal.is_tiebreak %}
+                            {{ res.yes_votes|ch_int }} zu {{ res.no_votes|ch_int }} Stimmen · {{ res.outcome_text }}
+                        {% else %}
+                            {{ res.yes_votes|ch_int }} Ja, {{ res.no_votes|ch_int }} Nein · {{ res.outcome_text }}
+                        {% endif %}
+                        {% if res.turnout_percent is not None %} · Beteiligung {{ res.turnout_percent|ch_pct }}{% endif %}
+                    </p>
+                {% else %}
+                    <p class="meta">Noch keine Stimmen ausgezählt.</p>
+                {% endif %}
+            </div>
+        {% endwith %}
+    {% endif %}
+
+    {% if proposal.national_result %}
+        {% with res=proposal.national_result %}
+            <div class="vote-scope">
+                <p class="vote-scope-head">
+                    <strong>Schweiz</strong>
+                    <span class="meta">Bund{% if not res.counted %} · Auszählung läuft{% endif %}</span>
+                </p>
+                {% if res.yes_percent is not None %}
+                    <p class="vote-percent">
+                        {% if proposal.is_tiebreak %}
+                            <strong>{{ res.yes_percent|ch_pct }} {{ proposal.tiebreak_option_a }}</strong>
+                            <span>{{ res.no_percent|ch_pct }} {{ proposal.tiebreak_option_b }}</span>
+                        {% else %}
+                            <strong>{{ res.yes_percent|ch_pct }} Ja</strong>
+                            <span>{{ res.no_percent|ch_pct }} Nein</span>
+                        {% endif %}
+                    </p>
+                    <div class="vote-track" aria-hidden="true">
+                        <progress class="vote-bar vote-bar--ref" value="{{ res.yes_percent|stringformat:'g' }}" max="100"></progress>
+                    </div>
+                    <p class="meta">
+                        {% if proposal.is_tiebreak %}
+                            {{ res.yes_votes|ch_int }} zu {{ res.no_votes|ch_int }} Stimmen · {{ res.outcome_text }}
+                        {% else %}
+                            {{ res.yes_votes|ch_int }} Ja, {{ res.no_votes|ch_int }} Nein · {{ res.outcome_text }}
+                        {% endif %}
+                        {% if res.turnout_percent is not None %} · Beteiligung {{ res.turnout_percent|ch_pct }}{% endif %}
+                        {% if proposal.double_majority and proposal.cantons_summary %} · Stände: {{ proposal.cantons_summary }}{% endif %}
+                    </p>
+                {% else %}
+                    <p class="meta">Noch keine Stimmen ausgezählt.</p>
+                {% endif %}
+            </div>
+        {% endwith %}
+    {% endif %}
+</div>

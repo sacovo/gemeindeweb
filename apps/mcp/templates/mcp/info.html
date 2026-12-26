@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Zugang für KI-Assistenten{% endblock %}
+{% block crumbs %}<nav class="crumbs" aria-label="Brotkrümel"><a href="{% url 'home' %}">Startseite</a></nav>{% endblock %}
+{% block h1 %}Zugang für KI-Assistenten{% endblock %}
+{% block band %}<p class="lead">Stellen Sie Fragen zu {{ site.name }} direkt in Ihrem gewohnten KI-Assistenten – ohne Anmeldung und nur lesend.</p>{% endblock %}
+{% block content %}
+    {% if is_demo or site.is_prototype and not site.original_url %}
+        <p class="note"><strong>Demo:</strong> {{ site.name }} ist erfunden. Die Antworten über diesen Zugang sind erfundene Beispiele{% if site.example_place and "votes" in modules %}, ausser den eidgenössischen und kantonalen Abstimmungsresultaten: Sie sind echt und stammen von {{ site.example_place }}{% endif %}.</p>
+    {% endif %}
+
+    <section aria-labelledby="was-ist">
+        <h2 id="was-ist">Was ist das?</h2>
+        <p class="prose">Über das offene Protokoll MCP (Model Context Protocol) kann ein KI-Assistent dieselben öffentlichen Informationen abrufen wie auf dieser Website: Dienstleistungen, Abfuhrdaten, Öffnungszeiten, Veranstaltungen, Neuigkeiten, Ratsgeschäfte und Fristen.</p>
+        <p class="prose">Der Zugang ist rein lesend. Ein Assistent kann nichts einreichen, veröffentlichen oder ändern. Verbindlich sind ausschliesslich die Angaben auf dieser Website.</p>
+        <dl class="facts">
+            <dt>Adresse</dt>
+            <dd><code class="checksum">{{ endpoint_url }}</code></dd>
+            <dt>Protokoll</dt>
+            <dd>MCP (Streamable HTTP), Versionen {% for v in supported_versions %}{{ v }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+            <dt>Anmeldung</dt>
+            <dd>Keine nötig</dd>
+        </dl>
+    </section>
+
+    <section aria-labelledby="verbinden">
+        <h2 id="verbinden">So verbinden Sie einen Assistenten</h2>
+        <div class="routes">
+            <section>
+                <h3>Claude</h3>
+                <p>Öffnen Sie in den Einstellungen «Connectors» oder «Verbindungen», fügen Sie einen eigenen MCP-Server hinzu und tragen Sie die Adresse oben ein. Eine Anmeldung ist nicht erforderlich.</p>
+            </section>
+            <section>
+                <h3>ChatGPT</h3>
+                <p>Aktivieren Sie in den Einstellungen den Bereich für eigene MCP-Verbindungen (Apps/Connectors), legen Sie eine neue Verbindung an und geben Sie die Adresse oben ohne Authentifizierung ein.</p>
+            </section>
+            <section>
+                <h3>Mistral (Le Chat)</h3>
+                <p>Öffnen Sie die Einstellungen unter «Verbindungen» oder «MCP», wählen Sie einen benutzerdefinierten HTTP-Server und fügen Sie die Adresse oben ein.</p>
+            </section>
+        </div>
+        <p class="meta">Die genauen Menübezeichnungen der Anbieter können sich ändern. Die Adresse bleibt gleich.</p>
+    </section>
+
+    <section aria-labelledby="werkzeuge">
+        <h2 id="werkzeuge">Diese Abfragen stehen bereit</h2>
+        <ul class="list">
+            {% for tool in tools %}
+                <li>
+                    <p class="meta"><code class="checksum">{{ tool.name }}</code></p>
+                    <strong>{{ tool.german_summary }}</strong>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section aria-labelledby="datenschutz">
+        <h2 id="datenschutz">Datenschutz und Grenzen</h2>
+        <div class="prose">
+            <ul>
+                <li><strong>Was die Gemeinde sieht:</strong> Nur die Anzahl der Aufrufe pro Werkzeug und Tag. Wir speichern weder Ihre Fragen noch Ihre IP-Adresse.</li>
+                <li><strong>Was der Anbieter sieht:</strong> Ihre Fragen gehen an den Anbieter Ihres Assistenten. Geben Sie dort keine vertraulichen Angaben über sich oder andere Personen ein.</li>
+                <li><strong>Personendaten ausgeschlossen:</strong> Inhalte mit Personendaten werden nicht über diesen Zugang ausgeliefert. Bei amtlichen Mitteilungen mit Personendaten erscheinen nur Art, Gebiet ohne Parzellen- oder Hausnummer, Frist und ein Link zur Website.</li>
+                <li><strong>Fehler sind möglich:</strong> Ein KI-Assistent kann Angaben falsch zusammenfassen. Prüfen Sie wichtige Fristen, Gebühren und Entscheide immer über den mitgelieferten Link auf der Website.</li>
+            </ul>
+        </div>
+    </section>
+{% endblock %}

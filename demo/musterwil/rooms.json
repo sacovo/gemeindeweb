@@ -1,0 +1,121 @@
+{
+  "settings": {
+    "service": "raum-oder-turnhalle-mieten",
+    "department": "gemeindekanzlei",
+    "answer_days": 5,
+    "keep_days": 30,
+    "conditions": [
+      "Für Schäden haften Sie. Melden Sie sie sofort.",
+      "Den Schlüssel holen Sie in der Woche davor bei der Gemeindekanzlei.",
+      "Sagen Sie ab, sobald Sie den Raum nicht mehr brauchen. Dann wird er für andere frei."
+    ]
+  },
+  "groups": [
+    {"key": "school", "name": "Schule", "help_text": "Unterricht und Anlässe der Schule", "may_request": false, "may_repeat": true},
+    {"key": "commune", "name": "Gemeinde", "help_text": "Versammlungen und Sitzungen", "may_request": false, "may_repeat": true},
+    {"key": "club", "name": "Ortsvereine", "help_text": "Vereine mit Sitz in Musterwil", "may_repeat": true},
+    {"key": "resident", "name": "Einwohnerinnen und Einwohner", "help_text": "Private Anlässe, zum Beispiel Geburtstage"},
+    {"key": "other", "name": "Andere", "help_text": "Firmen sowie Vereine und Private von auswärts"}
+  ],
+  "buildings": [
+    {
+      "name": "Schulhaus Mühlebach",
+      "address": "Schulgasse 4",
+      "spaces": [
+        {
+          "name": "Sporthalle",
+          "slug": "sporthalle",
+          "summary": "Doppelhalle für Training, Turniere und Schulsport.",
+          "description": "<p>Eine Trennwand teilt die Halle in zwei gleiche Teile. Sie können die ganze Halle oder einen Teil anfragen.</p>",
+          "keywords": "Turnhalle Doppelhalle Sport Training Fussball Unihockey",
+          "capacity": 300,
+          "area": 880,
+          "equipment": ["Tore, Netze und Matten", "Vier Garderoben mit Duschen", "Anzeigetafel"],
+          "accessibility": "Rampe beim Haupteingang, rollstuhlgängiges WC",
+          "rules": ["Nur saubere Turnschuhe mit heller Sohle", "Keine Getränke ausser Wasser in der Halle"],
+          "noise": "Ab 22 Uhr keine Musik",
+          "min_minutes": 60,
+          "max_minutes": 600,
+          "min_days": 10,
+          "cleanup_minutes": 15,
+          "allowed": ["school", "commune", "club", "other"],
+          "hours": [[[0, 1, 2, 3, 4], "07:30", "22:00"], [[5, 6], "08:00", "20:00"]],
+          "tariffs": {"school": ["0", "0", ""], "club": ["0", "0", "Für Training kostenlos"], "other": ["60", "50", "Reinigung inbegriffen"]},
+          "parts": [
+            {"name": "Sporthalle Teil A", "slug": "sporthalle-a", "summary": "Halbe Halle auf der Seite des Eingangs.", "capacity": 120, "area": 440, "equipment": ["Tore und Netze", "Kletterwand"], "min_days": 7, "max_minutes": 600, "cleanup_minutes": 15, "allowed": ["school", "commune", "club", "other"], "tariffs": {"school": ["0", "0", ""], "club": ["0", "0", "Für Training kostenlos"], "other": ["40", "30", "Reinigung inbegriffen"]}},
+            {"name": "Sporthalle Teil B", "slug": "sporthalle-b", "summary": "Halbe Halle auf der Seite des Pausenplatzes.", "capacity": 120, "area": 440, "equipment": ["Tore und Netze", "Barren und Reck"], "min_days": 7, "max_minutes": 600, "cleanup_minutes": 15, "allowed": ["school", "commune", "club", "other"], "tariffs": {"school": ["0", "0", ""], "club": ["0", "0", "Für Training kostenlos"], "other": ["40", "30", "Reinigung inbegriffen"]}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dorfzentrum",
+      "address": "Dorfstrasse 3",
+      "spaces": [
+        {
+          "name": "Mehrzweckhalle",
+          "slug": "mehrzweckhalle",
+          "summary": "Saal mit Bühne und Küche für Feste, Konzerte und Versammlungen.",
+          "description": "<p>Tische und Stühle sind da und lassen sich frei aufstellen.</p>",
+          "keywords": "Saal Fest Hochzeit Geburtstag Konzert Bühne Küche",
+          "capacity": 250,
+          "area": 320,
+          "equipment": ["Bühne mit Licht und Ton", "Küche mit Geschirr für 200 Personen", "Tische und Stühle für 250 Personen"],
+          "accessibility": "Eingang ohne Stufen, Lift zur Bühne, rollstuhlgängiges WC",
+          "rules": ["Notausgänge frei halten", "Küche sauber zurückgeben", "Abfall nehmen Sie mit"],
+          "noise": "Musik in Zimmerlautstärke ab 23 Uhr, Fenster zu",
+          "min_minutes": 120,
+          "max_minutes": 960,
+          "min_days": 14,
+          "max_days": 500,
+          "setup_minutes": 60,
+          "cleanup_minutes": 60,
+          "hours": [[[0, 1, 2, 3], "08:00", "23:00"], [[4, 5], "08:00", "02:00"], [[6], "09:00", "22:00"]],
+          "tariffs": {"club": ["0", "0", "Ein Anlass pro Jahr kostenlos, weitere nach Absprache"], "resident": ["180", "15", "Reinigung der Böden inbegriffen"], "other": ["320", "30", "Reinigung der Böden inbegriffen"]}
+        },
+        {
+          "name": "Sitzungszimmer Linde",
+          "slug": "sitzungszimmer-linde",
+          "summary": "Heller Raum für Sitzungen, Kurse und kleine Feiern.",
+          "keywords": "Kurs Sitzung Besprechung Vorstand",
+          "capacity": 24,
+          "area": 45,
+          "equipment": ["Bildschirm mit HDMI", "Flipchart", "Teeküche"],
+          "accessibility": "Lift, rollstuhlgängiges WC",
+          "rules": ["Tische so zurückstellen, wie sie waren"],
+          "noise": "Keine laute Musik, unten ist die Bibliothek",
+          "min_minutes": 60,
+          "max_minutes": 720,
+          "min_days": 2,
+          "cleanup_minutes": 15,
+          "hours": [[[0, 1, 2, 3, 4], "07:00", "22:00"], [[5, 6], "08:00", "22:00"]],
+          "tariffs": {"club": ["0", "0", ""], "resident": ["20", "10", ""], "other": ["40", "20", ""]}
+        }
+      ]
+    }
+  ],
+  "closures": [
+    {"building": "Dorfzentrum", "from": "52 mo", "days": 3, "reason": "Grundreinigung"}
+  ],
+  "series": [
+    {"space": "sporthalle", "group": "school", "weekdays": [0, 1, 3, 4], "begins": "08:00", "ends": "11:45", "rule": "school", "public_name": "Schulsport", "contact": {"occasion": "Sportunterricht", "organisation": "Primarschule Musterwil", "email": "schule@example.org"}},
+    {"space": "sporthalle", "group": "school", "weekdays": [0, 3], "begins": "13:30", "ends": "15:15", "rule": "school", "public_name": "Schulsport", "contact": {"occasion": "Sportunterricht", "organisation": "Primarschule Musterwil", "email": "schule@example.org"}},
+    {"space": "sporthalle", "group": "club", "weekdays": [1], "begins": "14:00", "ends": "16:00", "public_name": "Fussballclub Musterwil", "for_caretaker": true, "contact": {"occasion": "Training Junioren", "organisation": "Fussballclub Musterwil", "name": "Beispiel Trainerin", "email": "fussball@example.org", "phone": "+41 00 000 00 61"}},
+    {"space": "sporthalle-a", "group": "club", "weekdays": [2], "begins": "19:00", "ends": "21:00", "public_name": "Turnverein Musterwil", "contact": {"occasion": "Training", "organisation": "Turnverein Musterwil", "email": "turnen@example.org"}},
+    {"space": "sitzungszimmer-linde", "group": "commune", "weekdays": [0], "interval": 2, "begins": "17:00", "ends": "19:30", "contact": {"occasion": "Sitzung Kommission", "organisation": "Gemeinde Musterwil", "email": "kanzlei@example.org"}}
+  ],
+  "bookings": [
+    {"space": "mehrzweckhalle", "group": "commune", "day": "38 mi", "begins": "18:30", "ends": "22:30", "people": 180, "public_name": "Gemeindeversammlung", "contact": {"occasion": "Gemeindeversammlung", "organisation": "Gemeindekanzlei Musterwil", "email": "kanzlei@example.org"}},
+    {"space": "mehrzweckhalle", "group": "resident", "day": "17 sa", "begins": "17:00", "ends": "01:00", "people": 80, "for_caretaker": true, "contact": {"occasion": "Geburtstag", "name": "Rosa Beispiel", "email": "rosa@example.org", "phone": "+41 00 000 00 62"}},
+    {"space": "mehrzweckhalle", "group": "club", "day": "27 sa", "begins": "18:00", "ends": "23:00", "people": 200, "public_name": "Konzert der Musikgesellschaft", "contact": {"occasion": "Jahreskonzert", "organisation": "Musikgesellschaft Musterwil", "email": "musik@example.org"}},
+    {"space": "mehrzweckhalle", "group": "resident", "day": "5 sa", "begins": "11:00", "ends": "17:00", "people": 60, "contact": {"occasion": "Taufe", "name": "Toni Beispiel", "email": "toni@example.org"}},
+    {"space": "sitzungszimmer-linde", "group": "resident", "day": "3 do", "begins": "14:00", "ends": "17:00", "people": 15, "contact": {"occasion": "Jassnachmittag", "name": "Erna Muster", "phone": "+41 00 000 00 63"}},
+    {"space": "sitzungszimmer-linde", "group": "other", "day": "9 mi", "begins": "09:00", "ends": "16:00", "people": 20, "contact": {"occasion": "Kurs", "organisation": "Beispiel Kurse", "email": "kurse@example.org"}},
+    {"space": "sporthalle", "group": "club", "day": "13 so", "begins": "09:00", "ends": "17:00", "people": 180, "public_name": "Unihockeyturnier", "contact": {"occasion": "Turnier", "organisation": "Unihockey Musterwil", "email": "unihockey@example.org"}}
+  ],
+  "requests": [
+    {"space": "mehrzweckhalle", "group": "club", "day": "17 sa", "begins": "19:00", "ends": "23:00", "people": 150, "contact": {"occasion": "Theaterabend", "name": "Karl Muster", "organisation": "Theatergruppe Musterwil", "email": "theater@example.org", "phone": "+41 00 000 00 64", "message": "Wir spielen jedes Jahr an diesem Wochenende."}},
+    {"space": "sitzungszimmer-linde", "group": "resident", "day": "20 sa", "begins": "14:00", "ends": "18:00", "people": 18, "contact": {"occasion": "Kindergeburtstag", "name": "Lea Beispiel", "email": "lea@example.org", "phone": "+41 00 000 00 65", "message": ""}},
+    {"space": "sporthalle-b", "group": "club", "day": "14 mi", "begins": "18:30", "ends": "20:30", "people": 16, "repeats": true, "contact": {"occasion": "Badminton, Training", "name": "Max Beispiel", "organisation": "Badmintonclub Musterwil", "email": "badminton@example.org", "phone": "+41 00 000 00 66", "message": "Wir brauchen nur einen Teil der Halle."}}
+  ]
+}

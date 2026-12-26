@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load ui %}{% block title %}{{ form }}{% endblock %}
+{% block crumbs %}{% include "forms/_crumbs.html" %}{% endblock %}
+{% block h1 %}{{ form }}{% endblock %}
+{% block band %}<p class="lead">{{ form.state_text }}</p>
+{% firstof form.department.phone site.phone as phone %}<div class="action"><a class="button" href="{{ phone|tel }}">{{ phone }} anrufen</a><p>{% if form.department %}Fragen beantwortet: {{ form.department }}{% endif %}</p></div>{% endblock %}
+{% block content %}<div class="with-aside{% if not entry %} bare{% endif %}"><div class="body">{% if entry %}
+<section class="errors" role="alert"><h2>Ihre Angaben wurden nicht gesendet</h2><p>Das Formular wurde geschlossen, während Sie es ausfüllten. Hier stehen Ihre Angaben, damit Sie sie kopieren können.</p></section>
+{% include "forms/_answers.html" %}{% endif %}</div>
+{% include "_contact.html" with department=form.department %}</div>{% endblock %}

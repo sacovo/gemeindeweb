@@ -1,0 +1,6 @@
+{% for error in form.non_field_errors %}<p class="pb-error">{{ error }}</p>{% endfor %}
+{% for field in form %}<div class="pb-field pb-field-{{ field.name }}{% if field.errors %} has-error{% endif %}"{% if field.name == "delete_on" %} data-needs-yes{% endif %}>
+{% if field.name == "is_decorative" %}<label class="pb-check">{{ field }} {{ field.label }}</label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>
+{% if field.name == "upload" %}<input type="file" name="upload" id="{{ field.id_for_label }}" accept=".jpg,.jpeg,.png,.webp,.pdf" class="pb-file">{% else %}{{ field }}{% endif %}{% endif %}
+{% if field.help_text %}<p class="pb-quiet">{{ field.help_text }}</p>{% endif %}
+{% for error in field.errors %}<p class="pb-error">{{ error }}</p>{% endfor %}</div>{% endfor %}

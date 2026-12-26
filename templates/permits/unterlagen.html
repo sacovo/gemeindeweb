@@ -1,0 +1,10 @@
+{% extends "permits/_step.html" %}{% block step %}
+{% if dossier.is_application and not kind %}<p class="note">Wählen Sie zuerst, <a href="{% url 'permit_step' dossier.token 'was' %}">was Sie planen</a>. Dann sehen Sie hier, welche Unterlagen es braucht.</p>{% endif %}
+{% if kind and not kind.checked_on %}<p class="note">Diese Liste ist ein Vorschlag. Die Bauverwaltung hat sie noch nicht geprüft und kann anderes verlangen.</p>{% endif %}
+<p id="grenzen">PDF, JPG oder PNG. <noscript>Höchstens 10 MB pro Datei.</noscript><span class="with-js">Höchstens 50 MB pro Datei und 300 MB zusammen.</span></p>
+{% for slot in slots %}{% include "permits/_slot.html" %}{% endfor %}
+<form class="form" method="post">
+{% if kind and slots|length > 1 %}<details class="kind"{% for s in slots %}{% if s.not_needed %} open{% endif %}{% endfor %}><summary><strong>Eine Unterlage braucht es bei mir nicht</strong></summary>
+<p class="hint">Schreiben Sie kurz, warum. Die Bauverwaltung schaut es an.</p>
+{% for slot in slots %}{% if slot.id and not slot.files %}<div class="field"><label for="grund-{{ slot.id }}">{{ slot.name }} <span class="optional">(freiwillig)</span></label><input type="text" id="grund-{{ slot.id }}" name="grund-{{ slot.id }}" value="{{ slot.not_needed }}" maxlength="240"></div>{% endif %}{% endfor %}</details>{% endif %}
+<div class="buttons"><button name="weiter" value="weiter">Weiter</button><button class="button quiet" name="weiter" value="spaeter">Später weitermachen</button></div></form>{% endblock %}

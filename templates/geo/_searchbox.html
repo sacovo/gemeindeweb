@@ -1,0 +1,4 @@
+<div class="searchbox"><form action="{% url 'parcel' %}" method="post" role="search">
+<label for="q">Adresse oder Grundstücknummer</label>
+<div class="searchbox-row"><input id="q" name="q" type="search" autocomplete="off" maxlength="100" required value="{{ query }}" hx-post="{% url 'parcel' %}" hx-trigger="input changed delay:250ms" hx-target="#suchvorschlaege" hx-sync="this:replace">
+<button>Suchen</button></div></form><div id="suchvorschlaege" aria-live="polite"></div></div>

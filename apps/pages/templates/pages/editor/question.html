@@ -1,0 +1,5 @@
+<div data-answer-url="{% url 'admin:pages_media_answer' media.pk %}">{% if q %}{% include "admin/pii/question.html" with subject="" %}
+<p class="pb-quiet">«{{ media.title }}» ist hochgeladen, aber noch nicht verwendbar.</p>
+<div class="pii-buttons"><button type="button" data-do="answer" data-answer="yes">Antwort auf «Ja» ändern</button><button type="button" data-do="answer" data-answer="no">Trotzdem «Nein», einfügen</button><button type="button" data-do="answer" data-answer="delete">Datei löschen</button></div>
+{% else %}<div class="pb-field has-error"><label for="pii_delete_on">Wann soll die Datei gelöscht werden?</label><input type="date" name="delete_on" id="pii_delete_on" class="pb-date"><p class="pb-quiet">Ab diesem Tag verschwindet «{{ media.title }}» von allen Seiten.</p><p class="pb-error">{{ date_error }}</p></div>
+<div class="pii-buttons"><button type="button" data-do="answer" data-answer="yes">Speichern und einfügen</button><button type="button" data-do="answer" data-answer="delete">Datei löschen</button></div>{% endif %}</div>

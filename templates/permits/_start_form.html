@@ -1,0 +1,8 @@
+<form class="form" method="post">
+<input type="hidden" name="seite" value="{{ token }}">
+<div class="field{% if email_error %} wrong{% endif %}"><label for="email">Ihre E-Mail</label><p class="hint" id="email-hilfe">Wir schicken Ihnen einen Link, mit dem Sie später weitermachen.</p>
+{% if email_error %}<p class="error" id="email-fehler">{{ email_error }}</p>{% endif %}
+<input type="email" id="email" name="email" value="{{ email }}" autocomplete="email" inputmode="email" maxlength="254" aria-required="true"{% if email_error %} aria-invalid="true"{% endif %} aria-describedby="email-hilfe{% if email_error %} email-fehler{% endif %}"></div>
+<div class="{% if show_honeypot %}field{% else %}trap{% endif %}"{% if not show_honeypot %} aria-hidden="true"{% endif %}><label for="{{ honeypot }}">Dieses Feld leer lassen</label><input type="text" id="{{ honeypot }}" name="{{ honeypot }}" autocomplete="off"{% if not show_honeypot %} tabindex="-1"{% endif %}></div>
+{% if not demo %}<p>Ihre Angaben sind verschlüsselt gespeichert. Einen Entwurf sieht die Gemeinde nicht. Wenn Sie 60 Tage nichts speichern, löschen wir ihn. <a href="{% url 'privacy' %}">Datenschutz</a></p>{% endif %}
+<button>{{ button }}</button></form>

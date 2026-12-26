@@ -1,0 +1,105 @@
+{
+ "type": "FeatureCollection",
+ "numberMatched": 2,
+ "name": "erhebungsgebiet_gefahrenkartierung",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "datenherr": "XX",
+    "erhebungsstand_ueberschwemmung": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_uebermurung": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_ufererosion": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_permanente_rutschung": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_spontane_rutschung": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_hangmure": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_stein_blockschlag": "beurteilt_UND_vollstaendig",
+    "erhebunsgstand_fels_bergsturz": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_eisschlag": "Beurteilung_nicht_noetig",
+    "erhebungsstand_einsturz": "Beurteilung_nicht_noetig",
+    "erhebungsstand_absenkung": "Beurteilung_nicht_noetig",
+    "erhebungsstand_fliesslawine": "Beurteilung_nicht_noetig",
+    "erhebungsstand_staublawine": "Beurteilung_nicht_noetig",
+    "erhebungsstand_schneegleiten": "Beurteilung_nicht_noetig",
+    "kommentar": "",
+    "kanton": "XX"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       1999800,
+       999800
+      ],
+      [
+       2000300,
+       999800
+      ],
+      [
+       2000300,
+       1000052
+      ],
+      [
+       1999800,
+       1000052
+      ],
+      [
+       1999800,
+       999800
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "datenherr": "XX",
+    "erhebungsstand_ueberschwemmung": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_uebermurung": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_ufererosion": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_permanente_rutschung": "beurteilt_UND_in_Abklaerung",
+    "erhebungsstand_spontane_rutschung": "beurteilt_UND_in_Abklaerung",
+    "erhebungsstand_hangmure": "beurteilt_UND_in_Abklaerung",
+    "erhebungsstand_stein_blockschlag": "beurteilt_UND_vollstaendig",
+    "erhebunsgstand_fels_bergsturz": "beurteilt_UND_vollstaendig",
+    "erhebungsstand_eisschlag": "Beurteilung_nicht_noetig",
+    "erhebungsstand_einsturz": "Beurteilung_nicht_noetig",
+    "erhebungsstand_absenkung": "Beurteilung_nicht_noetig",
+    "erhebungsstand_fliesslawine": "Beurteilung_nicht_noetig",
+    "erhebungsstand_staublawine": "Beurteilung_nicht_noetig",
+    "erhebungsstand_schneegleiten": "Beurteilung_nicht_noetig",
+    "kommentar": "",
+    "kanton": "XX"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       1999800,
+       1000052
+      ],
+      [
+       2000300,
+       1000052
+      ],
+      [
+       2000300,
+       1000300
+      ],
+      [
+       1999800,
+       1000300
+      ],
+      [
+       1999800,
+       1000052
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

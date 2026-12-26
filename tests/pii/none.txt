@@ -1,0 +1,137 @@
+### strasse
+Die Heinrich-Wirri-Strasse ist ab Montag wegen Belagsarbeiten gesperrt. Der Bus hält während der Bauzeit an der Pestalozzistrasse. Fussgänger können passieren.
+### strasse
+Verkehrsanordnung: Auf der Bertha-Suttner-Strasse und am General-Guisan-Platz gilt neu Tempo 30. Einsprachen sind innert 30 Tagen an den Gemeinderat zu richten.
+### strasse
+Sanierung Wasserleitung Annaweg bis Jakobsbrunnen. Die Anwohnerschaft wird mit einem Flugblatt informiert. Bauzeit drei Wochen.
+### strasse
+Umleitung Linie 341: Haltestellen Karl-Meyer-Platz, Rosengarten und Friedhof werden nicht bedient. Ersatzhaltestelle beim Restaurant Sternen.
+### strasse
+Strassenreinigung: Montag Martinsweg und Paulusstrasse, Dienstag Josefstrasse, Mittwoch Theresienweg bis Emilienhof.
+### firma
+Die Arbeiten für die Sanierung der Turnhalle gehen an die Huber Bau AG, Unterau, zum Preis von CHF 412 000. Es gingen sechs Angebote ein.
+### firma
+Arbeitsvergaben: Elektroanlagen an Gebrüder Meier AG, Sanitär an Peter Keller GmbH, Malerarbeiten an Farben Rossi & Co.
+### firma
+Baugesuch 2026-077. Bauherrschaft: Müller + Söhne Immobilien AG, Industriestrasse 40, 5999 Musterwil. Neubau Lagerhalle, Parzelle 3051.
+### firma
+Neu im Dorf: Die Bäckerei Anna & Max eröffnet am 1. April beim Bahnhof. Das Café hat 30 Plätze und ist auch am Sonntag offen.
+### firma
+Baugesuch der Einwohnergemeinde Musterwil: Ersatz der Heizung im Schulhaus Bünzmatt. Auflage bei der Bauverwaltung, Hauptstrasse 26.
+### firma
+Garage Schmid AG, Carrosserie Bernasconi und Velo Frei bieten am Mobilitätstag gratis Kontrollen an.
+### firma
+Vergabe Reinigung Gemeindehaus: Zuschlag an Clean Service Weber GmbH. Rechtsmittel: Beschwerde innert 20 Tagen.
+### gebaeude
+Das Haus Martha bietet zwölf betreute Wohnungen. Eine Besichtigung ist am Tag der offenen Tür von 10 bis 16 Uhr möglich.
+### gebaeude
+Die Villa Elisabeth bleibt im Februar geschlossen. Die Bibliothek im Erdgeschoss ist ab 3. März wieder offen.
+### gebaeude
+Konzert in der Kirche St. Peter und Paul, Sonntag, 17 Uhr. Eintritt frei, Kollekte.
+### gebaeude
+Kapelle St. Anna: Die Fassade wird im Frühling renoviert. Die Kosten trägt die Kirchgemeinde.
+### gebaeude
+Schulhaus Halde, Bleichi und Junkholz: In den Ferien sind die Turnhallen geschlossen. Die Aula Emanuel kann gemietet werden.
+### gebaeude
+Alterszentrum Lindenhof, Lindenplatz 1, 5999 Musterwil, Telefon 056 555 40 00. Besuchszeiten täglich von 10 bis 19 Uhr.
+### amt
+Der Gemeinderat hat an seiner letzten Sitzung das Budget verabschiedet. Gemeindeammann, Vizeammann und Gemeindeschreiber stehen am Informationsabend für Fragen bereit.
+### amt
+Die Bauverwalterin ist in den Ferien. Dringende Anliegen nimmt die Stellvertretung entgegen: bauverwaltung@musterwil.example oder 056 555 10 10.
+### amt
+Öffnungszeiten der Verwaltung über die Feiertage: 24. Dezember bis 12 Uhr, 27. bis 30. Dezember geschlossen, ab 3. Januar 2027 normal.
+### amt
+Gemeindeverwaltung Musterwil, Hauptstrasse 26, 5999 Musterwil, Telefon 056 555 10 00, info@musterwil.example. Montag 8 bis 11.30 und 14 bis 18 Uhr.
+### amt
+Die Gemeinde beschäftigt 85 Personen auf 62 Vollzeitstellen. Der Frauenanteil im Kader beträgt 48 Prozent.
+### amt
+Gebühren: Identitätskarte Erwachsene CHF 70, Kinder CHF 35. Zahlbar auf IBAN {i:CH56 0483 5012 3456 7800 9}, Einwohnergemeinde Musterwil.
+### amt
+Zuzug melden: Bringen Sie Ihre Niederlassungsbewilligung oder den Heimatschein, die Krankenkassenkarte und den Mietvertrag mit. Die Anmeldung kostet nichts.
+### amt
+Formular Todesfall: Geben Sie Name, Vorname, Geburtsdatum und letzte Adresse der verstorbenen Person an. Das Bestattungsamt meldet sich bei Ihnen.
+### amt
+Die Steuererklärung ist bis 31. März einzureichen. Fristverlängerungen beantragen Sie online mit Ihrer AHV-Nummer.
+### abfall
+Grüngut wird im Winter alle zwei Wochen abgeholt. Verschiebungen: Karfreitag, 3. April 2026, neu Samstag, 4. April 2026.
+### abfall
+Häckseldienst: 12. März und 9. April. Anmeldung bis am Vortag beim Werkhof, Telefon 056 555 10 60. Äste bis 15 cm Durchmesser.
+### abfall
+Sonderabfall: Geben Sie Farben, Batterien und Medikamente an der Sammelstelle Rebberg ab. Öffnungszeiten: Samstag 9 bis 12 Uhr.
+### geschichte
+Vor 200 Jahren wurde Heinrich Pestalozzi auch in unserer Region gelesen. Der Vortrag beleuchtet die Schulgeschichte des Kantons.
+### geschichte
+Dorfgeschichte: 1712 zerstörte ein Brand den Kern von Musterwil. Der heutige Kirchturm stammt aus dem Jahr 1804 und wurde 1967 renoviert.
+### geschichte
+Theater im Saal: Die Laienbühne spielt «Der Besuch der alten Dame» von Friedrich Dürrenmatt. Vorstellungen am 7., 8. und 14. November.
+### kultur
+Lesung für Kinder: Heidi und Peter erleben neue Abenteuer auf der Alp. Für Kinder ab fünf Jahren, Bibliothek, 15 Uhr.
+### kultur
+Kino unter den Sternen: gezeigt wird «Frau Müller muss weg». Bei Regen im Saal. Einlass ab 20 Uhr.
+### kultur
+St. Nikolaus besucht am 6. Dezember den Dorfplatz. Knecht Ruprecht verteilt Nüsse und Mandarinen.
+### kultur
+Die Musikgesellschaft spielt Werke von Johann Strauss, Antonín Dvořák und Paul Burkhard. Türöffnung 18.30 Uhr.
+### verein
+Der Turnverein sammelt am Samstag Altpapier. Bitte stellen Sie die Bündel bis 8 Uhr an den Strassenrand. Auskunft: papier@tv-musterwil.example
+### verein
+Jugendfest: Umzug um 10 Uhr ab Bahnhof. Festwirtschaft auf dem Pausenplatz, Lunapark bis 22 Uhr. Das OK sucht noch Helferinnen und Helfer.
+### verein
+Naturschutzverein: Exkursion zu den Eisvögeln am Bünzbach. Treffpunkt Bahnhof, 7.15 Uhr. Gutes Schuhwerk nötig.
+### verein
+Die Pfadi St. Christoph trifft sich jeden zweiten Samstag beim Waldhaus Franzoseneiche.
+### schule
+Schulbeginn am 10. August. Die Klassen 1a und 1b besammeln sich auf dem Pausenplatz. Der Kindergarten beginnt um 9 Uhr.
+### schule
+Schulferien 2026: Sportferien 31. Januar bis 15. Februar, Frühlingsferien 4. bis 19. April, Sommerferien 4. Juli bis 9. August.
+### schule
+Lehrperson Kindergarten, 60 bis 80 Prozent, gesucht. Wir bieten ein motiviertes Team und zeitgemässe Räume. Bewerbung an schulverwaltung@musterwil.example.
+### schule
+Die Klassen des Schulhauses Rosa Parks haben 340 Kilogramm Abfall gesammelt. Besonders oft fanden sie Zigarettenstummel.
+### stelle
+Wir suchen per 1. Mai eine Mitarbeiterin oder einen Mitarbeiter Werkhof, 100 Prozent. Führerausweis Kategorie B erforderlich, C von Vorteil.
+### stelle
+Lehrstelle Kauffrau/Kaufmann EFZ ab August 2027. Schnuppertage im Herbst. Bewerbungen an personal@musterwil.example.
+### protokoll
+Der Gemeinderat hat die Rechnung zur Kenntnis genommen. Der Ertragsüberschuss beträgt 1,2 Millionen Franken. Das Eigenkapital steigt auf 24,8 Millionen.
+### protokoll
+Traktanden: 1. Protokoll, 2. Jahresrechnung, 3. Kredit Schulraumerweiterung über CHF 8 450 000, 4. Kreditabrechnung Doktorweg, 5. Verschiedenes
+### protokoll
+Teilrevision der Nutzungsplanung im Gebiet Wil-Halde. Die Mitwirkung dauert vom 2. bis 31. März. Eingaben sind an den Gemeinderat zu richten.
+### protokoll
+Im letzten Quartal wurden vier Personen eingebürgert. 23 Personen sind zugezogen, 19 weggezogen. Die Gemeinde zählt 9812 Einwohnerinnen und Einwohner.
+### ort
+Wanderung von Sankt Gallen über Maria Rain nach Peterzell. Marschzeit vier Stunden, Verpflegung aus dem Rucksack.
+### ort
+Die Partnergemeinde San Pietro lädt zum Fest ein. Die Reise führt über Santa Maria und Val Müstair. Der Bus fährt um 7 Uhr ab Gemeindehaus.
+### ort
+Waldgebiet Hansmartinsholz: Betreten auf eigene Gefahr. Nach dem Sturm Petra liegen noch viele Bäume am Boden.
+### wahl
+Abstimmung vom 14. Juni: Kredit Hallenbad 2310 Ja, 1987 Nein. Stimmbeteiligung 46,2 Prozent.
+### pdfnoise
+A B F A L L K A L E N D E R
+Zone Ost        Montag       Kehricht
+Zone West       Dienstag     Kehricht
+Karton          Mittwoch     ganze Gemeinde
+### pdfnoise
+Bau- und Nutzungsord-
+nung vom 12. Juni 1998, revi-
+diert am 4. November 2019
+§ 14 Gewerbezone Alte Ziegelei
+§ 15 Spezialzone Schloss Wilhelmsberg
+### pdfnoise
+Gemeinde Musterwil      Finanzplan 2026 bis 2030      Seite 4
+Konto     Bezeichnung             2026        2027
+3000      Löhne Behörden          412 500     418 000
+3130      Dienstleistungen        1 984 700   2 001 300
+### pdfnoise
+Fahrplan Rufbus Region Frei-
+amt. Reservation spätestens eine Stunde vor-
+her unter 0800 555 341. Kinder unter 6 Jahren
+fahren gratis.
+### tipps
+Achtung Enkeltrick: Betrüger geben sich am Telefon als Verwandte aus. Nennen Sie nie Namen oder Kontonummern und rufen Sie die Polizei, Telefon 117.
+### tipps
+Hitze: Trinken Sie genug und bleiben Sie mittags im Schatten. Melden Sie sich beim Besuchsdienst, wenn Sie Hilfe brauchen.
+### tipps
+Bei Fragen zur Mütter- und Väterberatung wenden Sie sich an die Fachstelle Familie, Montag bis Freitag unter 056 555 70 70.

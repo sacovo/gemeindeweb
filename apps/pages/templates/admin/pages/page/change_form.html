@@ -1,0 +1,6 @@
+{% extends "admin/change_form.html" %}
+{% block field_sets %}{% with has_conditional_display=adminform.model_admin.conditional_fields %}{% for fieldset in adminform %}{% if fieldset.name == "Inhalt" %}
+<section class="pb-section" aria-labelledby="pb-inhalt"><h2 id="pb-inhalt">Inhalt</h2>
+{% for error in adminform.form.blocks.errors %}<p class="pb-error">{{ error }}</p>{% endfor %}
+{{ adminform.form.blocks }}</section>{% else %}{% include "admin/includes/fieldset.html" %}{% endif %}{% endfor %}{% endwith %}
+{{ adminform.form.revision }}<datalist id="seiten-adressen">{% for url, title in addresses %}<option value="{{ url }}">{{ title }}</option>{% endfor %}</datalist>{% endblock %}

@@ -164,8 +164,8 @@ def test_publish_and_unpublish_actions_require_post_and_permission():
     publish_url = reverse("admin:notices_notice_publish_notice", args=[notice.pk])
     unpublish_url = reverse("admin:notices_notice_unpublish_notice", args=[notice.pk])
 
-    editor = _staff_with_perms(("notices", "view_notice"), ("notices", "change_notice"))
-    readonly = _staff_with_perms(("notices", "view_notice"))
+    editor = _staff_with_perms(("notices", "view_notice"), ("notices", "change_notice"), ("notices", "publish_notice"))
+    readonly = _staff_with_perms(("notices", "view_notice"), ("notices", "change_notice"))
     editor_client = _client_for(editor)
     readonly_client = _client_for(readonly)
 
@@ -416,7 +416,7 @@ def test_plain_notice_gets_no_made_up_deadline(admin_client):
 
 
 def test_changing_the_kind_removes_hidden_names(admin_client, client):
-    notice = _make_notice(is_published=True)
+    notice = _make_notice(is_published=False)
     data = _notice_data(kind="beschluss", is_published="on", published_on=notice.published_on.isoformat())
     data["public_until"] = (timezone.localdate() + timedelta(days=30)).isoformat()
     assert admin_client.post(reverse("admin:notices_notice_change", args=[notice.pk]), data).status_code == 302

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Angaben prüfen: {{ form }}{% endblock %}
+{% block crumbs %}{% include "forms/_crumbs.html" %}{% endblock %}
+{% block h1 %}Stimmt alles?{% endblock %}
+{% block band %}<p class="lead">Noch ist nichts gesendet. Prüfen Sie Ihre Angaben für «{{ form }}».</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% include "forms/_dry.html" %}
+{% include "forms/_answers.html" %}
+<form class="form" method="post" action="{{ form.get_absolute_url }}">
+<input type="hidden" name="seite" value="{{ token }}">
+{% for name, value in entry.hidden_pairs %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+<div class="buttons"><button name="schritt" value="senden">Absenden</button><button class="button quiet" name="schritt" value="zurueck">Angaben ändern</button></div>
+</form></div>
+{% include "_contact.html" with department=form.department %}</div>{% endblock %}

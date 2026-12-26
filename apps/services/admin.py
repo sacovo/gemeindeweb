@@ -78,7 +78,10 @@ class ServiceAdmin(ContentAdmin):
     conditional_fields = {"action_url": "action != 'contact'"}
     fieldsets = [
         (None, {"fields": ["title", "slug", "summary", "description"]}),
-        ("Ablauf", {"fields": ["requirements", ("cost", "duration"), ("action", "action_url"), "button_label"]}),
+        (
+            "Ablauf",
+            {"fields": ["requirements", ("cost", "duration"), ("action", "action_url"), ("form", "button_label")]},
+        ),
         ("Zuordnung", {"fields": ["department", "topics", "keywords", "top_position"]}),
         ("Status", {"fields": [("is_published", "reviewed_on")]}),
     ]

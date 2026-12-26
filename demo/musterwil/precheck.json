@@ -1,0 +1,72 @@
+{
+  "invented": true,
+  "measures": {
+    "ueberbauung": {"as_percent": true},
+    "gruen": {"as_percent": true}
+  },
+  "kinds": {
+    "gross": ["Neu bauen", "Anbauen oder umbauen"],
+    "klein": ["Etwas Kleines bauen"]
+  },
+  "zones": [
+    {
+      "name": "Wohnzone 2",
+      "code": "W2",
+      "type_codes": "1101",
+      "url": "https://example.org/bau-und-nutzungsordnung",
+      "checked_on": -40,
+      "rules": [
+        {"measure": "hoehe", "for": "gross", "comparison": "max", "maximum": "9.2", "article": "Beispielregel 21"},
+        {"measure": "geschosse", "for": "gross", "comparison": "max", "maximum": "2", "article": "Beispielregel 21"},
+        {"measure": "grenzabstand_klein", "for": "gross", "comparison": "min", "minimum": "3.8", "article": "Beispielregel 22"},
+        {"measure": "grenzabstand_gross", "for": "gross", "comparison": "min", "minimum": "7.6", "article": "Beispielregel 22"},
+        {"measure": "laenge", "for": "gross", "comparison": "max", "maximum": "23", "article": "Beispielregel 23"},
+        {"measure": "ueberbauung", "for": "gross", "comparison": "max", "maximum": "27", "article": "Beispielregel 24"},
+        {"measure": "dachform", "for": "gross", "comparison": "list", "allowed": "Satteldach\nWalmdach\nFlachdach", "article": "Beispielregel 25"},
+        {"measure": "dachneigung", "for": "gross", "comparison": "range", "minimum": "18", "maximum": "43", "article": "Beispielregel 25"},
+        {"measure": "grundflaeche", "for": "klein", "comparison": "max", "maximum": "22", "article": "Beispielregel 31", "measured": "Länge mal Breite, aussen gemessen. Ist die Baute grösser, gelten die Regeln für «Neu bauen»."},
+        {"measure": "hoehe", "for": "klein", "comparison": "max", "maximum": "3.1", "article": "Beispielregel 31"},
+        {"measure": "grenzabstand_klein", "for": "klein", "comparison": "min", "minimum": "1.7", "article": "Beispielregel 32"}
+      ]
+    },
+    {
+      "name": "Wohn- und Gewerbezone 3",
+      "code": "WG3",
+      "type_codes": "1301",
+      "url": "https://example.org/bau-und-nutzungsordnung",
+      "checked_on": -40,
+      "rules": [
+        {"measure": "hoehe", "for": "gross", "comparison": "max", "maximum": "12.7", "article": "Beispielregel 21"},
+        {"measure": "geschosse", "for": "gross", "comparison": "max", "maximum": "3", "article": "Beispielregel 21"},
+        {"measure": "grenzabstand_klein", "for": "gross", "comparison": "min", "minimum": "4.7", "article": "Beispielregel 22"},
+        {"measure": "laenge", "for": "gross", "comparison": "max", "maximum": "38", "article": "Beispielregel 23"},
+        {"measure": "gruen", "for": "gross", "comparison": "min", "minimum": "19", "article": "Beispielregel 24"},
+        {"measure": "grundflaeche", "for": "klein", "comparison": "max", "maximum": "22", "article": "Beispielregel 31"},
+        {"measure": "hoehe", "for": "klein", "comparison": "max", "maximum": "3.1", "article": "Beispielregel 31"},
+        {"measure": "grenzabstand_klein", "for": "klein", "comparison": "min", "minimum": "1.7", "article": "Beispielregel 32"}
+      ]
+    },
+    {
+      "name": "Kernzone",
+      "code": "K",
+      "type_codes": "1401",
+      "url": "https://example.org/bau-und-nutzungsordnung",
+      "checked_on": -40,
+      "rules": [
+        {"measure": "hoehe", "for": "gross", "comparison": "max", "maximum": "11.3", "article": "Beispielregel 21"},
+        {"measure": "grenzabstand_klein", "for": "gross", "comparison": "min", "minimum": "2.9", "article": "Beispielregel 22"},
+        {"measure": "dachform", "for": "gross", "comparison": "office", "article": "Beispielregel 26", "measured": "Im Dorfkern schaut die Bauverwaltung jedes Dach zusammen mit den Nachbarhäusern an."},
+        {"measure": "dachneigung", "for": "gross", "comparison": "range", "minimum": "34", "maximum": "46", "article": "Beispielregel 26"}
+      ]
+    },
+    {
+      "name": "Zone für öffentliche Bauten und Anlagen",
+      "code": "OeBA",
+      "type_codes": "1501",
+      "url": "https://example.org/bau-und-nutzungsordnung",
+      "rules": [
+        {"measure": "hoehe", "for": "gross", "comparison": "max", "maximum": "13.4", "article": "Beispielregel 21"}
+      ]
+    }
+  ]
+}

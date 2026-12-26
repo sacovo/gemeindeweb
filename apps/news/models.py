@@ -5,19 +5,20 @@ from django.utils import timezone
 from django.utils.formats import date_format
 
 from apps.core.models import HtmlField
+from apps.core.personal_data import PersonalData, PersonalDataQuerySet
 
 
-class ArticleQuerySet(models.QuerySet):
+class ArticleQuerySet(PersonalDataQuerySet):
     def published(self, today=None):
         today = today or timezone.localdate()
-        return self.filter(published_on__lte=today)
+        return self.not_expired().filter(published_on__lte=today)
 
     def scheduled(self, today=None):
         today = today or timezone.localdate()
         return self.filter(published_on__gt=today)
 
 
-class Article(models.Model):
+class Article(PersonalData):
     title = models.CharField("Titel", max_length=240)
     published_on = models.DateField("Datum", default=timezone.localdate)
     body = HtmlField("Text", blank=True)
@@ -25,7 +26,8 @@ class Article(models.Model):
 
     objects = ArticleQuerySet.as_manager()
 
-    class Meta:
+    class Meta(PersonalData.Meta):
+        abstract = False
         ordering = ["-published_on", "-pk"]
         verbose_name = "Neuigkeit"
         verbose_name_plural = "Neuigkeiten"
@@ -41,15 +43,22 @@ class Article(models.Model):
         return reverse("article", args=[self.pk])
 
     def search_document(self):
-        if self.published_on > timezone.localdate():
+        if self.published_on > timezone.localdate() or self.is_expired:
             return None
-        return {"kind": "Aktuelles", "title": self.title, "summary": "", "body": self.body, "date": self.published_on}
+        return {
+            "kind": "Aktuelles",
+            "title": self.title,
+            "summary": "",
+            "body": self.body,
+            "date": self.published_on,
+            "visible_until": self.last_public_day,
+        }
 
 
-class EventQuerySet(models.QuerySet):
+class EventQuerySet(PersonalDataQuerySet):
     def upcoming(self):
         today = timezone.localdate()
-        return self.filter(Q(starts_on__gte=today) | Q(ends_on__gte=today)).order_by("starts_on", "title")
+        return self.not_expired().filter(Q(starts_on__gte=today) | Q(ends_on__gte=today)).order_by("starts_on", "title")
 
     def starting(self):
         """Without series that began earlier; they would fill every list for years."""
@@ -59,7 +68,7 @@ class EventQuerySet(models.QuerySet):
         return self.upcoming().filter(starts_on__lt=timezone.localdate()).order_by("ends_on", "title")
 
 
-class Event(models.Model):
+class Event(PersonalData):
     title = models.CharField("Titel", max_length=240)
     starts_on = models.DateField("Von")
     ends_on = models.DateField("Bis", null=True, blank=True)
@@ -70,7 +79,8 @@ class Event(models.Model):
 
     objects = EventQuerySet.as_manager()
 
-    class Meta:
+    class Meta(PersonalData.Meta):
+        abstract = False
         ordering = ["starts_on", "title"]
         verbose_name = "Veranstaltung"
         verbose_name_plural = "Veranstaltungen"
@@ -93,11 +103,13 @@ class Event(models.Model):
         }
 
     def search_document(self):
+        if self.is_expired:
+            return None
         return {
             "kind": "Veranstaltung",
             "title": self.title,
             "summary": self.location,
             "body": self.description,
             "date": self.starts_on,
-            "visible_until": self.ends_on or self.starts_on,
+            "visible_until": min(filter(None, [self.ends_on or self.starts_on, self.last_public_day])),
         }

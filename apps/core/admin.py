@@ -13,7 +13,12 @@ from unfold.enums import ActionVariant
 from unfold.forms import AdminPasswordChangeForm, BaseDialogForm, UserChangeForm, UserCreationForm
 from unfold.widgets import UnfoldAdminTextareaWidget
 
-from .models import HtmlField, LegacyRedirect, OpeningHours, SiteConfig
+from apps.pages.embeds import PROVIDERS
+from apps.pii.admin import PersonalDataCheckMixin
+
+from .models import Erasure, HtmlField, LegacyRedirect, OpeningHours, SiteConfig
+from .modules import BFS_MODULES, MODULES
+from .personal_data import PersonalData
 
 
 def action_redirect(request, url):
@@ -44,6 +49,32 @@ class ContentAdmin(ModelAdmin):
         return super().changeform_view(request, object_id, form_url, extra_context)
 
 
+class PersonalDataFilter(admin.SimpleListFilter):
+    title = "Personendaten"
+    parameter_name = "personendaten"
+
+    def lookups(self, request, model_admin):
+        return [("offen", "Frage offen"), ("yes", "Ja"), ("no", "Nein")]
+
+    def queryset(self, request, queryset):
+        value = self.value()
+        return queryset.filter(personal_data="" if value == "offen" else value) if value else queryset
+
+
+class PersonalDataAdmin(PersonalDataCheckMixin, ContentAdmin):
+    """For models based on PersonalData. The date only shows when it is needed. "Nein" is checked by apps.pii."""
+
+    conditional_fields = {"delete_on": "personal_data == 'yes'"}
+
+    def formfield_for_choice_field(self, db_field, request, **kwargs):
+        if db_field.name == "personal_data":
+            kwargs["choices"] = [("", "Bitte wählen"), *PersonalData.Answer.choices]
+        return super().formfield_for_choice_field(db_field, request, **kwargs)
+
+    def get_list_filter(self, request):
+        return [*super().get_list_filter(request), PersonalDataFilter]
+
+
 class HoursInline(TabularInline):
     model = OpeningHours
     extra = 0
@@ -64,8 +95,36 @@ class EmergencyMessageForm(BaseDialogForm):
             self.fields["emergency_message"].initial = SiteConfig.load().emergency_message
 
 
+class SiteConfigForm(forms.ModelForm):
+    modules = forms.MultipleChoiceField(
+        label="Module",
+        required=False,
+        choices=[(key, f"{name}: {text}") for key, (name, text) in MODULES.items()],
+        widget=forms.CheckboxSelectMultiple,
+    )
+
+    embed_providers = forms.MultipleChoiceField(
+        label="Videos und Karten von anderen Anbietern",
+        required=False,
+        choices=[(p.key, f"{p.name} ({p.owner})") for p in PROVIDERS.values()],
+        widget=forms.CheckboxSelectMultiple,
+        help_text="Abgewählt: Schon eingebettete Inhalte zeigen sofort nur noch den Link.",
+    )
+
+    class Meta:
+        model = SiteConfig
+        fields = ["modules", "embed_providers"]
+
+    def clean(self):
+        data = super().clean()
+        if any(key in BFS_MODULES for key in data.get("modules") or []) and not data.get("bfs_number"):
+            self.add_error("bfs_number", "Die Module brauchen die BFS-Nummer.")
+        return data
+
+
 @admin.register(SiteConfig)
 class SiteConfigAdmin(ModelAdmin):
+    form = SiteConfigForm
     inlines = [HoursInline]
     autocomplete_fields = ["building_department"]
     actions_detail = ["set_emergency_message"]
@@ -79,9 +138,21 @@ class SiteConfigAdmin(ModelAdmin):
             },
         ),
         ("Baugesuche", {"classes": ["tab"], "fields": ["objection_authority", "building_department"]}),
+        ("Module", {"classes": ["tab"], "fields": ["modules", "bfs_number", "example_place"]}),
+        ("Einbetten", {"classes": ["tab"], "fields": ["embed_providers"]}),
         (
             "Einstellungen",
-            {"classes": ["tab"], "fields": ["accent", "portal_url", "original_url", "is_prototype"]},
+            {
+                "classes": ["tab"],
+                "fields": [
+                    "accent",
+                    "portal_url",
+                    "original_url",
+                    "is_prototype",
+                    "four_eyes_notices",
+                    "upload_answer_days",
+                ],
+            },
         ),
     ]
 
@@ -123,6 +194,26 @@ class SiteConfigAdmin(ModelAdmin):
         else:
             self.message_user(request, "Notfallmeldung aufgehoben.", messages.SUCCESS)
         return action_redirect(request, reverse("admin:core_siteconfig_change", args=[config.pk]))
+
+
+@admin.register(Erasure)
+class ErasureAdmin(ModelAdmin):
+    list_display = ["kind", "object_id", "due_on", "erased_at"]
+    list_filter = ["kind"]
+    readonly_fields = ["kind", "object_id", "due_on", "erased_at"]
+    actions = None
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def delete_queryset(self, request, queryset):
+        raise PermissionDenied
 
 
 @admin.register(LegacyRedirect)

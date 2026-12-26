@@ -1,0 +1,2 @@
+{% if original %}<section class="entry"><h2 class="entry-title">Liste für den Hauswart</h2>
+{% if feed_link %}<p>Dieser private Link zeigt die Belegung zum Ausdrucken und als Kalender. Er zeigt nicht, wer reserviert hat, ausser Sie erlauben es bei einer Reservation.</p><p class="entry-actions"><a href="{{ feed_link }}" rel="noreferrer">{{ feed_link }}</a></p>{% else %}<p>Noch kein Link. Erstellen Sie ihn oben mit «Link für den Hauswart».</p>{% endif %}</section>{% endif %}

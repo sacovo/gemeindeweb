@@ -1,10 +1,12 @@
 from datetime import timedelta
 
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
 
 from apps.core.models import HtmlField
+from apps.core.personal_data import PersonalData, PersonalDataQuerySet
 
 
 class SessionQuerySet(models.QuerySet):
@@ -65,7 +67,7 @@ class Session(models.Model):
         }
 
 
-class Business(models.Model):
+class Business(PersonalData):
     number = models.CharField("Nummer", max_length=20, unique=True)
     title = models.CharField("Titel", max_length=400)
     kind = models.CharField("Art", max_length=60)
@@ -73,7 +75,10 @@ class Business(models.Model):
     summary = HtmlField("Worum geht es?", blank=True, help_text="Zwei bis drei Sätze in einfacher Sprache.")
     sessions = models.ManyToManyField(Session, blank=True, related_name="business", verbose_name="Sitzungen")
 
-    class Meta:
+    objects = PersonalDataQuerySet.as_manager()
+
+    class Meta(PersonalData.Meta):
+        abstract = False
         ordering = ["-date", "-number"]
         verbose_name = "Geschäft"
         verbose_name_plural = "Geschäfte"
@@ -85,6 +90,8 @@ class Business(models.Model):
         return reverse("business", args=[self.number])
 
     def search_document(self):
+        if self.is_expired:
+            return None
         return {
             "kind": "Politik",
             "title": self.title,
@@ -92,18 +99,67 @@ class Business(models.Model):
             "body": self.summary,
             "keywords": self.number,
             "date": self.date,
+            "visible_until": self.last_public_day,
         }
 
 
-class BusinessDocument(models.Model):
+class BusinessDocumentQuerySet(PersonalDataQuerySet):
+    def not_expired(self):
+        """A document is only as public as its file, and without a file or an address there is nothing to show."""
+        return (
+            super()
+            .not_expired()
+            .exclude(file__personal_data="yes", file__delete_on__lte=timezone.localdate())
+            .exclude(file__isnull=False, file__personal_data="")
+            .exclude(url="", file=None)
+        )
+
+
+class BusinessDocument(PersonalData):
     business = models.ForeignKey(Business, models.CASCADE, related_name="documents")
     title = models.CharField("Titel", max_length=300)
-    url = models.URLField("Adresse", max_length=500)
+    url = models.URLField("Adresse", max_length=500, blank=True)
+    file = models.ForeignKey(
+        "pages.Media",
+        models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="Datei",
+        help_text="Aus der Mediathek. Geht der Adresse vor.",
+    )
 
-    class Meta:
+    objects = BusinessDocumentQuerySet.as_manager()
+
+    class Meta(PersonalData.Meta):
+        abstract = False
         ordering = ["pk"]
         verbose_name = "Dokument"
         verbose_name_plural = "Dokumente"
+
+    def clean(self):
+        if self.file:
+            if self.file.is_expired:
+                raise ValidationError({"file": "Diese Datei ist abgelaufen."})
+            if not self.file.personal_data:
+                raise ValidationError({"file": "Bei dieser Datei ist die Frage nach Personendaten noch offen."})
+            if self.file.personal_data == "yes":
+                # The document cannot be less personal than its file, nor stay longer.
+                self.personal_data = "yes"
+                self.delete_on = min(filter(None, [self.delete_on, self.file.delete_on]))
+        elif not self.url:
+            raise ValidationError({"url": "Adresse angeben oder eine Datei wählen."})
+        super().clean()
+
+    @classmethod
+    def pii_public(cls):
+        return cls.objects.not_expired()
+
+    def pii_library(self):
+        return self.file.pii_files() if self.file else []
+
+    def pii_admin_url(self, request=None):
+        return reverse("admin:politics_business_change", args=[self.business_id]) + "#documents"
 
     def __str__(self):
         return self.title

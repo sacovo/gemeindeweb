@@ -1,0 +1,10 @@
+{% extends "permits/_step.html" %}{% block step %}
+{% if conflict %}<section class="note"><h2>Jemand anderes hat diese Seite inzwischen geändert</h2><p>Ihre Angaben stehen noch im Formular. Speichern Sie nochmals, dann gelten sie. Gespeichert ist im Moment:</p>
+<dl class="answers">{% for label, text in theirs %}<div><dt>{{ label }}</dt><dd>{{ text|linebreaksbr }}</dd></div>{% endfor %}</dl></section>{% endif %}
+<form class="form" method="post"><input type="hidden" name="stand" value="{{ revision }}">
+{% if kinds is not None %}<fieldset class="field" id="art-feld"><legend>Was planen Sie?</legend><p class="hint" id="art-hilfe">Davon hängt ab, welche Unterlagen Sie brauchen.</p>
+<div class="choices">{% for k in kinds %}<label class="choice" for="art{% if not forloop.first %}-{{ k.pk }}{% endif %}"><input type="radio" id="art{% if not forloop.first %}-{{ k.pk }}{% endif %}" name="art" value="{{ k.pk }}"{% if k.pk == kind %} checked{% endif %}> <span><strong>{{ k }}</strong>{% if k.examples %}<br>{{ k.examples }}{% endif %}</span></label>{% endfor %}</div></fieldset>{% endif %}
+{% for q in entry.questions %}{% include "forms/_question.html" %}{% endfor %}
+{% if parcel_link %}<p><a href="{{ parcel_link.url }}">{{ parcel_link.label }}</a></p>{% endif %}
+<div class="buttons"><button name="weiter" value="weiter">Speichern und weiter</button><button class="button quiet" name="weiter" value="spaeter">Speichern und später weitermachen</button></div>
+</form>{% if address_search %}<span hidden data-addresses="{{ address_search }}" data-street="strasse" data-parcel="parzelle"></span>{% endif %}{% endblock %}

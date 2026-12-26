@@ -1,0 +1,89 @@
+[
+  {
+    "title": "Hund anmelden",
+    "intro": "Melden Sie Ihren Hund innert zehn Tagen an, nachdem er bei Ihnen eingezogen ist.",
+    "department": "einwohnerdienste",
+    "services": ["hund-anmelden"],
+    "confirmation": "Wir tragen den Hund ein und schicken Ihnen die Rechnung für die Hundesteuer per Post.",
+    "fields": [
+      {"kind": "text", "label": "Ihr Vor- und Nachname", "autofill": "name"},
+      {"kind": "address", "label": "Ihre Adresse"},
+      {"kind": "email", "label": "Ihre E-Mail", "send_confirmation": true},
+      {"kind": "phone", "label": "Ihre Telefonnummer", "required": false, "help_text": "Für Rückfragen."},
+      {"kind": "text", "label": "Name des Hundes", "maximum": 60},
+      {"kind": "text", "label": "Nummer des Mikrochips", "maximum": 15, "help_text": "15 Ziffern, sie steht im Heimtierausweis."},
+      {"kind": "date", "label": "Seit wann lebt der Hund bei Ihnen?", "days": "past"},
+      {"kind": "choice", "label": "Woher kommt der Hund?", "options": ["Aus der Schweiz", "Aus dem Ausland"]},
+      {"kind": "text", "label": "Aus welchem Land?", "maximum": 80, "show_if": ["Woher kommt der Hund?", "Aus dem Ausland"]},
+      {"kind": "file", "label": "Heimtierausweis", "required": false, "maximum": 2, "help_text": "Ein Foto genügt."}
+    ]
+  },
+  {
+    "title": "Schaden an Strasse oder Beleuchtung melden",
+    "intro": "Bei Gefahr rufen Sie bitte an, statt das Formular auszufüllen.",
+    "department": "werkhof",
+    "services": ["schaden-an-strasse-oder-beleuchtung-melden"],
+    "confirmation": "Der Werkhof schaut sich die Stelle innert drei Arbeitstagen an.",
+    "fields": [
+      {"kind": "choice", "label": "Was ist kaputt?", "options": ["Strasse oder Trottoir", "Strassenlampe", "Signal oder Tafel", "Etwas anderes"]},
+      {"kind": "text", "label": "Nummer der Lampe", "required": false, "maximum": 20, "help_text": "Sie steht auf einem Schild am Mast.", "show_if": ["Was ist kaputt?", "Strassenlampe"]},
+      {"kind": "text", "label": "Was genau?", "show_if": ["Was ist kaputt?", "Etwas anderes"]},
+      {"kind": "text", "label": "Wo ist es?", "help_text": "Strasse und Hausnummer, oder was in der Nähe steht."},
+      {"kind": "long", "label": "Beschreibung", "required": false, "maximum": 1000},
+      {"kind": "file", "label": "Fotos", "required": false, "maximum": 3, "help_text": "Bitte ohne Personen und Autonummern."},
+      {"kind": "email", "label": "E-Mail für Rückfragen", "required": false, "send_confirmation": true}
+    ]
+  },
+  {
+    "title": "Kleine Bauvorhaben melden",
+    "intro": "Für Gartenhaus, Sitzplatz oder Zaun. Wir sagen Ihnen, ob eine Meldung reicht.",
+    "department": "bauverwaltung",
+    "services": ["kleine-bauvorhaben-melden"],
+    "check_step": true,
+    "keep_days": 90,
+    "confirmation": "Sie erhalten innert zehn Arbeitstagen eine Antwort. Beginnen Sie erst danach mit dem Bau.",
+    "fields": [
+      {"kind": "choice", "label": "Was möchten Sie bauen?", "options": ["Gartenhaus oder Schopf", "Sitzplatz oder Pergola", "Zaun oder Mauer", "Etwas anderes"]},
+      {"kind": "text", "label": "Beschreiben Sie es kurz", "show_if": ["Was möchten Sie bauen?", "Etwas anderes"]},
+      {"kind": "number", "label": "Höhe in Metern", "minimum": 0, "maximum": 20, "help_text": "An der höchsten Stelle, zum Beispiel 2,5."},
+      {"kind": "number", "label": "Grundfläche in Quadratmetern", "minimum": 0, "maximum": 500, "required": false},
+      {"kind": "date", "label": "Wann möchten Sie beginnen?", "days": "future"},
+      {"kind": "file", "label": "Skizze mit Massen", "maximum": 5, "help_text": "Auch von Hand gezeichnet."},
+      {"kind": "text", "label": "Ihr Vor- und Nachname", "autofill": "name"},
+      {"kind": "address", "label": "Adresse des Grundstücks"},
+      {"kind": "email", "label": "Ihre E-Mail", "send_confirmation": true},
+      {"kind": "consent", "label": "Mir gehört das Grundstück, oder ich habe das Einverständnis der Eigentümerschaft."}
+    ]
+  },
+  {
+    "title": "Bei der Feuerwehr mitmachen",
+    "intro": "Sagen Sie uns, wie wir Sie erreichen. Wir laden Sie zu einer Übung ein, ganz unverbindlich.",
+    "department": "gemeindekanzlei",
+    "services": ["bei-der-feuerwehr-mitmachen"],
+    "max_entries": 40,
+    "confirmation": "Das Kommando meldet sich innert einer Woche und lädt Sie zur nächsten Übung ein.",
+    "fields": [
+      {"kind": "text", "label": "Vorname", "autofill": "given-name"},
+      {"kind": "text", "label": "Nachname", "autofill": "family-name"},
+      {"kind": "date", "label": "Geburtsdatum", "days": "past", "autofill": "bday"},
+      {"kind": "phone", "label": "Telefon"},
+      {"kind": "multi", "label": "Was interessiert Sie?", "options": ["Löschen und retten", "Fahren", "Sanität", "Verkehr regeln", "Weiss ich noch nicht"]},
+      {"kind": "choice", "label": "Arbeiten Sie tagsüber in Musterwil?", "options": ["Ja", "Nein"], "required": false},
+      {"kind": "long", "label": "Fragen an uns", "required": false}
+    ]
+  },
+  {
+    "title": "Bibliotheksabo lösen",
+    "intro": "Das Abo ist sofort gültig. Den Ausweis holen Sie beim ersten Besuch ab.",
+    "department": "bibliothek",
+    "services": ["bibliotheksabo-loesen"],
+    "confirmation": "Ihr Ausweis liegt ab morgen in der Bibliothek bereit. Dort bezahlen Sie auch.",
+    "fields": [
+      {"kind": "choice", "label": "Für wen ist das Abo?", "options": ["Für mich", "Für ein Kind bis 18 Jahre"]},
+      {"kind": "text", "label": "Name des Kindes", "show_if": ["Für wen ist das Abo?", "Für ein Kind bis 18 Jahre"]},
+      {"kind": "text", "label": "Ihr Vor- und Nachname", "autofill": "name"},
+      {"kind": "address", "label": "Ihre Adresse"},
+      {"kind": "email", "label": "Ihre E-Mail", "send_confirmation": true}
+    ]
+  }
+]

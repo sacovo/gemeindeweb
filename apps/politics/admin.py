@@ -1,11 +1,14 @@
 from datetime import timedelta
 
 from django.contrib import admin
+from django.http import HttpResponseRedirect
+from django.urls import reverse
 from django.utils import timezone
 from unfold.admin import TabularInline
-from unfold.decorators import display
+from unfold.decorators import action, display
 
-from apps.core.admin import ContentAdmin
+from apps.assist.models import AssistSettings
+from apps.core.admin import ContentAdmin, PersonalDataAdmin
 
 from .models import Business, BusinessDocument, Session
 
@@ -45,15 +48,29 @@ class SessionAdmin(ContentAdmin):
 
 class DocumentInline(TabularInline):
     model = BusinessDocument
+    autocomplete_fields = ["file"]
     extra = 0
     tab = True
     show_count = True
 
 
 @admin.register(Business)
-class BusinessAdmin(ContentAdmin):
+class BusinessAdmin(PersonalDataAdmin):
     list_display = ["number", "title", "kind", "date"]
     list_filter = ["kind"]
     search_fields = ["number", "title"]
     autocomplete_fields = ["sessions"]
     inlines = [DocumentInline]
+    actions_detail = ["suggest_summary"]
+
+    def get_actions_detail(self, request, object_id):
+        """Only with the AI help switched on, and only as long as the field is empty."""
+        actions = super().get_actions_detail(request, object_id)
+        business = Business.objects.filter(pk=object_id).first() if str(object_id).isdigit() else None
+        if business and not business.summary.strip() and AssistSettings.load().is_ready:
+            return actions
+        return [a for a in actions if not a.action_name.endswith("suggest_summary")]
+
+    @action(description="Kurzbeschreibung vorschlagen", icon="auto_awesome", permissions=["change"])
+    def suggest_summary(self, request, object_id):
+        return HttpResponseRedirect(reverse("admin:assist_summary", args=[object_id]))

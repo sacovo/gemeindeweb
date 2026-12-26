@@ -1,0 +1,1 @@
+{% load ui pages %}<ol class="steps">{% for i in data.items %}<li><h{{ level }}>{{ i.title }}</h{{ level }}>{% if i.text %}{{ i.text|plain_text }}{% endif %}{% if i.url %}<p class="actions"><a href="{{ i.url|target }}">{{ i.link_label|default:i.title }}</a></p>{% endif %}</li>{% endfor %}</ol>

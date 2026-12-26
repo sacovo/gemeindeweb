@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load static ui %}{% block title %}{% if problem %}Fehler: {% endif %}{% if dossier.is_application %}Baugesuch{% else %}Voranfrage{% endif %} {{ dossier }}{% endblock %}
+{% block head %}<script src="{% static 'js/permits.js' %}" defer></script>{% endblock %}
+{% block crumbs %}{% include "permits/_crumbs.html" %}{% endblock %}
+{% block h1 %}{% if demo %}So sähe die Bestätigung aus{% elif request_text %}Wir brauchen noch etwas{% elif dossier.is_application and not dossier.signed_on %}Jetzt fehlen die Unterschriften{% else %}Ihre Angaben sind angekommen{% endif %}{% endblock %}
+{% block band %}{% if demo %}<p class="lead"><strong>Das ist eine Demo. Die Gemeinde hat nichts erhalten.</strong></p>{% endif %}<p class="lead">Referenznummer</p><p class="reference">{{ dossier }}</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% if request_text %}<section class="first"><h2>{{ conf.office }} schreibt</h2><p>{{ request_text|linebreaksbr }}</p></section>
+{% include "permits/_slot.html" with slot=open_slot %}<p class="hint" id="grenzen">PDF, JPG oder PNG.</p>
+<form class="form" method="post" action="{% url 'permit_supplement' dossier.token %}"><div class="field"><label for="antwort">Ihre Antwort <span class="optional">(freiwillig)</span></label><textarea id="antwort" name="antwort" rows="4" maxlength="3000"></textarea></div>
+<button>Antwort und Dateien senden</button></form>{% endif %}
+{% if dossier.is_application %}{% if dossier.signed_on %}<section><h2>Stand</h2><p>Das unterschriebene Exemplar ist am {{ dossier.signed_on|date:"j. F Y" }} bei uns eingetroffen. Wir melden uns, wenn wir Fragen haben.</p></section>
+{% else %}<section><h2>So geht es weiter</h2><ol class="steps">
+<li><h3>PDF ausdrucken</h3><p>{% if conf.copies > 1 %}Drucken Sie es {{ conf.copies }}-mal aus.{% else %}Ein Exemplar genügt.{% endif %}</p><p><a class="button" href="{% url 'permit_pdf' dossier.token %}">PDF herunterladen</a></p></li>
+<li><h3>Unterschreiben lassen</h3><p>Auf der letzten Seite steht, wer unterschreiben muss.</p></li>
+<li><h3>Per Post senden oder vorbeibringen</h3><address>{% for line in conf.address_lines %}{{ line }}<br>{% endfor %}</address></li></ol>
+<p class="note">Gültig wird das Gesuch erst, wenn die Gemeinde das unterschriebene Exemplar hat. Fragen Sie die Bauverwaltung, ob Sie auch die Pläne ausdrucken und unterschreiben müssen.</p></section>{% endif %}
+{% else %}<section><h2>So geht es weiter</h2><p>{{ conf.office }} liest Ihre Voranfrage und antwortet Ihnen. Eine Voranfrage hat keine rechtliche Wirkung und ersetzt kein Baugesuch.</p>
+<p><a href="{% url 'permit_pdf' dossier.token %}">Ihre Voranfrage als PDF</a></p></section>{% endif %}
+{% if files %}<section><h2>Ihre Dateien</h2><ul>{% for f in files %}{% if f.is_sent %}<li>{% if demo %}{{ f.name }}{% else %}<a href="{% url 'permit_file' dossier.token f.pk %}">{{ f.name }}</a>{% endif %}, {{ f.size|filesizeformat }}</li>{% endif %}{% endfor %}</ul></section>{% endif %}
+{% if not demo %}<p class="meta">Dieser Link gilt bis {{ dossier.link_until|date:"j. F Y" }}.</p>{% endif %}</div>
+{% include "_contact.html" %}</div>{% endblock %}

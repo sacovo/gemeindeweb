@@ -74,4 +74,8 @@ def rich(html):
 @register.simple_tag(takes_context=True)
 def section(context, *prefixes):
     """Marks the menu entry of the current section."""
-    return mark_safe('aria-current="true"') if context["request"].path.startswith(prefixes) else ""
+    return (
+        mark_safe('aria-current="true"')
+        if (context.get("nav_path") or context["request"].path).startswith(prefixes)
+        else ""
+    )

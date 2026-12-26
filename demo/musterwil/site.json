@@ -10,6 +10,14 @@
  "council_name": "Gemeindeversammlung",
  "building_department": "bauverwaltung",
  "is_prototype": true,
+ "bfs_number": 782,
+ "example_place": "Guttannen",
+ "modules": [
+  "votes",
+  "parcel",
+  "permits",
+  "view3d"
+ ],
  "hours": [
   [
    0,

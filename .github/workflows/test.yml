@@ -21,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
@@ -28,3 +29,20 @@ jobs:
       - run: uv run python manage.py migrate
       - run: uv run python manage.py makemigrations --check --dry-run
       - run: uv run pytest -q
+  # The image as a server runs it: another user, no debug mode, built static files
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t gemeindeweb --build-arg UV_SYNC_ARGS=--no-dev .
+      - run: |
+          docker network create net
+          docker run -d --network net --name db -e POSTGRES_USER=gemeinde -e POSTGRES_PASSWORD=gemeinde -e POSTGRES_DB=gemeinde postgres:17-alpine
+          docker run -d --network net --name redis redis:8-alpine
+          until docker exec db pg_isready -h db -U gemeinde; do sleep 1; done
+          docker run -d --network net --name app -p 8000:8000 -e SECRET_KEY=ci-only-not-a-secret-ci-only-not-a-secret -e FORMS_KEY=ci-only-not-a-secret \
+            -e DATABASE_URL=postgres://gemeinde:gemeinde@db:5432/gemeinde -e REDIS_URL=redis://redis:6379/0 -e MEDIA_ROOT=/media -e PRIVATE_ROOT=/private \
+            gemeindeweb sh -c "python manage.py migrate --noinput && python manage.py load_commune demo/musterwil && exec gunicorn config.wsgi --bind 0.0.0.0:8000"
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:8000/ && exit 0; sleep 2; done
+          docker logs app; exit 1

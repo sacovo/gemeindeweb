@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Amtliche Ausgabe {{ issue.label }}{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'notices' %}">Amtliche Mitteilungen</a> / <a href="{% url 'issues' %}">Ausgaben</a></p>{% endblock %}
+{% block h1 %}Amtliche Ausgabe {{ issue.label }}{% endblock %}
+{% block band %}<p class="lead">Erschienen am {{ issue.date|date:"l, j. F Y" }}</p>{% endblock %}
+{% block content %}<div class="body"><section><h2>Ausgabe</h2>{% include "publications/_file.html" with doc=main %}</section>
+{% if attachments %}<section><h2>Beilagen</h2><p>Mitteilungen mit Personendaten erscheinen einzeln und werden nach Ablauf gelöscht.</p>
+<ul class="list">{% for doc in attachments %}<li>{% if doc.is_public %}<p class="meta">Öffentlich bis {{ doc.public_until|date:"j. F Y" }}, PDF, {{ doc.size|filesizeformat }}</p><a href="{{ doc.get_absolute_url }}">{{ doc.name }}: {{ doc.notice.title }}</a>{% else %}<p class="meta">Nicht mehr öffentlich</p>{{ doc.name }}{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+<section><h2>Ist mein PDF echt?</h2><p><a href="{% url 'issue_check' %}">Datei prüfen</a>, oder die Prüfsumme (SHA-256) selbst vergleichen:</p><p class="checksum">{{ main.sha256 }}</p></section></div>{% endblock %}

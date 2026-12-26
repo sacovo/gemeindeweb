@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load static %}{% block title %}{% if problems or problem or entry.errors and not quiet %}Fehler: {% endif %}{{ title }}, Schritt {{ number }} von {{ steps|length }}{% endblock %}
+{% block head %}<script src="{% static 'js/forms.js' %}" defer></script><script src="{% static 'js/permits.js' %}" defer></script>{% if address_search %}<script src="{% static 'js/addresses.js' %}" defer></script>{% endif %}{% endblock %}
+{% block crumbs %}{% include "permits/_crumbs.html" %}{% endblock %}
+{% block h1 %}{{ title }}{% endblock %}
+{% block band %}<nav aria-label="Schritte"><ol class="stages">{% for step, label in steps %}<li><a href="{% url 'permit_step' dossier.token step %}"{% if step == name %} aria-current="step"{% endif %}><span class="vh">Schritt </span>{{ forloop.counter }}<span class="stage-name"> {{ label }}</span></a></li>{% endfor %}</ol></nav>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">{% include "permits/_demo.html" %}{% include "permits/_problems.html" %}{% block step %}{% endblock %}</div>
+{% include "_contact.html" %}</div>{% endblock %}

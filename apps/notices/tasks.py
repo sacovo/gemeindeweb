@@ -2,6 +2,8 @@ from celery import shared_task
 from django.db.models import Q
 from django.utils import timezone
 
+from apps.core.personal_data import forget_traces
+
 from .models import Notice
 
 
@@ -13,6 +15,7 @@ def purge_expired():
     )
     count = 0
     for notice in expired:
+        forget_traces(notice)
         notice.title = f"{notice.get_kind_display()} (abgelaufen)"
         notice.applicant = notice.body = notice.location = ""
         notice.is_published = False

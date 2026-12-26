@@ -1,0 +1,5 @@
+{% if problem %}<p>{{ problem }} Das Formular funktioniert trotzdem.{% if row %} Die Angaben stammen vom {{ row.fetched_at|date:"d.m.Y" }}.{% endif %}</p>{% endif %}
+{% if zones %}<p>Zone laut Auszug: {{ zones|join:", " }}</p>
+<p><button type="button" data-geo-fill="{{ location_with_zone }}"><strong>{{ location_with_zone }}</strong> <span>Mit Zone übernehmen</span></button></p>{% elif row %}<p>Der Auszug nennt keine Zone eindeutig. Bitte im Zonenplan nachschauen.</p>{% endif %}
+{% if checks %}<div class="geo-checks"><p><strong>Bitte prüfen</strong> (nur für Sie, nicht für die Mitteilung):</p><ul>{% for c in checks %}<li>{{ c.name }}: {{ c.text }}</li>{% endfor %}</ul></div>{% endif %}
+{% if not hazards_known %}<p>Die Gefahrenkarte steht nicht zur Verfügung. Bitte beim Kanton nachschauen.</p>{% elif unassessed %}<p>Nicht fertig beurteilte Naturgefahren: {{ unassessed|join:", " }}.</p>{% endif %}
