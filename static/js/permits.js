@@ -87,8 +87,13 @@ for (const form of document.querySelectorAll("form.upload")) {
 try {
   const left = sessionStorage.getItem("permit-upload");
   sessionStorage.removeItem("permit-upload");
+  const slot = document.getElementById(location.hash.slice(1)) || document.querySelector(".slot");
+  if (left !== null && slot) {
+    // Reading goes on at the document that was uploaded, not at the top of the page.
+    slot.tabIndex = -1;
+    slot.focus({ preventScroll: true });
+  }
   if (left) {
-    const slot = document.getElementById(location.hash.slice(1)) || document.querySelector(".slot");
     const text = document.createElement("p");
     text.className = "error";
     text.setAttribute("role", "alert");

@@ -1,0 +1,95 @@
+- name: Create the folders
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop: [/srv/gemeindeweb, /srv/gemeindeweb/app, /srv/gemeindeweb/data]
+
+# 1000 is the user "app" in the image.
+- name: Create the folders the app writes to
+  ansible.builtin.file:
+    path: /srv/gemeindeweb/data/{{ item }}
+    state: directory
+    owner: "1000"
+    group: "1000"
+    mode: "0750"
+  loop: [media, private, view3d]
+
+- name: Write the settings of the app
+  ansible.builtin.template:
+    src: app.env.j2
+    dest: /srv/gemeindeweb/app/app.env
+    mode: "0600"
+  no_log: true
+
+- name: Write the password of the database
+  ansible.builtin.copy:
+    dest: /srv/gemeindeweb/app/db.env
+    content: |
+      POSTGRES_USER=gemeinde
+      POSTGRES_DB=gemeinde
+      POSTGRES_PASSWORD={{ postgres_password }}
+    mode: "0600"
+  no_log: true
+
+- name: Look up the version that is installed now
+  ansible.builtin.command: docker inspect -f {% raw %}'{{ .Config.Image }}'{% endraw %} app-web-1
+  register: app_before
+  changed_when: false
+  failed_when: false
+
+- name: Describe the containers of the app
+  ansible.builtin.template:
+    src: compose.yaml.j2
+    dest: /srv/gemeindeweb/app/compose.yaml
+    mode: "0644"
+
+- name: Build the image of this version, if it is not here yet
+  ansible.builtin.shell: >
+    docker image inspect gemeindeweb:{{ app_version }} >/dev/null 2>&1 ||
+    { docker compose build --quiet web && echo built; }
+  args:
+    chdir: /srv/gemeindeweb/app
+  register: app_build
+  changed_when: "'built' in app_build.stdout"
+
+- name: Before another version starts
+  when: app_before.stdout | length > 0 and app_before.stdout != 'gemeindeweb:' ~ app_version
+  block:
+    - name: Make a backup
+      ansible.builtin.systemd:
+        name: gemeindeweb-backup.service
+        state: started
+      when: restic_repository | length > 0
+
+    - name: Stop the old version
+      ansible.builtin.command: docker compose stop web worker beat
+      args:
+        chdir: /srv/gemeindeweb/app
+      changed_when: true
+
+- name: Start the database
+  community.docker.docker_compose_v2:
+    project_src: /srv/gemeindeweb/app
+    services: [db, redis]
+    wait: true
+
+- name: Bring the database to this version
+  ansible.builtin.command: docker compose run --rm --no-deps web python manage.py migrate --noinput
+  args:
+    chdir: /srv/gemeindeweb/app
+  register: app_migrate
+  changed_when: "'Applying' in app_migrate.stdout"
+
+- name: Create new roles for the staff
+  ansible.builtin.command: docker compose run --rm --no-deps web python manage.py sync_roles
+  args:
+    chdir: /srv/gemeindeweb/app
+  register: app_roles
+  changed_when: "'erstellt' in app_roles.stdout or app_roles.stdout is search('\\([1-9][0-9]* Rechte')"
+
+- name: Start the app
+  community.docker.docker_compose_v2:
+    project_src: /srv/gemeindeweb/app
+    wait: true
+    wait_timeout: 180

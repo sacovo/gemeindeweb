@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load static %}{% block title %}{{ report.title }}{% endblock %}{% block head %}<meta name="robots" content="noindex">{% if view %}<script src="{% static 'js/reports.js' %}" defer></script>{% endif %}{% endblock %}
+{% block remark %}{% include "reports/_remark.html" with shows_map=view %}{% endblock %}
+{% block crumbs %}{% include "reports/_crumbs.html" %}{% endblock %}
+{% block h1 %}{{ report.title }}{% endblock %}
+{% block band %}<p class="lead">{{ report.get_status_display }}{% if not report.is_open %} am {{ report.closed_on|date:"j. F Y" }}{% endif %}, gemeldet am {{ report.created_at|date:"j. F Y" }}</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% if thanks %}<p class="note" role="status"><strong>Danke.</strong> {% if demo %}In der Demo zählen wir nicht mit.{% else %}Sie müssen es nicht nochmals melden.{% endif %}</p>{% endif %}
+{% if demo or site.example_place %}<p>Diese Meldung ist erfunden.</p>{% endif %}
+{% if report.answer %}<section><h2>Antwort der Gemeinde</h2><p>{{ report.answer|linebreaksbr }}</p></section>{% endif %}
+<section><h2>Was gemeldet ist</h2>{% if report.public_text %}<p>{{ report.public_text|linebreaksbr }}</p>{% else %}<p>Die Beschreibung ist nicht öffentlich. Wir zeigen Texte{% if conf.takes_photos %} und Fotos{% endif %} erst, wenn wir sie geprüft haben.</p>{% endif %}
+{% if photos %}<ul class="report-photos">{% for p in photos %}<li><a href="{% url 'report_photo' report.pk p.pk 'gross' %}"><img src="{% url 'report_photo' report.pk p.pk 'klein' %}" alt="Foto {{ forloop.counter }} zur Meldung, grösser ansehen" loading="lazy"></a></li>{% endfor %}</ul>{% endif %}</section>
+<section><h2>Ort</h2>{% if view %}{% include "reports/_map.html" with label="Karte mit dem Ort der Meldung" %}{% if report.street %}<p>In der Nähe: {{ report.street }}</p>{% endif %}{% else %}<p>Zu dieser Meldung gibt es keinen Punkt auf der Karte.</p>{% endif %}</section>
+{% if report.is_open and not thanks %}<section><h2>Haben Sie es auch gesehen?</h2><form method="post" action="{% url 'report_seen' report.pk %}"><button>Das habe ich auch gesehen</button></form><p class="meta report-count">{% if report.seen_count %}{{ report.seen_count }} Mal bestätigt. {% endif %}Wir zählen nur, und speichern nicht, wer geklickt hat.</p></section>{% elif report.seen_count %}<p class="meta">{{ report.seen_count }} Mal von anderen bestätigt.</p>{% endif %}</div>
+{% include "_contact.html" %}</div>{% endblock %}

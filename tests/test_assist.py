@@ -3,6 +3,7 @@
 import ast
 import io
 import json
+from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -19,7 +20,7 @@ from apps.assist.waste import checks, imports, plans, proposal
 from apps.assist.waste.dates import easter, find_full, holidays
 from apps.assist.waste.groups import Group, tidy
 from apps.assist.waste.reader import read_reader
-from apps.assist.waste.source import Source, read_pdf, read_text
+from apps.assist.waste.source import SYMBOLS, Source, read_pdf, read_text
 from apps.assist.waste.task import CalendarText
 from apps.politics.models import Business
 from apps.waste.models import CollectionDate, Schedule, ScheduleException, WasteType, Zone
@@ -945,13 +946,86 @@ def test_without_provider_the_checks_still_help(client, clerk, fake, town):
     assert "31.02.2027" in page and "Zuerst korrigieren" not in page and "Bitte prüfen" in page
 
 
+def test_typing_comes_before_the_pdf(client, clerk, town):
+    client.force_login(clerk)
+    page = client.get(reverse("admin:assist_calendarimport_add")).content.decode()
+    places = [page.index(f'id="way-{way}"') for way in ("hand", "text", "pdf")]
+    assert places == sorted(places)
+    assert "Versuch mit einem PDF" in page and page.count("pb-primary") == 1
+
+
+def test_without_provider_only_an_earlier_year_ticks(client, clerk, fake, town):
+    client.force_login(clerk)
+    text = "Kehricht Dorf: jeden Dienstag\nAltpapier und Karton: 09.01.2027, 13.03.2027, 12.06.2027"
+    data = {"way": "text", "text-year": 2027, "text-text": text}
+
+    def ticked():
+        entry = client.post(reverse("admin:assist_calendarimport_add"), data, follow=True).context["entry"]
+        page = client.get(reverse("admin:assist_calendarimport_change", args=[entry.pk]))
+        assert page.content.decode().count(" checked") == len(page.context["quiet"])
+        return {card.group.type_name for card in page.context["quiet"]}, page
+
+    names, page = ticked()
+    assert names == set() and len(page.context["compare"]) == 1
+    # The days are open to compare, one click per entry is left.
+    assert "Bitte mit dem Kalender vergleichen" in page.content.decode() and "<details open>" in page.content.decode()
+
+    plan = {"waste_type": town["waste"], "starts_on": date(2026, 1, 1), "ends_on": date(2026, 12, 31)}
+    # Another zone confirms nothing.
+    Schedule.objects.create(**plan, zone=town["berg"], weekday=1).generate()
+    assert ticked()[0] == set()
+    schedule = Schedule.objects.create(**plan, zone=town["dorf"], weekday=2)
+    schedule.generate()
+    assert ticked()[0] == set()
+    schedule.weekday = 1
+    schedule.save()
+    schedule.generate()
+    # "Für Berg fehlt diese Abfallart" is a doubt, and a doubt always wins.
+    assert ticked()[0] == set()
+    data["text-text"] += "\nKehricht Berg: jeden Dienstag"
+    names, page = ticked()
+    assert names == {"Kehricht"} and "Bestätigt durch 2026" in page.content.decode()
+
+
+def test_sheet_with_symbols_leads_to_typing(client, clerk, fake, town):
+    from .test_waste_reader import sheet
+
+    client.force_login(clerk)
+    content = sheet(lambda day: "") + "<p>Kehricht am 12. Januar 2027 mit dem Christbaum</p>"
+    from weasyprint import HTML
+
+    page = upload(client, HTML(string=content).write_pdf())
+    entry, text = page.context["entry"], page.content.decode()
+    assert entry.groups == [] and "kann das Programm nicht lesen" in text and "Symbole oder Farben" in text
+    assert "Daten im Dokument" not in text and "Christbaum" not in text
+    link = reverse("admin:assist_calendarimport_add_group", args=[entry.pk]) + f"?abfallart={town['waste'].pk}"
+    assert link in text and "Kehricht eintippen" in text
+    assert f'<option value="{town["waste"].pk}" selected>' in client.get(link).content.decode()
+
+
+def test_model_stays_careful_with_a_sheet_of_symbols(clerk, town):
+    """Its proposal may be ticked without an earlier year, but not if the document says that something is missing."""
+    source = read_text("Kehricht: 12.01.2027, 19.01.2027", 2027)
+    group = Group(town["waste"].pk, "Kehricht", dates=["2027-01-12", "2027-01-19"], lines=[1])
+    found = checks.check_group(group, [group], source, 2027)
+    assert plans.preselected(group, found, 2027, by_model=True) and not plans.preselected(group, found, 2027)
+    # What somebody typed in stays ticked, a correction of what the program read does not.
+    typed = replace(group, by_hand=True, lines=[])
+    assert plans.preselected(typed, found, 2027)
+    assert not plans.preselected(replace(typed, lines=[1]), found, 2027)
+    source.warnings.append(SYMBOLS)
+    found = checks.check_group(group, [group], source, 2027)
+    assert not plans.preselected(group, found, 2027, by_model=True)
+
+
 def test_typing_and_correcting(client, clerk, town):
     client.force_login(clerk)
     page = client.post(reverse("admin:assist_calendarimport_add"), {"way": "hand", "hand-year": 2027}, follow=True)
     entry = CalendarImport.objects.get()
-    assert "Eintrag hinzufügen" in page.content.decode()
+    assert "Eintrag eintippen" in page.content.decode()
     url = reverse("admin:assist_calendarimport_add_group", args=[entry.pk])
-    assert '<label for="id_dates">' in client.get(url).content.decode()
+    page = client.get(url).content.decode()
+    assert '<label for="id_dates">' in page and "Eintrag entfernen" not in page
     data = {
         "waste_type": town["waste"].pk, "zone": town["berg"].pk, "dates": "", "note": "",
         "woche-TOTAL_FORMS": 1, "woche-INITIAL_FORMS": 0, "woche-0-weekday": 4,
@@ -1018,7 +1092,7 @@ def test_late_answer_does_not_overwrite(clerk, fake, config, town):
 def test_scan_without_reader(client, clerk, fake, config, town):
     client.force_login(clerk)
     page = upload(client, scan()).content.decode()
-    assert "nur Bilder ohne Text" in page and "von Hand" in page
+    assert "nur Bilder ohne Text" in page and "Oben können Sie die Termine eintippen" in page
     assert not CalendarImport.objects.exists() and "Dokumentleser" not in page and not fake.documents
 
 

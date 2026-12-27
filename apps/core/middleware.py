@@ -5,6 +5,8 @@ import hmac
 from django.conf import settings
 from django.http import HttpResponse, HttpResponsePermanentRedirect
 
+from apps.forms import spam
+
 from .models import LegacyRedirect, SiteConfig
 
 CSP = (
@@ -19,14 +21,39 @@ def csp(frames=(), ancestors="'none'"):
     return f"{policy}; frame-src {' '.join(frames)}" if frames else policy
 
 
-class SitePasswordMiddleware:
-    """Keeps a prototype private: HTTP basic auth with any user name."""
+class RequestSizeMiddleware:
+    """Django writes files of any size to the disk before a view can refuse them, even on pages without a form."""
 
     def __init__(self, get_response):
         self.get_response = get_response
 
     def __call__(self, request):
-        if settings.SITE_PASSWORD and not self.allowed(request):
+        # Without this header Django reads nothing at all.
+        length = request.META.get("CONTENT_LENGTH") or ""
+        if length.isdigit() and int(length) > settings.MAX_REQUEST_BYTES:
+            text = "Das ist zu gross. Bitte gehen Sie zurück und wählen Sie kleinere oder weniger Dateien."
+            return HttpResponse(text, status=413, content_type="text/plain; charset=utf-8")
+        return self.get_response(request)
+
+
+class SitePasswordMiddleware:
+    """Keeps a prototype private: HTTP basic auth with any user name."""
+
+    # Browsers send a wrong one with every request for a page, so this is generous.
+    WRONG_PER_HOUR = 100
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        if not settings.SITE_PASSWORD:
+            return self.get_response(request)
+        if spam.used_up(request, "site-password", self.WRONG_PER_HOUR):
+            text = "Zu viele falsche Passwörter. Bitte warten Sie eine Stunde."
+            return HttpResponse(text, status=429, content_type="text/plain; charset=utf-8")
+        if not self.allowed(request):
+            if request.headers.get("Authorization"):
+                spam.limited(request, "site-password", self.WRONG_PER_HOUR)
             return HttpResponse(
                 "Passwort nötig",
                 status=401,

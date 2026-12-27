@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load static %}{% block title %}{% if problems or place.errors %}Fehler: {% endif %}Was ist wo? Schritt 1 von 3{% endblock %}
+{% block head %}{% if place.area %}{% if addresses %}<script src="{% static 'js/addresses.js' %}" defer></script>{% endif %}<script src="{% static 'js/reports.js' %}" defer></script>{% endif %}{% endblock %}
+{% block remark %}{% include "reports/_remark.html" with shows_map=place.area %}{% endblock %}
+{% block crumbs %}{% include "reports/_crumbs.html" %}{% endblock %}
+{% block h1 %}Was ist wo?{% endblock %}
+{% block band %}<p class="lead">Schritt 1 von 3</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% include "reports/_demo.html" %}
+{% if problems or place.errors %}<div class="errors" id="fehler" role="alert" tabindex="-1" autofocus><h2>Hier fehlt noch etwas</h2><ul>{% for text in problems %}<li>{{ text }}</li>{% endfor %}{% for id, label, text in place.problems %}<li><a href="#{{ id }}">{{ label }} {{ text }}</a></li>{% endfor %}</ul></div>{% endif %}
+<form class="report-form" method="post" action="{% url 'report_new' %}" novalidate><input type="hidden" name="seite" value="{{ token }}">
+<fieldset class="field{% if place.errors.kategorie %} wrong{% endif %}" id="f-kategorie"><legend><h2>Worum geht es?</h2></legend>{% if place.errors.kategorie %}<p class="error">{{ place.errors.kategorie }}</p>{% endif %}
+<div class="report-kinds">{% for c in place.categories %}<label class="choice" for="k-{{ c.pk }}"><input type="radio" id="k-{{ c.pk }}" name="kategorie" value="{{ c.pk }}"{% if c == place.category %} checked{% endif %}> <span>{{ c }}{% if c.help_text %} <span class="hint">{{ c.help_text }}</span>{% endif %}</span></label>{% endfor %}</div></fieldset>
+<fieldset class="field{% if place.errors.ort %} wrong{% endif %}" id="f-ort"><legend><h2>Wo ist es?</h2></legend>{% if place.errors.ort %}<p class="error">{{ place.errors.ort }}</p>{% endif %}
+{% if place.area %}<p>Tippen Sie auf die Karte, oder suchen Sie eine Adresse. Sie können den Ort auch nur beschreiben.</p>
+<div class="report-search"><label for="q">Adresse in der Nähe</label><div class="report-search-row"><input type="text" id="q" name="q" value="{{ place.query }}" maxlength="100" autocomplete="off"><button class="quiet" name="schritt" value="suchen" formaction="{% url 'report_new' %}#karte" data-map>Suchen</button></div></div>{% if addresses %}<span hidden data-addresses="{{ addresses }}" data-street="q"></span>{% endif %}
+<p class="report-locate" hidden><button class="quiet" type="button" data-locate>Mein Standort</button></p>
+<p class="vh" role="status" data-map-status></p>
+<div id="karte">{% include "reports/_map_input.html" %}</div>{% endif %}
+<div class="report-words"><label for="ort">Ort beschreiben{% if place.area %} <span class="optional">(freiwillig, wenn der Punkt gesetzt ist)</span>{% endif %}</label><p class="hint" id="ort-hilfe">Zum Beispiel: Bank am Bach, hinter dem Schulhaus. Diesen Text sieht nur die Gemeinde.</p><textarea id="ort" name="ort" rows="2" maxlength="300" aria-describedby="ort-hilfe">{{ place.text }}</textarea></div></fieldset>
+<button name="schritt" value="weiter">Weiter</button></form></div>
+{% include "_contact.html" %}</div>{% endblock %}

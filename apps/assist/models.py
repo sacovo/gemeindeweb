@@ -390,7 +390,7 @@ class CalendarImport(models.Model):
     class Meta:
         ordering = ["-created_at", "-pk"]
         verbose_name = "Kalender-Import"
-        verbose_name_plural = "Kalender einlesen"
+        verbose_name_plural = "Jahreskalender"
         constraints = [models.CheckConstraint(condition=Q(year__gte=2020, year__lte=2100), name="import_year")]
 
     def __str__(self):

@@ -61,7 +61,7 @@ def require_verified_staff_response(request, *, require_login=False):
         return _redirect_or_htmx(request, target)
 
     if settings.ADMIN_REQUIRE_2FA:
-        if not require_login and request.path in ALLOWLIST_PATHS:
+        if not require_login and request.path_info in ALLOWLIST_PATHS:
             return None
         device = get_confirmed_totp_device(request.user)
         is_verified = callable(getattr(request.user, "is_verified", None)) and request.user.is_verified()
@@ -82,7 +82,8 @@ class Admin2FAMiddleware:
         if RECOVERY_SESSION_KEY in request.session:
             purge_expired_recovery_codes(request.session)
 
-        if request.path.startswith("/admin/") and request.user.is_authenticated:
+        # Not request.path: that also holds a prefix which the server, or a header it trusts, puts in front.
+        if request.path_info.startswith("/admin/") and request.user.is_authenticated:
             guard = require_verified_staff_response(request, require_login=False)
             if guard is not None:
                 return guard

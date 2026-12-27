@@ -11,6 +11,7 @@ from .models import Hint
 from .review import ANSWER, FLAGGED
 
 NOTHING = "Prüfung auf Personendaten: nichts gefunden. Sie ersetzt Ihren Blick nicht."
+RULES_ONLY = " Nur mit festen Regeln geprüft, das Sprachmodell war nicht rechtzeitig bereit."
 
 
 class PersonalDataCheckMixin:
@@ -87,7 +88,7 @@ class PersonalDataCheckMixin:
 
     def pii_all_clear(self, request, review):
         if not review.checks:
-            messages.info(request, NOTHING)
+            messages.info(request, NOTHING + RULES_ONLY * review.model_failed)
 
 
 def allowed_types(request):

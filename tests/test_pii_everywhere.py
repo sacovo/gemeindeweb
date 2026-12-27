@@ -443,6 +443,16 @@ def test_a_missing_or_late_model_never_waves_anything_through(admin_client, monk
         assert QUESTION in body and (note in body) is bool(seconds)
 
 
+def test_nothing_found_says_when_the_model_did_not_answer(admin_client, monkeypatch):
+    note = "das Sprachmodell war nicht rechtzeitig bereit"
+    response = publish(admin_client, make_page(text_block(HARMLESS)))
+    assert note not in html(admin_client.get(response.url))
+    monkeypatch.setattr(model, "installed", lambda: True)
+    response = publish(admin_client, make_page(text_block(HARMLESS + " Danke."), title="Zwei"))
+    body = html(admin_client.get(response.url))
+    assert "nichts gefunden" in body and note in body
+
+
 def test_many_files_share_one_time_limit(admin_client, settings):
     settings.PII_PDF_SECONDS = 0.0001
     assert "es dauerte zu lange" in html(publish(admin_client, make_page(link_block(make_pdf(PERSON)))))

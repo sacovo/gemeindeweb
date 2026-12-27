@@ -88,6 +88,7 @@ def index(request):
         "latest_timestamp": latest_ts,
         "upcoming": upcoming_vote_days(today)[:4],
         "history_years": history_years,
+        "history_count": len(filtered),
         "years": years,
         "outcome": outcome,
         "level": level,

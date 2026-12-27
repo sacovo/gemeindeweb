@@ -12,7 +12,7 @@ from apps.core.models import SiteConfig
 from apps.core.modules import module_required
 from apps.forms.spam import limited
 
-from . import hazards, oereb, parcels, tokens
+from . import hazards, maps, oereb, parcels, tokens
 from .models import Address, GeoState
 from .search import search
 
@@ -20,6 +20,8 @@ from .search import search
 LOOKUPS = 30
 # Every pause while typing counts as a search.
 SEARCHES = 1200
+# Map images per visitor and hour that we would have to ask swisstopo for.
+MAPS = 200
 
 
 def private(view):
@@ -70,7 +72,6 @@ def search_page(request):
     return render(request, "geo/index.html", context)
 
 
-@module_required("parcel")
 @csrf_exempt
 @sensitive_post_parameters("q")
 @sensitive_variables("query", "found")
@@ -78,6 +79,8 @@ def search_page(request):
 @require_POST
 def suggestions(request):
     """Addresses for the fields of other forms, see static/js/addresses.js."""
+    if not maps.is_used():
+        raise Http404
     query, state = request.POST.get("q", "").strip()[:100], GeoState.load()
     found = {"rows": [], "missing": ""}
     if len(query) >= 2 and state.belongs_to(SiteConfig.load()) and not limited(request, "geo-search", SEARCHES):
@@ -161,3 +164,20 @@ def map_image(request, token):
     if not image:
         raise Http404
     return HttpResponse(image[0], content_type=image[1])
+
+
+@require_GET
+def map_view(request, level, column, row):
+    """One image of the grid in maps.py. It says nothing about the person or what they are looking for."""
+    area = maps.Area.load()
+    view = area.view(level, column, row) if area else None
+    if view is None:
+        raise Http404
+    image = maps.stored(view)
+    if image is None and not limited(request, "map", MAPS):
+        image = maps.fetch(view)
+    if image is None:
+        return HttpResponse("Diese Karte ist im Moment nicht da.", status=503, content_type="text/plain; charset=utf-8")
+    response = HttpResponse(image, content_type="image/webp")
+    response["Cache-Control"] = "public, max-age=86400"
+    return response

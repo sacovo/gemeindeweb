@@ -5,7 +5,7 @@ from django.apps import AppConfig
 class GeoConfig(AppConfig):
     name = "apps.geo"
     verbose_name = "Grundstücke"
-    content_models = ["GeoState", "Address", "HazardArea", "ParcelExtract"]
+    content_models = ["GeoState", "Address", "HazardArea", "ParcelExtract", "MapSheet"]
     content_loader = "apps.geo.demo.load_parcels"
     assistant = "apps.geo.assistant"
     beat_schedule = {

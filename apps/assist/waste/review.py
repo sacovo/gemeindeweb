@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 from .checks import DOUBT, STOP, absent_types, listed, unaccounted, unused_rhythms
 from .dates import MONTHS, WEEKDAYS
 from .groups import Group, iso
-from .plans import current, findings, hand_moves, missing_types, names, preselected, seal
-from .source import Source
+from .plans import confirmed_by, current, findings, hand_moves, missing_types, names, preselected, seal
+from .source import REFUSALS, Source
 
 
 @dataclass
@@ -21,6 +21,8 @@ class Card:
     months: list
     level: str
     preselected: bool
+    # The earlier year with the same rhythm
+    confirmed: int | None = None
     summary: str = ""
     counts: tuple = field(default=())
 
@@ -37,13 +39,21 @@ def build(entry):
     cards.sort(key=lambda c: (c.group.type_name, c.group.zone_name))
     ids = names().types
     left = [
-        {"line": line, "days": listed(days, 8)} for line, days in unaccounted(groups, source) if groups or line.dates
+        {"line": line, "days": listed(days, 8)}
+        for line, days in unaccounted(groups, source)
+        if line.is_clear() or entry.proposed_by  # pieces of neighbouring columns say nothing to anybody
     ]
+    by_reader = [group for group in groups if group.lines or not group.by_hand]
+    refused = not by_reader and any(warning in REFUSALS for warning in source.warnings)
     rest = {
-        "days": left,
-        "rhythms": unused_rhythms(groups, source, ids),
+        "refused": refused,
+        # What was not understood would only be nonsense to read
+        "days": [] if refused else left,
+        "rhythms": []
+        if refused
+        else [line for line in unused_rhythms(groups, source, ids) if line.is_clear() or entry.proposed_by],
         "types": missing_types(groups, entry.year) if source.lines or groups else [],
-        "absent": absent_types(groups, ids),
+        "absent": [(name, ids[name]) for name in absent_types(groups, ids)],
         "warnings": source.warnings,
     }
     open_cards = [c for c in cards if not c.group.applied]
@@ -76,7 +86,8 @@ def _card(index, group, groups, source, entry):
         lines=[line for line in source.lines if line.number in group.lines],
         months=_months(group, old, entry.year, doubtful),
         level=level,
-        preselected=preselected(group, found),
+        preselected=preselected(group, found, entry.year, by_model=bool(entry.proposed_by)),
+        confirmed=confirmed_by(group, entry.year) if not group.applied else None,
         summary=_difference(group, old, entry.year),
         counts=(len(old.days), len(group.days())),
     )

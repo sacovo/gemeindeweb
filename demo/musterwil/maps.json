@@ -1,0 +1,9 @@
+{
+ "about": "Echte Karten von Guttannen (BFS-Nummer 782) als Beispiel. Quelle: © swisstopo. Erneuern mit: python manage.py snapshot_maps demo/musterwil. shift legt die erfundenen Adressen von Musterwil auf diesen Ausschnitt.",
+ "box": [2664540, 1167130, 2665620, 1167850],
+ "shift": [665026, 167455],
+ "sheets": [
+  {"level": 1, "box": [2664540, 1167130, 2665620, 1167850], "file": "karte-dorf.webp"},
+  {"level": 0, "box": [2664540, 1167130, 2665620, 1167850], "file": "luftbild-dorf.webp"}
+ ]
+}

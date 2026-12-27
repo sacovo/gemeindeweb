@@ -34,6 +34,7 @@ class Flight {
     this.rest = flight.path.map(({ clouds, water, free }) => [clouds, water, free]);
     this.ratio = Math.min(devicePixelRatio, small ? 1.75 : 2);
     this.slow = 0;
+    this.stuck = 0;
     this.pointer = { x: 0, y: 0, nx: 0, ny: 0 };
     this.places = stops.map((section) => flight.path.findIndex((point) => point.stop === section.dataset.stop));
     const [e, n] = [valley.plan.bbox[0] + valley.width / 2, valley.plan.bbox[1] + valley.depth / 2];
@@ -60,7 +61,7 @@ class Flight {
     }
     canvas.addEventListener("webglcontextlost", (event) => {
       event.preventDefault();
-      page.classList.remove("flying");
+      this.land();
     });
     this.frame(performance.now(), true);
     page.classList.add("flying");
@@ -102,7 +103,7 @@ class Flight {
     pointer.ny += (pointer.y - pointer.ny) * (1 - Math.exp(-step * 3));
     if (this.intro < 1) this.intro = Math.min(1, this.intro + step / 3.6);
     this.place();
-    this.valley.draw();
+    if (!this.landed) this.valley.draw();
     this.mark();
     if (once) return;
     this.pace(step);
@@ -140,14 +141,22 @@ class Flight {
     valley.look.copy(look);
   }
 
-  // Fewer pixels on devices that cannot keep up.
+  // Fewer pixels on devices that cannot keep up. Where that is not enough, the picture returns: a slow flight
+  // would also slow down typing and scrolling.
   pace(step) {
-    this.slow = step > 0.024 ? this.slow + 1 : Math.max(0, this.slow - 0.5);
+    this.stuck = step > 0.08 ? this.stuck + 1 : 0;
+    this.slow = step > 0.024 ? this.slow + (step > 0.08 ? 4 : 1) : Math.max(0, this.slow - 0.5);
     if (this.slow > 14 && this.ratio > 0.8) {
       this.slow = 0;
       this.ratio = Math.max(0.8, this.ratio * 0.8);
       this.resize();
-    }
+    } else if (this.stuck > 12 && this.ratio <= 0.8) this.land();
+  }
+
+  land() {
+    this.landed = true;
+    page.classList.remove("flying");
+    $("[data-light]").hidden = true;
   }
 
   resize() {
@@ -164,6 +173,7 @@ class Flight {
     const spots = (small ? ["dorf"] : ["dorf", "termine", "politik"]).map((stop) => flight.path.find((point) => point.stop === stop).look);
     for (const spot of spots) {
       await new Promise((done) => (window.requestIdleCallback ?? setTimeout)(done, { timeout: 4000 }));
+      if (this.landed) return;
       const { x, z } = this.valley.at(spot);
       if (await this.valley.detail(x, z).catch(() => false)) {
         this.valley.renderer.shadowMap.needsUpdate = true;

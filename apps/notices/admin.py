@@ -197,6 +197,9 @@ class NoticeAdmin(PersonalDataCheckMixin, ContentAdmin):
 
         return add_parcel_search(UserBoundNoticeForm)
 
+    def get_view_on_site_url(self, obj=None):
+        return obj.get_absolute_url() if obj and obj.publication_status() == "oeffentlich" else None
+
     def has_publish_permission(self, request, obj=None):
         return request.user.has_perm("notices.publish_notice")
 

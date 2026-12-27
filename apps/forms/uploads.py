@@ -6,12 +6,16 @@ from pathlib import PurePath
 
 from django.core.files.uploadedfile import InMemoryUploadedFile
 from django.core.files.uploadhandler import FileUploadHandler
+from django.db.models import Sum
 
 from . import crypto
 from .models import Upload
 
 MAX_FILE = 10 * 1024 * 1024
 MAX_REQUEST = 30 * 1024 * 1024
+# All files together that wait for a form to be sent. They are in the database, which must not fill the disk.
+MAX_WAITING = 2 * 1024 * 1024 * 1024
+FULL = "Im Moment können wir keine Dateien annehmen. Versuchen Sie es später nochmals oder melden Sie sich bei uns."
 TYPES = [
     (b"%PDF-", "application/pdf", ".pdf"),
     (b"\xff\xd8\xff", "image/jpeg", ".jpg"),
@@ -70,6 +74,11 @@ def problem(file):
     if not detect(file.read(16))[0]:
         return f"«{file.name}» ist kein PDF, JPG oder PNG."
     return None
+
+
+def has_room(size):
+    waiting = Upload.objects.filter(submission=None).aggregate(total=Sum("size"))["total"] or 0
+    return waiting + size <= MAX_WAITING
 
 
 def store(file, form, key):

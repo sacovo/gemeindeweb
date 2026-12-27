@@ -529,3 +529,26 @@ def test_all_leak_paths_are_blocked(client, demo):
     )
     assert _call_tool(client, "get_service", {"slug": "leak-unpub-service"}).json()["result"]["isError"] is True
     assert _call_tool(client, "search", {"query": "LEAK_UNPUB"}).json()["result"]["structuredContent"]["results"] == []
+
+
+def test_one_address_cannot_use_up_the_limit_of_all(client, demo, settings):
+    settings.MCP_RATE_LIMIT_IP, settings.MCP_RATE_LIMIT_GLOBAL = 2, 5
+    codes = [_mcp_post(client, "ping").status_code for _ in range(10)]
+    assert codes == [200] * 2 + [429] * 8
+    assert client.post("/mcp", data="{}", content_type="application/json", REMOTE_ADDR="192.0.2.9").status_code == 400
+
+
+def test_a_whole_ipv6_network_counts_as_one(client, demo, settings):
+    settings.MCP_RATE_LIMIT_IP = 2
+    codes = [
+        client.post("/mcp", data="{}", content_type="application/json", REMOTE_ADDR=f"2001:db8:0:1::{n}").status_code
+        for n in range(1, 4)
+    ]
+    assert codes == [400, 400, 429]
+
+
+@pytest.mark.parametrize("body", ["[" * 16000, '{"jsonrpc": "2.0", "id": ' + "9" * 5000 + ', "method": "ping"}'])
+def test_unreadable_json_is_an_answer_not_a_crash(client, demo, body):
+    answer = _mcp_post(client, "ping", raw_body=body)
+    assert answer.status_code == 400
+    assert answer.json()["error"]["code"] == -32700

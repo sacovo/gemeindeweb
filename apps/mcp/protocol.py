@@ -11,6 +11,7 @@ from django.core.cache import cache
 from django.utils import timezone
 
 from apps.core.models import SiteConfig
+from apps.forms import spam
 
 from .models import record_tool_call
 from .tools import ToolInputError, UnknownToolError, call_tool, public_tool_schemas
@@ -54,15 +55,6 @@ def _decode_header_value(raw):
     return raw
 
 
-def _client_ip(request):
-    if getattr(settings, "TRUST_PROXY_HEADER", False):
-        header = request.META.get("HTTP_X_FORWARDED_FOR", "")
-        parts = [p.strip() for p in header.split(",") if p.strip()]
-        if parts:
-            return parts[-1]
-    return (request.META.get("REMOTE_ADDR") or "unknown").strip()
-
-
 def _bump_counter(key, window=60):
     if cache.add(key, 1, timeout=window):
         return 1
@@ -75,12 +67,13 @@ def _bump_counter(key, window=60):
 
 def check_rate_limit(request):
     """Return (allowed, retry_after_seconds) using cache-backed per-IP and global counters."""
-    ip_digest = hashlib.sha256(_client_ip(request).encode("utf-8")).hexdigest()[:32]
+    ip_digest = hashlib.sha256((spam.address(request) or "unknown").encode()).hexdigest()[:32]
     ip_limit = getattr(settings, "MCP_RATE_LIMIT_IP", 60)
     global_limit = getattr(settings, "MCP_RATE_LIMIT_GLOBAL", 600)
-    ip_count = _bump_counter(f"mcp:rl:ip:{ip_digest}", window=60)
-    global_count = _bump_counter("mcp:rl:global", window=60)
-    if ip_count > ip_limit or global_count > global_limit:
+    # What one address sends too much must not count for all, or it could shut everybody else out.
+    if _bump_counter(f"mcp:rl:ip:{ip_digest}", window=60) > ip_limit:
+        return False, 60
+    if _bump_counter("mcp:rl:global", window=60) > global_limit:
         return False, 60
     return True, 0
 

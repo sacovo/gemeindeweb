@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Link nicht mehr gültig{% endblock %}
+{% block crumbs %}{% include "reports/_crumbs.html" %}{% endblock %}
+{% block h1 %}Dieser Link ist nicht mehr gültig{% endblock %}
+{% block band %}<p class="lead">Vielleicht ist die Meldung erledigt und schon gelöscht.</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body"><section><h2>Das können Sie tun</h2><ul><li>Prüfen Sie, ob der Link vollständig ist.</li><li>Besteht der Schaden noch? Dann melden Sie ihn neu.</li></ul><p><a class="button" href="{% url 'reports' %}">Zu allen Meldungen</a></p></section></div>{% include "_contact.html" %}</div>{% endblock %}

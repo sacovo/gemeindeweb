@@ -7,16 +7,14 @@ from unfold.decorators import action, display
 
 from apps.core.admin import action_redirect
 
-from . import helper
+from . import helper, maps
 from .models import Address, GeoState
 from .tasks import update
 
 
 def can_view(request):
-    from apps.core.modules import is_enabled
-
     user = request.user
-    return is_enabled("parcel") and (user.has_perm("geo.view_geostate") or user.has_perm("geo.change_geostate"))
+    return maps.is_used() and (user.has_perm("geo.view_geostate") or user.has_perm("geo.change_geostate"))
 
 
 @admin.register(GeoState)

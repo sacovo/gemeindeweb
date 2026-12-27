@@ -1,0 +1,70 @@
+# Replaces the database and all files with those of a backup.
+#   ansible-playbook restore.yml --ask-vault-pass                      the newest
+#   ansible-playbook restore.yml --ask-vault-pass -e snapshot=1a2b3c4d  another one, see README
+- name: Restore a backup
+  hosts: website
+  become: true
+  vars_files: [settings.yml, secrets.yml]
+  vars:
+    snapshot: latest
+    app: /srv/gemeindeweb/app
+    work: /srv/gemeindeweb/restore
+  vars_prompt:
+    - name: confirm
+      prompt: This deletes everything on the website that is newer than the backup. Type the domain to go on
+      private: false
+  tasks:
+    - name: The domain was typed
+      ansible.builtin.assert:
+        that: confirm == domain
+
+    - name: Empty the working folder
+      ansible.builtin.file:
+        path: "{{ work }}"
+        state: absent
+
+    - name: Get the backup
+      ansible.builtin.shell: >
+        set -a; . /etc/gemeindeweb/backup.env;
+        restic restore {{ snapshot | quote }} --host gemeindeweb --target {{ work }}
+      changed_when: true
+
+    # Until here nothing on the website has changed.
+    - name: Check that the database can be read
+      ansible.builtin.shell: docker compose exec -T db pg_restore --list < {{ work }}/srv/gemeindeweb/dump/database >/dev/null
+      args: { chdir: "{{ app }}" }
+      changed_when: false
+
+    - name: Stop the app
+      ansible.builtin.command: docker compose stop web worker beat
+      args: { chdir: "{{ app }}" }
+      changed_when: true
+
+    - name: Replace the database
+      ansible.builtin.shell: |
+        set -e
+        docker compose exec -T db dropdb -U gemeinde --force gemeinde
+        docker compose exec -T db createdb -U gemeinde gemeinde
+        docker compose exec -T db pg_restore -U gemeinde -d gemeinde --exit-on-error \
+          < {{ work }}/srv/gemeindeweb/dump/database
+      args: { chdir: "{{ app }}" }
+      changed_when: true
+
+    - name: Replace the files # noqa: command-instead-of-module
+      ansible.builtin.command: rsync -a --delete {{ work }}/srv/gemeindeweb/data/ /srv/gemeindeweb/data/
+      changed_when: true
+
+    - name: Bring the database to the installed version
+      ansible.builtin.command: docker compose run --rm --no-deps web python manage.py migrate --noinput
+      args: { chdir: "{{ app }}" }
+      changed_when: true
+
+    - name: Start the app
+      ansible.builtin.command: docker compose up -d --wait
+      args: { chdir: "{{ app }}" }
+      changed_when: true
+
+    - name: Delete the working folder
+      ansible.builtin.file:
+        path: "{{ work }}"
+        state: absent

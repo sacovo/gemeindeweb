@@ -1,0 +1,97 @@
+- name: Create the folders
+  ansible.builtin.file:
+    path: /srv/gemeindeweb/proxy/{{ item }}
+    state: directory
+    mode: "0750"
+  loop: [build, caddy, crowdsec, logs]
+
+- name: Write the build file of Caddy
+  ansible.builtin.template:
+    src: Dockerfile.j2
+    dest: /srv/gemeindeweb/proxy/build/Dockerfile
+    mode: "0644"
+
+- name: Write the key between Caddy and CrowdSec
+  ansible.builtin.copy:
+    dest: /srv/gemeindeweb/proxy/crowdsec.env
+    content: |
+      BOUNCER_KEY_caddy={{ crowdsec_key }}
+    mode: "0600"
+  no_log: true
+
+- name: Write the settings of CrowdSec
+  ansible.builtin.copy:
+    dest: /srv/gemeindeweb/proxy/crowdsec/{{ item.name }}
+    content: "{{ item.content }}"
+    mode: "0644"
+  loop:
+    - name: acquis.yaml
+      content: |
+        filenames: [/logs/access.log]
+        labels: { type: caddy }
+    - name: allow.yaml
+      content: |
+        name: gemeindeweb/allow
+        description: Addresses that are not banned for what they do
+        whitelist:
+          reason: in crowdsec_allow
+          cidr: {{ (['127.0.0.1/32'] + (crowdsec_allow | map('regex_replace', '^([0-9.]+)$', '\1/32')
+            | map('regex_replace', '^([0-9a-fA-F:]+)$', '\1/128') | list)) | to_json }}
+    - name: config.yaml.local
+      content: |
+        db_config:
+          flush:
+            max_age: {{ log_days }}d
+            max_items: 5000
+  loop_control: { label: "{{ item.name }}" }
+
+- name: Describe the containers of Caddy and CrowdSec
+  ansible.builtin.template:
+    src: compose.yaml.j2
+    dest: /srv/gemeindeweb/proxy/compose.yaml
+    mode: "0644"
+
+- name: Write the settings of Caddy
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: /srv/gemeindeweb/proxy/caddy/{{ item }}
+    mode: "0600"
+  loop: [Caddyfile, mask.sed]
+
+- name: Install the report about the WAF
+  ansible.builtin.copy:
+    src: gemeindeweb-waf
+    dest: /usr/local/sbin/gemeindeweb-waf
+    mode: "0755"
+
+# Compiling takes a few minutes and about 1.5 GB of memory, only when a version changes.
+- name: Build Caddy with the WAF and CrowdSec, if this version is not here yet
+  ansible.builtin.shell: >
+    docker image inspect {{ proxy_image }} >/dev/null 2>&1 ||
+    { docker compose build --quiet proxy && echo built; }
+  args:
+    chdir: /srv/gemeindeweb/proxy
+  register: proxy_build
+  changed_when: "'built' in proxy_build.stdout"
+
+- name: Check the settings before they are used
+  ansible.builtin.command: docker compose run --rm --no-deps --entrypoint caddy proxy validate --config /etc/caddy/Caddyfile
+  args:
+    chdir: /srv/gemeindeweb/proxy
+  changed_when: false
+
+# Compose starts a container anew when its label "settings" changes.
+- name: Start Caddy and CrowdSec
+  community.docker.docker_compose_v2:
+    project_src: /srv/gemeindeweb/proxy
+    wait: true
+    wait_timeout: 180
+
+- name: The website answers
+  ansible.builtin.command: /usr/local/sbin/gemeindeweb-check
+  register: proxy_check
+  changed_when: false
+  failed_when: "'website does not answer' in proxy_check.stdout"
+  retries: 12
+  delay: 5
+  until: "'website does not answer' not in proxy_check.stdout"

@@ -1,0 +1,100 @@
+# A server for one commune, with TLS from Let's Encrypt. Setup, updates and backups: README.md, "Auf einem Server".
+#   docker compose -f compose.production.yaml up -d --build
+# The code is in the image, so changes only arrive with --build.
+x-app: &app
+  build: { context: ., args: { UV_SYNC_ARGS: --no-dev, PII_MODEL: "${PII_MODEL:-0}" } }
+  env_file: [.env]
+  environment:
+    DEBUG: "0"
+    SECRET_KEY: ${SECRET_KEY:?missing in .env}
+    FORMS_KEY: ${FORMS_KEY:?missing in .env}
+    ALLOWED_HOSTS: ${DOMAIN:?missing in .env}
+    CSRF_TRUSTED_ORIGINS: https://${DOMAIN}
+    SITE_URL: https://${DOMAIN}
+    # The proxy below sets the header itself and drops what visitors send.
+    TRUST_PROXY_HEADER: "1"
+    DATABASE_URL: postgres://gemeinde:${POSTGRES_PASSWORD:?missing in .env}@db:5432/gemeinde
+    REDIS_URL: redis://redis:6379/0
+    MEDIA_ROOT: /media
+    PRIVATE_ROOT: /private
+    VIEW3D_ROOT: /view3d
+  volumes: ["media:/media", "private:/private", "view3d:/view3d"]
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *app
+    # A PDF or a check of photos may take longer than the 30 seconds gunicorn allows by default.
+    command: gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 3 --timeout 120
+    # Only for the proxy on this server.
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *app
+    command: celery -A config worker -l info --concurrency 2
+  beat:
+    <<: *app
+    command: celery -A config beat -l info --schedule /tmp/celerybeat
+  proxy:
+    image: caddy:2.11.9-alpine
+    # Directly on the network of the server. Behind ports published by Docker, all visitors with IPv6 have the same
+    # address: they would share the limits for forms, and wrong passwords of one person would lock out the others.
+    network_mode: host
+    configs: [{ source: caddyfile, target: /etc/caddy/Caddyfile }]
+    volumes: ["caddy:/data"]
+    mem_limit: 1g
+    depends_on: [web]
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: gemeinde, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: gemeinde }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gemeinde"]
+      interval: 2s
+      retries: 30
+    restart: unless-stopped
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+
+configs:
+  caddyfile:
+    content: |
+      {
+        # Some addresses work as a key, for example those of building applications. So there is no access log, and
+        # errors are written without the request.
+        log default {
+          format filter {
+            wrap json
+            fields {
+              request delete
+            }
+          }
+        }
+        servers {
+          timeouts {
+            read_body 5m
+          }
+        }
+      }
+      ${DOMAIN} {
+        request_body {
+          max_size 40MB
+        }
+        # The app works on three requests at once. Caddy takes in the whole request before it asks the app, and takes
+        # the answer off its hands. Otherwise a few slow connections would stop the website.
+        reverse_proxy 127.0.0.1:8000 {
+          request_buffers 40MB
+          response_buffers 25MB
+        }
+      }
+
+volumes:
+  db:
+  media:
+  private:
+  view3d:
+  caddy:

@@ -1,4 +1,4 @@
 <div class="searchbox"><form action="{% url 'search' %}" role="search">
 <label class="vh" for="q">Suche</label>
 <input id="q" name="q" type="search" autocomplete="off" placeholder="{{ placeholder }}" value="{{ query }}" hx-get="{% url 'search' %}" hx-trigger="input changed delay:250ms" hx-target="#suchvorschlaege" hx-sync="this:replace">
-<button>Suchen</button></form><div id="suchvorschlaege" aria-live="polite"></div></div>
+<button>Suchen</button></form><div id="suchvorschlaege"></div></div>

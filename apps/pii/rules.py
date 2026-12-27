@@ -7,8 +7,12 @@ ten residents of Switzerland share (see data/README.txt).
 import re
 import unicodedata
 from dataclasses import dataclass, replace
+from datetime import date
 from functools import cache
 from pathlib import Path
+
+from . import offices
+from .offices import ROLE
 
 DATA = Path(__file__).parent / "data"
 
@@ -98,7 +102,7 @@ NOT_A_NAME = frozenset(
     sri lanka rom paris wien berlin zürich bern basel luzern aarau genf lausanne chur zug bremgarten baden brugg olten
     thun biel männlich weiblich ledig verheiratet geschieden verwitwet geboren gestorben tel fax nr art abs zgb or
     web die mitte kandidat fraktion kommission stiftung genossenschaft gesellschaft geschäft firma restaurant
-    bäckerei garage
+    bäckerei garage himmelfahrt fronleichnam allerheiligen
     """.split()  # noqa: SIM905
 )
 # As a first name these are usually something else: a month, a saint in a place name, a Swiss word.
@@ -107,7 +111,7 @@ NOUN_ENDING = re.compile(
     r"(?:ung|ungen|keit|heit|schaft|schaften|tion|tionen|ismus|amt|haus|häuser|zentrum|verwaltung|kommission|dienst|"
     r"dienste|verein|strasse|straße|platz|weg|gasse|schule|halle|anlage|plan|gesuch|gesuche|termin|abend|zeit|"
     r"zeiten|gebäude|gebiet|arbeit|arbeiten|geld|kosten|gemeinde|rat|rätin|räte|leitung|leiter|leiterin|"
-    r"woche|wochen|jahr|monat|ferien|karte|markt|verkehr|stelle|wohnung)$"
+    r"woche|wochen|jahr|monat|ferien|karte|markt|verkehr|stelle|wohnung|formular|beitrag)$"
 )
 COMPANY = re.compile(
     r"\s{0,20}(?:[&+]\s{0,20}(?:Co\b|Partner|Söhne|Sohn|Cie)|und\s{1,20}(?:Söhne|Partner)\b|"
@@ -121,41 +125,16 @@ THING_BEFORE = re.compile(
 )
 STREET_AFTER = re.compile(r"[- ]?(?:Strasse|Straße|Weg|Platz|Gasse|Allee|Park|Brücke|Haus|Halle|Preis|Stiftung)\b")
 
-# --- Offices and functions --------------------------------------------------------------------------------------
-
-ROLE = (
-    r"(?:(?:Vize|Alt-?|Stv\. )?(?:Gemeinde|Stadt|Kirchgemeinde|Kirchen|Schul|Kantons|Regierungs|National|Stände|Gross|"
-    r"Einwohner|Bundes|Land|Kommissions|Fraktions|Bezirks|Verbands|Bau|Finanz|Amts|Bereichs|Abteilungs|Ressort|"
-    r"Geschäfts|Projekt|Werkhof|Feuerwehr|Friedens|Ober|Betriebs|Heim|Zentrums|Dienst|Sozial|Steuer|Zivilstands|"
-    r"Betreibungs|Forst|Revier|Dorf|Vereins|Partei|Klassen|Gerichts)?"
-    r"-?(?:[Aa]mmann|[Pp]räsident|[Rr]at|[Rr]ätin|[Ss]chreiber|[Vv]orsteher|[Vv]erwalter|[Ll]eiter|[Kk]ommandant|"
-    r"[Rr]ichter|[Pp]fleger|[Ss]ekretär|[Bb]eamt|[Ff]örster|[Cc]hef|[Ii]nspektor|[Pp]farrer|[Dd]iakon|[Ss]taatsanwalt|"
-    r"[Nn]otar|[Rr]ektor|[Dd]irektor|[Ww]eibel|[Kk]anzler)(?:in|er|e)?"
-    r"|Vizeammann|Vorsitz|Stadträtin|Präsidium|Stellvertret(?:er|erin)|Co-Leit(?:er|erin|ung)|Leitung|Aktuar(?:in)?"
-    r"|Kassier(?:in)?|Major|Hauptmann|Oberleutnant|Sachbearbeiter(?:in)?|Fachspezialist(?:in)?|Referent(?:in)?"
-    r"|Motion|Postulat|Interpellation|Protokoll(?:führer|führerin|führung)?)"
-)
-PARTY = r"(?:SP|SVP|FDP|EVP|GLP|EDU|BDP|CVP|GPS|glp|Grüne|GRÜNE|Die Mitte|Mitte|Die Grünen|Grünliberale)"
-# "Gemeinderat" is also the council as a whole, so words in between do not count for it.
-ROLE_BEFORE = re.compile(
-    rf"(?:\b{ROLE},?[ \n]+(?:(?:Frau|Herrn?|Dr\.|Prof\.|lic\. iur\.|Major|Hauptmann)[ \n]+)*"
-    rf"|\b{ROLE}(?:[ ]+[A-ZÄÖÜ][\w/-]+){{0,2}}(?:[ ]*:[ \n]*|[ ]{{2,}}|[ \n]+(?:heisst|ist)[ \n]+)"
-    rf"(?:(?:Frau|Herrn?)[ ]+)?)$"
-)
-ROLE_AFTER = re.compile(
-    rf"(?:[ \n]{{0,20}},[ \n]{{0,20}}(?:(?:neue|neuer|bisherige|bisheriger|unsere|unser)[ ])?|"
-    r"[ \n]{1,20}\(|[ ]{2,40}|[ ]{0,20}\n[ ]{0,20})"
-    rf"(?:{ROLE}|{PARTY}\b)|[ \n]{{0,20}}[(,/][ ]{{0,20}}(?:\w{{1,40}}[ ])?{PARTY}\b"
-)
-
 # --- Patterns ---------------------------------------------------------------------------------------------------
 
 UP = "A-ZÀ-ÖØ-ÞĀĂĄĆĈĊČĎĐĒĔĖĘĚĜĞĠĢĤĦĨĪĬĮİĴĶĹĻĽĿŁŃŅŇŌŎŐŒŔŖŘŚŜŞŠŢŤŦŨŪŬŮŰŲŴŶŸŹŻŽȘȚ"
 WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*(?:-[^\W\d_]+(?:['’][^\W\d_]+)*)*")
 PARTICLE = frozenset("da das de del della dos di du el la le lo van von vom zu zur ter den der ben bin al".split())
 SALUTATION = re.compile(
-    rf"\b(?:Frau|Herrn?|Familien?|Eheleuten?|Ehepaar|Geschwister|Erbengemeinschaft|Witwe)[ \n]+"
-    rf"(?:(?:Dr\.|Prof\.)[ ]+)?((?:[{UP}]\.[ ]?){{0,2}}[{UP}][\w'’-]{{1,40}})"
+    rf"\b(?:Frau|Herrn?|Familien?|Fam\.|Eheleuten?|Ehepaar|Geschwister|Erbengemeinschaft|Witwe)[ \n]+"
+    rf"(?:(?:Dr\.|Prof\.)[ ]+)?"
+    rf"((?:[{UP}]\.[ ]?){{0,2}}"
+    rf"(?:(?:von|van|de|da|di|del|dos|D[aeio]s?|Della?)[ ](?:la[ ]|der[ ])?)?[{UP}][\w'’-]{{1,40}})"
 )
 LABELLED = re.compile(
     rf"\b(?:Name|Vorname|Nachname|Halter(?:in)?|Mieter(?:in)?|Eigentümer(?:in)?|Gesuchsteller(?:in)?|Bauherr(?:in)?|"
@@ -165,24 +144,40 @@ MONTH = r"(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|N
 YEAR = r"(?:19[0-9]\d|20[0-2]\d)"
 DATE = rf"(?:\d{{1,2}}\.[ ]?\d{{1,2}}\.[ ]?(?:{YEAR}|\d\d\b)|\d{{1,2}}\.[ ]?{MONTH}[ ]{YEAR})"
 BORN = re.compile(
-    rf"(?:\bgeb(?:oren(?:en?|er)?|\.)?(?:[ ]+am)?|\bGeburtsdatum|\bGeburtstag|\b[Jj]ahrgang|\bJg\.?|\*)[ ]*:?[ \n]*"
+    rf"(?:\bgeb(?:oren(?:en?|er)?|\.)?(?:[ ]+am)?|\b(?i:geburtsdatum|geburtstag|jahrgang|jg\.?)|\*)[ ]*[:|]?[ \n]*"
     rf"({DATE}|{YEAR})\b"
 )
 YEAR_AFTER = re.compile(rf"[ \n]{{0,40}}[,;(/]?[ \n]{{0,20}}(?:weiblich|männlich|w|m)?,?[ \n]{{0,20}}({DATE}|{YEAR})\b")
+# A column with years of birth: the year stands in a cell of its own after the name.
+YEAR_COLUMN = re.compile(r"(?i)(?:\t|\|)[ ]*(?:jahrgang|jg\.?|geb[^\t|\n]{0,12}|geburtsdatum)\b")
+YEAR_CELL = re.compile(rf"[ ]*[\t|][ ]*({DATE}|{YEAR})[ ]*(?=[\t|\n]|$)")
 DATE_BEFORE = re.compile(rf"({DATE})[ ]{{1,12}}$")
 AGE = re.compile(r"\b\d{1,3}-?[Jj]ährige[rnm]?\b")
 STREET_ADDRESS = re.compile(
     rf"(?<![\w.'’-])(?:(?:Am|Im|In der|Zum|Zur|Alte|Obere[rs]?|Untere[rs]?|Hintere[rs]?|Mittlere[rs]?|"
     rf"Neue|Kleine|Grosse)[ ])?"
     rf"[{UP}][\w.'’-]{{0,40}}[^\W\d_][.]?(?:[ ](?:Strasse|Weg|Platz|Gasse|Rain))?,?[ ]+\d{{1,3}}[ ]?[a-h]?\b"
-    rf"(?![.:]\d|[ ]?%|\.[ ])"
+    rf"(?![.:]\d|[ ]?%|\.[ ]?(?:{MONTH}|[a-zäöü]))"
     rf"(?:,?[ \n]+(?:CH-)?[1-9]\d{{3}}[ \n]+[{UP}][\w-]+)?"
 )
+# With postcode and place it is an address, whatever the street is called.
+FULL_ADDRESS = re.compile(
+    rf"(?<![\w.'’-])(?:[{UP}][\w.'’-]{{1,30}}[ ]){{0,2}}[{UP}][\w.'’-]{{1,40}}[ ]\d{{1,3}}[ ]?[a-h]?,"
+    rf"[ \n](?:CH-)?[1-9]\d{{3}}[ \n][{UP}][\w-]+"
+)
+SMALL_ADDRESS = re.compile(
+    rf"\b[a-zäöü-]{{2,30}}{STREET}[ ]?\d{{1,3}}[a-h]?\b(?!\.\d)(?:,[ ]?(?:\d{{4}}[ ])?[a-zäöü]{{3,30}})?"
+)
 PHONE_NUMBER = re.compile(
-    r"(?<![\d.])(?:(?:\+|00)41[ ]?(?:\(0\)[ ]?)?|0)"
+    r"(?<!\d)(?<!\d\.)(?:(?:\+|00)41[ ]?(?:\(0\)[ ]?)?|0)"
     r"([1-9]\d)[ /.-]?\d{3}[ .-]?\d\d[ .-]?\d\d(?!\d)"
 )
 EMAIL_ADDRESS = re.compile(r"(?<![\w.+-])[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,5}")
+PRIVATE_MAIL = re.compile(
+    r"@(?:gmail|googlemail|gmx|bluewin|sunrise|hispeed|hotmail|outlook|icloud|yahoo|proton|protonmail|swissonline)\."
+)
+POST_ACCOUNT = re.compile(r"(?<![\d-])[1-9]\d-\d{3,6}-\d(?![\d-])")
+ON_CALL = re.compile(r"(?i)amt\b|dienst|pikett|verwaltung|werkhof")
 IBAN_NUMBER = re.compile(r"\b(?:CH|LI)\d\d(?:[ ]?[0-9A-Z]{4}){4}[ ]?[0-9A-Z]\b")
 AHV_NUMBER = re.compile(r"\b756[. ]?\d{4}[. ]?\d{4}[. ]?\d\d\b")
 PLATE_NUMBER = re.compile(
@@ -247,7 +242,7 @@ def _first(word):
 
 @cache
 def _last(word):
-    if _ordinary(word):
+    if _ordinary(word) or (len(word) > 11 and re.fullmatch(ROLE, word)):
         return False
     parts = word.split("-")
     return _listed(word, "last") or (len(parts) > 1 and any(_listed(p, "last") and not _ordinary(p) for p in parts))
@@ -309,7 +304,7 @@ def _names_in(run, text):
 def _unknown_surnames(run, text):
     """A common first name with a word that is on no list. Rare surnames are often foreign ones."""
     for one, two in zip(run, run[1:], strict=False):
-        if "," in text[one.end : two.start] or not _first(one.plain):
+        if re.search(r"[,\n]", text[one.end : two.start]) or not _first(one.plain):
             continue
         word = two.plain
         if two.text in PARTICLE or len(word) < 3 or _ordinary(word) or _first(word) or _last(word):
@@ -326,6 +321,77 @@ DATED_ENTRY = re.compile(
 )
 
 
+KINSHIP = re.compile(
+    rf"\b(?:Kind(?:er|ern)?|Sohn|Tochter|Söhne|Töchter|Bruder|Schwester|Ehefrau|Ehemann|"
+    rf"[Ss]eine Frau|[Ii]hr(?:em)? Mann|"
+    rf"[Mm]utter|[Vv]ater|Enkel(?:in)?)(?:[ \n](?:der|des|von))?[ \n]([{UP}][\w-]{{2,30}})(?![\w-])"
+)
+BORN_AS = re.compile(rf"\bgeborene[rn]?[ \n]([{UP}][\w'’-]{{2,40}})(?=[ ]*[,;.)\n])")
+CONCERNS = re.compile(
+    rf"\b(?:[Ee]insprache|[Aa]ntrag|[Gg]esuch|[Rr]ekurs|[Bb]eschwerde|[Aa]nfrage)[ \n](?:von[ \n])?"
+    rf"([{UP}][\w'’-]{{2,40}})(?![\w-])"
+)
+# "Keller, Anna" as an entry of its own, not in the middle of an enumeration.
+REVERSED = re.compile(
+    rf"(?:^|(?<=[\n\t|:;(])|(?<=[•–-][ ])|(?<=von[ ])|(?<=wird[ ]))[ ]*"
+    rf"((?:(?:[Vv]on|[Dd]e|[Dd]i|[Dd]a|[Dd]os)[ ])?[{UP}][\w'’-]{{1,40}}"
+    rf"(?:[ ](?:(?:da|de|do|dos|von|van)[ ])?[{UP}][\w'’-]{{1,40}}){{0,2}},[ ]?[{UP}][\w-]{{1,30}}"
+    rf"(?:[ ][{UP}][\w-]{{1,30}})?)(?=[ ]*(?:[\t\n|(–;]|,[ ]?(?:geb|Jg|\d)|$))"
+)
+INITIALS = rf"(?!St\.)[{UP}][a-z]?\.(?:[ -]?[{UP}]\.)?"
+PARTICLES = r"(?:(?:von|van|de|da|di|del|dos|Von|Van|De|Da|Di|Del|Dos)[ ](?:der[ ]|la[ ])?)?"
+INITIAL_FIRST = re.compile(rf"(?<![\w.])(?<!z\.[ ])({INITIALS}[ ]?{PARTICLES}([{UP}][\w'’-]{{1,40}}))")
+WITH_INITIAL = re.compile(rf",?[ ][{UP}]\.")
+ONLY_INITIALS = re.compile(rf"(?<![\w.])([{UP}]\.[ ][{UP}]\.)(?=[ ]?[,(][ ]?(?:geb\b|Jg\b|[{UP}][\w-]+[ ]\d))")
+INITIAL_WITH_YEAR = re.compile(
+    rf"(?<![\w.])({INITIALS}[ ]{PARTICLES}[{UP}][\w'’-]{{1,40}})(?=[ ]?[,(][ ]?(?:geb|Jg)\b)"
+)
+CELL_NAME = re.compile(rf"[ ]*([{UP}][\w'’-]{{1,40}}(?:,?[ ][{UP}][\w'’-]{{1,40}}){{1,3}})[ ]*(?=$|[(–,-])")
+
+
+def _small_letters(text):
+    """Pairs of first name and surname in a text typed without capitals."""
+    words = list(WORD.finditer(text))
+    if len(words) < 8 or sum(w.group()[0].isupper() for w in words) > len(words) / 20:
+        return
+    for one, two in zip(words, words[1:], strict=False):
+        if text[one.end() : two.start()] not in (" ", ",", ", ") or min(len(one.group()), len(two.group())) < 3:
+            continue
+        a, b = ("-".join(p.capitalize() for p in w.group().split("-")) for w in (one, two))
+        if (
+            _ordinary(a)
+            or _ordinary(b)
+            or COMPANY.match(text[two.end() :][:80].replace(" ag", " AG").replace("gmbh", "GmbH"))
+        ):
+            continue
+        if _first(a) and _last(b) and "," not in text[one.end() : two.start()] or _last(a) and _first(b):
+            yield one.start(), two.end()
+
+
+def _same_column(text, spans):
+    """Lists of people: an entry built like its neighbours is a name too, even if no list knows it."""
+    starts = {s for s, _e in spans}
+    for block in offices.blocks(text):
+        columns = {}
+        for row, (start, line) in enumerate(block):
+            item = offices.ITEM.match(line)
+            for number, cell in enumerate(re.finditer(r"[^\t|]+", line[item.end() :] if item else line)):
+                if not row and not item:
+                    continue  # the head of a table
+                offset = start + (item.end() if item else 0) + cell.start()
+                columns.setdefault(number, []).append((offset, cell.group()))
+        for cells in columns.values():
+            known = [any(o + i in starts for i in range(3)) for o, _c in cells]
+            if len(cells) < 3 or 2 * sum(known) < len(cells):
+                continue
+            for (offset, cell), is_known in zip(cells, known, strict=True):
+                match = None if is_known else CELL_NAME.match(cell)
+                if not match or COMPANY.search(match.group(1)) or COMPANY.match(cell, match.end(1)):
+                    continue
+                if not any(_ordinary(w) for w in WORD.findall(match.group(1))):
+                    yield offset + match.start(1), offset + match.end(1)
+
+
 def _find_names(text):
     spans = []
     # Lists of people: any two words with a year of birth, even if no list knows the name.
@@ -337,6 +403,7 @@ def _find_names(text):
     for run in _runs(text):
         spans += _names_in(run, text)
         spans += _unknown_surnames(run, text)
+    spans += _small_letters(text)
     for match in SALUTATION.finditer(text):
         word = match.group(1).split()[-1].split(".")[-1]
         if not _ordinary(word) and not re.fullmatch(ROLE, word):
@@ -345,24 +412,57 @@ def _find_names(text):
         word = match.group(1).split(".")[-1].strip()
         if _last(word) or _first(word):
             spans.append(match.span(1))
-    # Shortened names: "Emma K." and "A. Keller"
+    for match in REVERSED.finditer(text):
+        family, first = (part.split()[-1 if part[0] != " " else 0] for part in match.group(1).split(",", 1))
+        listed = _listed(family, "last") or _listed(family, "first") or _last(family)
+        if _first(first) and not NOUN_ENDING.search(family.lower()) or listed and _listed(first, "first"):
+            spans.append(match.span(1))
+    # Shortened names: "Emma K.", "Ch. Keller"
     for match in re.finditer(rf"(?<![\w-])([{UP}][\w-]{{1,40}})[ ]([{UP}])\.(?!\w|[ ]?[{UP}]\w*\.)", text):
         if _first(match.group(1)):
             spans.append(match.span())
-    for match in re.finditer(rf"(?<![\w.])[{UP}]\.[ ]?([{UP}][\w'’-]{{1,40}})", text):
-        if _last(match.group(1)):
-            spans.append(match.span())
-    # "Tobias und Nadine Wüthrich"
+    spans += [match.span(1) for match in INITIAL_FIRST.finditer(text) if _last(match.group(2))]
+    spans += [match.span(1) for pattern in (ONLY_INITIALS, INITIAL_WITH_YEAR) for match in pattern.finditer(text)]
+    spans += [match.span(1) for match in KINSHIP.finditer(text) if _first(match.group(1))]
+    for pattern in (BORN_AS, CONCERNS):
+        spans += [match.span(1) for match in pattern.finditer(text) if _last(match.group(1))]
+    # "Tobias und Nadine Wüthrich", "K. und E. Schnyder"
     for start, _end in list(spans):
-        before = re.search(rf"\b([{UP}][\w-]+)[ \n]+(?:und|&)[ \n]+$", text[max(0, start - 40) : start])
-        if before and _first(before.group(1)):
+        before = re.search(
+            rf"(?<![\w.])([{UP}][\w-]+|[{UP}]\.)[ \n]+(?:und|&)[ \n]+$", text[max(0, start - 40) : start]
+        )
+        if before and (before.group(1).endswith(".") or _first(before.group(1))):
             spans.append((start - len(before.group()), start))
-    # "Hans Keller und Vreni, Dorfstrasse 4"
+    # "Hans Keller und Vreni"
     for _start, end in list(spans):
-        after = re.compile(rf"[ \n]+(?:und|&)[ \n]+([{UP}][\w-]+)(?=[ ]*[,;\n])").match(text, end)
+        after = re.compile(rf"[ \n]+(?:und|&|mit)[ \n]+([{UP}][\w-]+)(?![\w-]|[ ][{UP}])").match(text, end)
         if after and _first(after.group(1)):
             spans.append((end, after.end()))
-    return spans
+    spans += _same_column(text, spans)
+    return [(_real_start(text, start, end), end) for start, end in spans]
+
+
+def _real_start(text, start, end):
+    """ "Gesuch von Anna Keller", "BRUNNENMEISTER URS KELLER": the first word is no part of the name."""
+    match = re.match(r"([^\W\d_]+)[ \n]+([^\W\d_]+)[ \n]+[^\W\d_]", text[start:end])
+    if match and _first(offices.soften(match.group(2))):
+        if match.group(1) == "von" or re.fullmatch(ROLE, offices.soften(match.group(1))):
+            return start + match.start(2)
+    return start
+
+
+def _again(text, people):
+    """The surname alone, for somebody who is named in full elsewhere in the text."""
+    surnames = {_surname(text[s:e]) for s, e in people if re.search(r"[ \n]", text[s:e])}
+    for match in WORD.finditer(text) if surnames else ():
+        if match.group() in surnames and not offices.touching(people, *match.span()):
+            yield match.span()
+
+
+def _surname(name):
+    """ "Anna Keller" and "Keller, Anna"."""
+    words = WORD.findall(name.split(",")[0])
+    return words[-1] if words else name
 
 
 def _is_thing(text, start, end):
@@ -382,11 +482,6 @@ def merge(spans):
     return [tuple(span) for span in result]
 
 
-def _has_role(text, start, end):
-    before = ROLE_BEFORE.search(text[max(0, start - 70) : start])
-    return bool(before or ROLE_AFTER.match(text, end))
-
-
 def _role_with_surname(text):
     """ "Gemeinderat Prisi", "Motion Stoll": only the surname, which is on the list."""
     for match in re.finditer(rf"\b{ROLE}[ \n]+([{UP}][\w'’-]{{1,40}})", text):
@@ -404,19 +499,41 @@ def find(text, model=None):
     body = prepared.text
     spans = [(s, e) for s, e in _find_names(body) if not _is_thing(body, s, e)]
     if model:
-        spans += [(s, e) for s, e in model(body) if _plausible(body[s:e]) and not _is_thing(body, s, e)]
-    offices = list(_role_with_surname(body))
+        more = [(_skip_words(body, s, e), e) for s, e in model(body) if _plausible(body[s:e])]
+        more = [(s, e) for s, e in more if not _is_thing(body, s, e)]
+        # A single word may be a brand or a plant. It counts next to an initial or where somebody is named in full.
+        full = bool(spans) or any(len(WORD.findall(body[s:e])) > 1 for s, e in more)
+        spans += [(s, e) for s, e in more if full or len(WORD.findall(body[s:e])) > 1 or WITH_INITIAL.match(body, e)]
+    titled = list(_role_with_surname(body))
     people = merge(spans)
-    surnames = {body[s:e].split()[-1] for s, e in people if _has_role(body, s, e)}
-    surnames |= {body[s:e] for s, e in offices}
-    official = [span for span in people if body[span[0] : span[1]].split()[-1] in surnames]
-    official += [span for span in offices if not _near(people, *span, 0)]
-    private = [span for span in people if span not in official]
+    people = merge(people + [(s, e) for s, e in _again(body, people + titled) if not _is_thing(body, s, e)])
+    in_office = offices.find(body, people)
+    # The same person further down: the full name again, or the surname alone.
+    full = {_key(body[s:e]) for s, e in in_office}
+    surnames = {_surname(body[s:e]) for s, e in in_office} | {body[s:e] for s, e in titled}
+    official = [
+        span
+        for span in people
+        if span in in_office or _key(body[slice(*span)]) in full or body[slice(*span)] in surnames
+    ]
+    known = set(official)
+    official += [span for span in titled if not offices.touching(people, *span)]
+    private = [span for span in people if span not in known]
 
     found = [Finding(NAME, *span) for span in private] + [Finding(OFFICIAL, *span) for span in official]
     found += _details(body, private, official)
     found.sort(key=lambda f: (f.start, f.end))
     return [replace(f, start=s, end=e) for f in found for s, e in [prepared.original(f.start, f.end)]]
+
+
+def _key(name):
+    return frozenset(WORD.findall(name))
+
+
+def _skip_words(text, start, end):
+    """ "Gesuch von Anna Keller": the model sometimes marks the words before the name too."""
+    match = re.match(r"([^\W\d_]+)[ ](?:(?:von|der|des)[ ])?(?=[^\W\d_])", text[start:end])
+    return start + match.end() if match and _ordinary(match.group(1)) else start
 
 
 def _plausible(name):
@@ -438,28 +555,41 @@ def _details(text, private, official):
         if before:
             offset = max(0, start - 30)
             births.append((offset + before.start(1), offset + before.end(1)))
+    if YEAR_COLUMN.search(text):
+        births += [cell.span(1) for _start, end in everyone if (cell := YEAR_CELL.match(text, end))]
+    this_year = date.today().year
+    births = [(s, e) for s, e in births if not (y := re.search(r"\d{4}$", text[s:e])) or int(y.group()) <= this_year]
     births += [m.span() for m in AGE.finditer(text) if _near(private, *m.span(), 60)]
     yield from (Finding(BIRTH, *span) for span in merge(births))
 
-    for match in STREET_ADDRESS.finditer(text):
-        word = re.split(r",?[ ]+\d", match.group())[0]
-        if re.search(rf"(?i){STREET}$", word) and _near(private, *match.span(), 140):
-            yield Finding(ADDRESS, *match.span())
+    streets = [m.span() for m in STREET_ADDRESS.finditer(text)]
+    places = [(s, e) for s, e in streets if re.search(rf"(?i){STREET}$", re.split(r",?[ ]+\d", text[s:e])[0])]
+    places += [m.span() for pattern in (FULL_ADDRESS, SMALL_ADDRESS) for m in pattern.finditer(text)]
+    for start, end in merge(places):
+        if _near(private, start, end, 140) and not text.startswith("Postfach", start):
+            yield Finding(ADDRESS, start, end)
     for match in PHONE_NUMBER.finditer(text):
         mobile = match.group(1) in {"75", "76", "77", "78", "79"}
-        if _near(private, *match.span(), 80) or (mobile and not _near(official, *match.span(), 80)):
+        on_call = ON_CALL.search(text[max(0, match.start() - 60) : match.start()])
+        if _near(private, *match.span(), 80) or (mobile and not on_call and not _near(official, *match.span(), 80)):
             yield Finding(PHONE, *match.span())
     for match in EMAIL_ADDRESS.finditer(text):
         parts = [p.capitalize() for p in re.split(r"[._\d-]+", match.group().split("@")[0]) if p]
         if any(_first(p) for p in parts) and not _near(official, *match.span(), 80):
             yield Finding(EMAIL, *match.span())
-        elif _near(private, *match.span(), 60) and any(p in names("last") for p in parts):
+        elif PRIVATE_MAIL.search(match.group()) or (
+            _near(private, *match.span(), 60) and any(_listed(p, "last") for p in parts)
+        ):
             yield Finding(EMAIL, *match.span())
     for match in IBAN_NUMBER.finditer(text):
         if valid_iban(match.group()):
             around = text[max(0, match.start() - 80) : match.end() + 60]
-            if _near(private, *match.span(), 80) or not ORGANISATION.search(around):
+            if _near(private, *match.span(), 80) or "Privatkonto" in around or not ORGANISATION.search(around):
                 yield Finding(IBAN, *match.span())
+    for match in POST_ACCOUNT.finditer(text):
+        around = text[max(0, match.start() - 60) : match.end() + 30]
+        if _near(private, *match.span(), 80) and not ORGANISATION.search(around):
+            yield Finding(IBAN, *match.span())
     for match in AHV_NUMBER.finditer(text):
         if valid_ahv(match.group()):
             yield Finding(AHV, *match.span())

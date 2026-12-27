@@ -1,0 +1,126 @@
+{
+	email {{ acme_email }}
+	# Only from inside the container, not on a port of the server
+	admin unix//tmp/caddy-admin.sock
+	servers {
+		timeouts {
+			read_body 5m
+		}
+	}
+	crowdsec {
+		api_url http://127.0.0.1:8081
+		api_key {$BOUNCER_KEY_caddy}
+		ticker_interval 15s
+		# Shows the text at the end of this file to somebody who is banned
+		enable_caddy_error
+	}
+}
+
+{{ domain }} {
+{% if tls_internal %}
+	tls internal
+{% endif %}
+
+	# The access log is read by CrowdSec only. It is masked before it is written, see defaults/main.yml.
+	log {
+		output file /logs/access.log {
+			roll_size 100MiB
+			roll_at 00:00
+			roll_keep 30
+			roll_keep_for {{ log_days }}d
+		}
+		format filter {
+			wrap json
+			fields {
+				request>uri regexp "(/({{ proxy_secret_paths | join('|') }})/)[^/?]+" "$1***"
+				request>uri regexp "{{ proxy_long_token }}" "$1***"
+				request>uri regexp "([?&]q=)[^&]*" "$1***"
+				request>headers>Referer delete
+				request>headers>Hx-Current-Url delete
+				resp_headers delete
+			}
+		}
+	}
+
+	encode zstd gzip
+	header {
+		# Browsers only use https for a year. Cannot be taken back quickly
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	route {
+		crowdsec
+{% if admin_networks %}
+
+		@admin_from_outside {
+			path /admin /admin/*
+			not remote_ip {{ admin_networks | join(' ') }}
+		}
+		respond @admin_from_outside "Die Verwaltung ist nur aus bestimmten Netzen erreichbar." 403
+{% endif %}
+
+		# Pieces have 2 MB. The WAF does not read them, see below, so they need their own limit and buffer
+		@piece path_regexp ^/baugesuch/d/[^/]+/datei/[^/]+/[0-9]+/$
+		request_body @piece {
+			max_size 4MB
+		}
+		request_body {
+			max_size 40MB
+		}
+		coraza_waf {
+			load_owasp_crs
+			directives `
+				Include @coraza.conf-recommended
+				SecRuleEngine {{ 'On' if waf_mode == 'block' else 'DetectionOnly' }}
+				# Requests only. What the app answers is not read
+				SecResponseBodyAccess Off
+				# Would write whole requests, with everything people enter
+				SecAuditEngine Off
+				# Plans up to 35 MB, and pages with up to 6000 fields in the admin
+				SecRequestBodyLimit 41943040
+				SecArgumentsLimit 6000
+				Include @crs-setup.conf.example
+				# Pieces of plans arrive as raw data. Read as text, they look like thousands of attacks
+				SecRule REQUEST_FILENAME "@rx ^/baugesuch/d/[^/]+/datei/[^/]+/[0-9]+/$" "id:1000,phase:1,pass,nolog,ctl:requestBodyAccess=Off,ctl:ruleRemoveById=920340,ctl:ruleRemoveById=920420"
+				# Staff write formatted text (HTML). The app cleans it when it is saved. Login and second factor stay checked
+				SecRule REQUEST_FILENAME "@rx ^/admin/[a-z_]+/[a-z0-9_]+/" "id:1001,phase:1,pass,nolog,ctl:ruleRemoveTargetByTag=attack-xss;ARGS"
+				# File names like «Müller's Plan; neu.pdf». The app does not use them as names on its disk
+				SecRule REQUEST_FILENAME "@rx ^/(admin|baugesuch/d|formulare|schaden-melden/neu)/" "id:1002,phase:1,pass,nolog,ctl:ruleRemoveById=920120"
+{% for line in waf_exceptions %}
+				{{ line }}
+{% endfor %}
+				Include @owasp_crs/*.conf
+			`
+		}
+		# The app works on three requests at once. A few slow connections would stop it, so Caddy takes a request in
+		# completely before it asks the app (the WAF does so for all but the pieces), and takes the answer off its hands
+		reverse_proxy 127.0.0.1:8000 {
+			request_buffers 4MB
+			response_buffers 25MB
+		}
+	}
+
+	handle_errors {
+		header Content-Type "text/plain; charset=utf-8"
+		header Cache-Control no-store
+		# Not logged: CrowdSec would count these requests as well and extend the ban every time somebody tries again
+		@banned expression {http.vars.crowdsec.module} == "http"
+		log_skip @banned
+		respond @banned "Ihre Internetadresse {client_ip} ist gesperrt, weil von ihr viele verdächtige Anfragen kamen. Die Sperre endet von selbst, meist nach vier Stunden. Ist das ein Irrtum? Dann melden Sie sich bitte bei der Gemeinde."
+		@blocked expression {err.status_code} in [400, 403]
+		respond @blocked "Diese Anfrage wurde zum Schutz der Website abgelehnt. Ist das ein Irrtum? Dann melden Sie der Gemeinde bitte Uhrzeit und Nummer: {err.id} (Mit «Zurück» sehen Sie Ihre Eingaben meist wieder.)"
+		@large expression {err.status_code} == 413
+		respond @large "Die Datei ist zu gross."
+		respond "Die Website ist kurz nicht erreichbar. Bitte versuchen Sie es in ein paar Minuten noch einmal."
+	}
+}
+{% for name in redirect_domains %}
+
+{{ name }} {
+{% if tls_internal %}
+	tls internal
+{% endif %}
+	redir https://{{ domain }}{uri} permanent
+}
+{% endfor %}

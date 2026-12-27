@@ -13,7 +13,7 @@ from apps.assist.models import AssistSettings, CalendarImport, CalendarPage
 from . import plans, proposal
 from .privacy import redact
 from .reader import read_reader
-from .source import SCAN, SYMBOLS, Source, Unreadable, read_pdf, read_text
+from .source import COLUMNS, SCAN, SYMBOLS, Source, Unreadable, read_pdf, read_text
 from .task import CalendarText
 
 logger = logging.getLogger(__name__)
@@ -32,7 +32,12 @@ def start_pdf(content, *, year, answer, user, use_reader=False):
         if str(error) != SCAN or not config.reader_is_ready:
             raise
     entry.is_scan = source is None or source.is_scan
-    lost = source is not None and (SYMBOLS in source.warnings or not any(line.dates for line in source.lines))
+    lost = source is not None and (
+        SYMBOLS in source.warnings
+        or COLUMNS in source.warnings
+        and not any(line.from_table and line.is_clear() for line in source.lines)
+        or not any(line.dates for line in source.lines)
+    )
     if source:
         _store(entry, source)
     if config.reader_is_ready and (entry.is_scan or lost or use_reader):

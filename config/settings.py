@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from django.core.exceptions import ImproperlyConfigured
 from django.templatetags.static import static
@@ -12,6 +12,8 @@ DEBUG = os.environ.get("DEBUG", "0") == "1"
 SECRET_KEY = os.environ.get("SECRET_KEY") or ("dev-only" if DEBUG else "")
 if not SECRET_KEY:
     raise ImproperlyConfigured("Set SECRET_KEY, or DEBUG=1 for local development.")
+if SECRET_KEY == "change-me" and not DEBUG:
+    raise ImproperlyConfigured("SECRET_KEY is still the example from .env.example. Create one: openssl rand -hex 32")
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 SITE_PASSWORD = os.environ.get("SITE_PASSWORD", "")
@@ -32,6 +34,8 @@ ADMIN_RATE_LIMIT_ACCOUNT_ATTEMPTS = int(os.environ.get("ADMIN_RATE_LIMIT_ACCOUNT
 ADMIN_RATE_LIMIT_OTP_ACCOUNT_ATTEMPTS = int(os.environ.get("ADMIN_RATE_LIMIT_OTP_ACCOUNT_ATTEMPTS", "10"))
 ADMIN_RATE_LIMIT_WINDOW = int(os.environ.get("ADMIN_RATE_LIMIT_WINDOW", "900"))
 OTP_TOTP_THROTTLE_FACTOR = 0
+# Nobody sees the second factor of somebody else, not even a superuser. Resetting it is possible and leaves a trace.
+OTP_ADMIN_HIDE_SENSITIVE_DATA = True
 DEMO_FOLDER = os.environ.get("DEMO_FOLDER", "")
 SOURCE_URL = os.environ.get("SOURCE_URL", "https://github.com/sacovo/gemeindeweb")
 
@@ -70,9 +74,11 @@ INSTALLED_APPS = [
     "apps.assist",
     "apps.school",
     "apps.rooms",
+    "apps.reports",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.core.middleware.RequestSizeMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "apps.core.middleware.SitePasswordMiddleware",
     "apps.core.middleware.PublicHeadersMiddleware",
@@ -111,7 +117,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": _db.path.lstrip("/"),
         "USER": _db.username,
-        "PASSWORD": _db.password,
+        "PASSWORD": unquote(_db.password or ""),
         "HOST": _db.hostname,
         "PORT": _db.port or 5432,
         "CONN_MAX_AGE": 60,
@@ -193,6 +199,8 @@ FILE_UPLOAD_PERMISSIONS = 0o640
 PRIVATE_ROOT = os.environ.get("PRIVATE_ROOT", BASE_DIR / "private")
 PERMITS_MAX_BYTES = int(os.environ.get("PERMITS_MAX_GB") or 20) * 1024**3
 PERMITS_KEEP_FREE = 1024**3
+# For the whole request. The largest form takes 30 MB of files and says so itself if there is a bit more.
+MAX_REQUEST_BYTES = 100 * 1024 * 1024
 # A long page has many small fields.
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 6000
 
@@ -210,6 +218,8 @@ if not DEBUG:
     }
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    # Browsers remember it and refuse HTTP for this long, so whoever runs the site switches it on.
+    SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS") or 0)
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 
@@ -313,6 +323,15 @@ UNFOLD = {
                         "active": _nav_call("apps.rooms.nav.is_active"),
                         "permission": "apps.rooms.nav.can_view_area",
                         "badge": "apps.rooms.nav.badge",
+                        "badge_variant": "info",
+                    },
+                    {
+                        "title": "Schadenmeldungen",
+                        "icon": "report_problem",
+                        "link": _nav_call("apps.reports.nav.entry_link"),
+                        "active": _nav_call("apps.reports.nav.is_active"),
+                        "permission": "apps.reports.nav.can_view_area",
+                        "badge": "apps.reports.nav.badge",
                         "badge_variant": "info",
                     },
                     {
@@ -460,7 +479,7 @@ UNFOLD = {
                     "permission": "apps.core.admin_nav.can_view_zones",
                 },
                 {
-                    "title": "Kalender einlesen",
+                    "title": "Jahreskalender",
                     "link": reverse_lazy("admin:assist_calendarimport_changelist"),
                     "permission": "apps.assist.nav.can_read_calendar",
                 },
@@ -640,6 +659,26 @@ UNFOLD = {
                     ("Nutzergruppen", "usergroup_changelist", "can_view_rooms"),
                     ("Einstellungen", "roomsettings_changelist", "can_view_settings"),
                 ]
+            ],
+        },
+        {
+            "models": ["reports.report", "reports.category", "reports.reportsettings"],
+            "items": [
+                {
+                    "title": "Meldungen",
+                    "link": reverse_lazy("admin:reports_report_changelist"),
+                    "permission": "apps.reports.nav.can_view_reports",
+                },
+                {
+                    "title": "Kategorien",
+                    "link": reverse_lazy("admin:reports_category_changelist"),
+                    "permission": "apps.reports.nav.can_view_categories",
+                },
+                {
+                    "title": "Einstellungen",
+                    "link": reverse_lazy("admin:reports_reportsettings_changelist"),
+                    "permission": "apps.reports.nav.can_view_settings",
+                },
             ],
         },
         {

@@ -1,0 +1,49 @@
+# ufw is left out on purpose: Docker opens published ports past it. See the template.
+- name: Say who may connect to the server
+  ansible.builtin.template:
+    src: nftables.conf.j2
+    dest: /etc/nftables.conf
+    mode: "0644"
+    validate: nft -c -f %s
+  register: base_firewall
+
+# The unit of the distribution deletes all rules when it stops, also those of Docker.
+- name: Create the folder for changes to the firewall unit
+  ansible.builtin.file:
+    path: /etc/systemd/system/nftables.service.d
+    state: directory
+    mode: "0755"
+
+- name: Leave the rules of Docker alone
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/nftables.service.d/gemeindeweb.conf
+    content: |
+      [Service]
+      ExecStop=
+      ExecStop=/usr/sbin/nft destroy table inet gemeindeweb
+    mode: "0644"
+  register: base_firewall_unit
+
+- name: Load the rules, with a way back after five minutes # noqa: no-handler
+  ansible.builtin.shell: |
+    set -e
+    systemctl stop gemeindeweb-undo-firewall.timer 2>/dev/null || true
+    systemd-run --quiet --unit=gemeindeweb-undo-firewall --on-active=300 \
+      sh -c 'nft destroy table inet gemeindeweb; mv /etc/nftables.conf /etc/nftables.conf.refused'
+    nft -f /etc/nftables.conf
+  changed_when: true
+  when: base_firewall is changed
+
+- name: Close the old connection
+  ansible.builtin.meta: reset_connection
+
+- name: Log in again, then keep the rules # noqa: command-instead-of-module
+  ansible.builtin.shell: systemctl stop gemeindeweb-undo-firewall.timer 2>/dev/null || true
+  changed_when: false
+
+- name: Load the rules at every start
+  ansible.builtin.systemd:
+    name: nftables
+    enabled: true
+    state: started
+    daemon_reload: "{{ base_firewall_unit is changed }}"

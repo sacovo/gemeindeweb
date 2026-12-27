@@ -16,7 +16,7 @@ from django.test import Client
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.core.models import Erasure
+from apps.core.models import Erasure, SiteConfig
 from apps.core.tasks import erase_personal_data
 from apps.directory.models import Department
 from apps.forms import checks, spam, tasks, uploads
@@ -723,6 +723,11 @@ def test_service_button_with_and_without_form(client, form):
 def test_demo_forms_store_and_send_nothing(client, demo, settings, django_capture_on_commit_callbacks):
     settings.DEMO_FOLDER = "demo/musterwil"
     assert FormDefinition.objects.count() == 5
+    damage = Service.objects.get(slug="schaden-an-strasse-oder-beleuchtung-melden").get_absolute_url()
+    assert f'href="{reverse("reports")}"' in client.get(damage).content.decode()
+    # Without the module for reports its service falls back to the form.
+    site = SiteConfig.load()
+    SiteConfig.objects.update(modules=[m for m in site.modules if m != "reports"])
     for form in FormDefinition.objects.all():
         service = form.services.get()
         assert form.get_absolute_url() in client.get(service.get_absolute_url()).content.decode()
@@ -743,3 +748,36 @@ def test_demo_forms_store_and_send_nothing(client, demo, settings, django_captur
 
 def test_made_up_confirmation_address(client, form):
     assert client.get(reverse("form_done", args=[form.slug, "K7MQ3XFP"])).status_code == 404
+
+
+def test_waiting_files_have_a_common_limit(client, form, monkeypatch):
+    """Files of forms that nobody sends must not fill the disk of the database."""
+    monkeypatch.setattr(uploads, "MAX_WAITING", 250)
+    for _ in range(4):
+        answer = send(client, form, **{key(form.photo): SimpleUploadedFile("a.png", PNG)})  # The choice is missing
+        assert answer.status_code == 422
+    assert Upload.objects.count() == 2
+    assert "keine Dateien annehmen" in answer.content.decode()
+    # Without a file the form still arrives.
+    assert send(client, form, **valid(form)).status_code == 302
+
+
+def test_files_are_only_stored_after_the_checks(client, form):
+    def photo():
+        return SimpleUploadedFile("a.png", PNG)
+
+    old = send(client, form, {"seite": "erfunden"}, **valid(form, **{key(form.photo): photo()}))
+    assert "Dateien nochmals" in old.content.decode()
+    send(client, form, **valid(form, webseite="Maschine", **{key(form.photo): photo()}))
+    assert not Upload.objects.exists()
+
+
+@pytest.mark.parametrize("choice", ["", "erfunden", "Lampe"])
+@pytest.mark.parametrize("content", [PNG, b"kein Bild", b""])
+def test_files_of_a_hidden_question_are_not_kept(client, choice, content):
+    form = make_form()
+    kind = add(form, "choice", "Was?", options=["Lampe", "Anderes"])
+    photo = add(form, "file", "Foto", maximum=1, show_if=kind, show_if_value="Anderes")
+    files = [SimpleUploadedFile(f"{n}.png", content) for n in range(3)]
+    assert send(client, form, **{key(kind): choice, key(photo): files}).status_code == 422
+    assert not Upload.objects.exists()

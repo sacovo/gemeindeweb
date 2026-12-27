@@ -586,6 +586,14 @@ def test_what_people_wrote_is_encrypted_and_not_in_mails(client, django_capture_
     assert Mail.objects.filter(sent_at=None).count() == 0 and Mail.objects.first().content == {}
 
 
+def test_errors_lead_to_a_field_that_takes_the_focus(client):
+    page = ask(client, gruppe="", personen="").content.decode()
+    for target in ("id_gruppe_0", "f-personen"):
+        assert f'<a href="#{target}">' in page and re.search(rf'<input[^>]* id="{target}"', page), target
+    described = re.search(r'<fieldset class="field wrong" id="f-gruppe-feld" aria-describedby="([^"]+)"', page)[1]
+    assert all(f'id="{name}"' in page for name in described.split())
+
+
 def test_sending_twice_makes_one_request(client):
     url = "/raeume/halle/anfragen/"
     token = re.search(r'name="seite" value="([^"]+)"', client.get(url).content.decode())[1]

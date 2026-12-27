@@ -1,0 +1,11 @@
+FROM caddy:{{ caddy_version }}-builder AS builder
+# The WAF does not compile with the newer version of jsonschema that the CrowdSec module asks for (December 2026).
+RUN xcaddy build v{{ caddy_version }} \
+  --with github.com/corazawaf/coraza-caddy/v2@{{ caddy_coraza_version }} \
+  --with github.com/corazawaf/coraza-coreruleset/crs/v4@{{ caddy_crs_version }} \
+  --with github.com/hslatman/caddy-crowdsec-bouncer/http@{{ caddy_crowdsec_version }} \
+  --replace github.com/kaptinlin/jsonschema=github.com/kaptinlin/jsonschema@v0.4.6
+FROM caddy:{{ caddy_version }}-alpine
+COPY --from=builder /usr/bin/caddy /usr/bin/caddy
+# The sed of this image cannot write line by line.
+RUN apk add --no-cache sed

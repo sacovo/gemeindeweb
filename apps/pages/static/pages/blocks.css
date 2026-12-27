@@ -66,7 +66,7 @@
 .blocks .prose :is(ul,ol){padding-left:1.25em}
 .blocks .actions a{padding-block:.3rem}
 @media (min-width:40rem){.figures:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
-@media print{.questions details::details-content{content-visibility:visible;height:auto}}
+@media print{.timeline li::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}.questions details::details-content{content-visibility:visible;height:auto}}
 
 /* videos and maps: the frame takes the place of the picture, and nothing below moves */
 .embed-stage{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--raised)}
@@ -75,7 +75,7 @@
 .embed-stage svg{width:clamp(3.5rem,14%,6rem)}
 .blocks .embed-stage img{position:absolute;inset:0;height:100%;object-fit:cover}
 .embed-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--raised)}
-.embed-stage:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+.embed-stage:is(:focus-within,.has-focus){outline:3px solid var(--focus);outline-offset:3px}
 .embed-hint,.embed-note{max-width:42rem;margin:.75rem 0 0;line-height:1.5}
 .embed-hint{font-weight:700}
 .embed-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin:.9rem 0 0}
@@ -86,3 +86,4 @@
 .embed.is-ready:not(.is-open) .when-open,.embed.is-open .when-closed{visibility:hidden}
 @media (scripting:none){.embed button,.embed-stage.is-plain,.embed-note{display:none}}
 @media print{.embed button,.embed-stage.is-plain,.embed-note{display:none}}
+@media (forced-colors:active){.timeline .is-done::before{forced-color-adjust:none;border-color:CanvasText;background:CanvasText}}

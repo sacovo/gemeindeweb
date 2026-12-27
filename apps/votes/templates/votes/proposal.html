@@ -3,10 +3,10 @@
 {% block title %}{{ proposal.display_title }}{% endblock %}
 {% block remark %}{% if show_example_place %}{% include "_example_place.html" %}{% endif %}{% endblock %}
 {% block crumbs %}
-    <nav class="crumbs" aria-label="Brotkrümel">
+    <p class="crumbs">
         <a href="{% url 'votes' %}">Abstimmungsresultate</a> ·
         <a href="{{ day.get_absolute_url }}">{{ day.date|date:"j. F Y" }}</a>
-    </nav>
+    </p>
 {% endblock %}
 {% block h1 %}{{ proposal.display_title }}{% endblock %}
 {% block band %}

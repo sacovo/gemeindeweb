@@ -1,0 +1,13 @@
+#!/bin/bash
+# What the WAF found in the last days: how often, rule, field and page.
+#   sudo gemeindeweb-waf               all
+#   sudo gemeindeweb-waf AbCdEf123     one request, by the number a visitor was shown
+journalctl CONTAINER_NAME=proxy -o cat --no-pager | grep -F "${1:-http.handlers.waf}" |
+  jq -r 'select(.logger == "http.handlers.waf" and (.msg | startswith("[client"))) | .msg
+    # The last two rules only add up the points of the others.
+    | select(test("id \"(949110|959100|980170)\"") | not)
+    | (capture("\\[id \"(?<x>[0-9]+)\"").x) + " | "
+      + (capture("\\[msg \"(?<x>[^\"]*)").x) + " | "
+      + ((capture("\\[found \"(?<x>[^\"]*)") // { x: "-" }).x) + " | "
+      + (capture("\\[uri \"(?<x>[^\"?]*)").x | gsub("/[0-9]+/"; "/1/"))' |
+  sort | uniq -c | sort -rn

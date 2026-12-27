@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Meldung gelöscht{% endblock %}
+{% block crumbs %}{% include "reports/_crumbs.html" %}{% endblock %}
+{% block h1 %}Die Meldung ist gelöscht{% endblock %}
+{% block band %}<p class="lead">Auch der Link gilt nicht mehr.</p>{% endblock %}
+{% block content %}<p><a class="button" href="{% url 'reports' %}">Zu allen Meldungen</a></p>{% endblock %}

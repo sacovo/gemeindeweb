@@ -1,10 +1,13 @@
+import base64
 import re
 
 import pytest
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.test import Client
 
+from apps.core.middleware import SitePasswordMiddleware
 from apps.core.models import LegacyRedirect, SiteConfig
 from apps.news.models import Article
 from apps.search.engine import indexed_models, search
@@ -104,8 +107,6 @@ def test_password_and_headers(commune, settings):
     client = Client()
     assert client.get("/").status_code == 401
     assert client.get("/admin/login/").status_code == 401
-    import base64
-
     token = base64.b64encode("x:geheim-ä".encode()).decode()
     response = client.get("/", headers={"Authorization": f"Basic {token}"})
     assert response.status_code == 200
@@ -130,6 +131,12 @@ def test_admin_opens(admin_client, commune):
         "core/siteconfig/1/change/",
     ):
         assert admin_client.get(f"/admin/{path}").status_code == 200, path
+
+
+def test_opening_hours_have_names_for_screen_readers(admin_client, commune):
+    page = admin_client.get("/admin/core/siteconfig/1/change/").content.decode()
+    for name, label in (("weekday", "Wochentag"), ("opens", "Von"), ("closes", "Bis")):
+        assert re.search(rf'name="hours-0-{name}"[^>]*aria-label="{label}"', page), name
 
 
 def test_editors_can_change_steps_and_groups(admin_client, commune):
@@ -211,6 +218,13 @@ def test_empty_search_offers_a_way_on(client, commune, query):
     assert "Umzug melden" in body and "/dienstleistungen/thema/geld/" in body
 
 
+def test_live_suggestions_say_how_many(client, commune):
+    live = {"HX-Request": "true", "HX-Target": "suchvorschlaege"}
+    page = client.get("/suche/", {"q": "umzug"}, headers=live).content.decode()
+    assert "<html" not in page and " data-say>" in page and "Vorschl" in page
+    assert "data-say>Nichts gefunden<" in client.get("/suche/", {"q": "qqqqzz"}, headers=live).content.decode()
+
+
 def test_topic_shows_first_steps_and_groups(client, commune):
     topic = Topic.objects.get(slug="geld")
     body = client.get(topic.get_absolute_url()).content.decode()
@@ -274,3 +288,33 @@ def test_phone_numbers_in_text_become_links_and_html_stays_text():
     from apps.core.templatetags.ui import phone_links
 
     assert phone_links("<b> +41 62 835 19 28") == '&lt;b&gt; <a href="tel:+41628351928">+41 62 835 19 28</a>'
+
+
+def test_huge_requests_are_refused_before_anything_is_read(commune, settings):
+    settings.MAX_REQUEST_BYTES = 1000
+
+    class Unread:
+        def read(self, *args):
+            raise AssertionError("The body was read")
+
+        readline = read
+
+    facts = {"CONTENT_TYPE": "multipart/form-data; boundary=x", "HTTP_COOKIE": f"csrftoken={'a' * 32}"}
+    client = Client(enforce_csrf_checks=True)
+    for path in ("/", "/mitteilungen/ausgaben/pruefen/"):
+        answer = client.generic("POST", path, CONTENT_LENGTH="1001", **{**facts, "wsgi.input": Unread()})
+        assert answer.status_code == 413
+
+
+def test_the_password_of_a_preview_cannot_be_tried_endlessly(commune, settings, monkeypatch):
+    settings.SITE_PASSWORD = "geheim"
+    monkeypatch.setattr(SitePasswordMiddleware, "WRONG_PER_HOUR", 3)
+    cache.clear()
+
+    def ask(password, ip="192.0.2.1"):
+        token = base64.b64encode(f"x:{password}".encode()).decode()
+        return Client(REMOTE_ADDR=ip).get("/robots.txt", headers={"Authorization": f"Basic {token}"}).status_code
+
+    assert ask("geheim") == 200
+    assert [ask("falsch") for _ in range(4)] == [401, 401, 401, 429]
+    assert ask("geheim") == 429 and ask("geheim", "192.0.2.2") == 200

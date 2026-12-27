@@ -167,7 +167,11 @@ def receive(request, page, entry, dry):
 
     if not dry and spam.limited(request, "post", spam.POSTS_PER_HOUR):
         return too_many(request, page, entry, token)
-    entry.keep_files(store=not dry)
+    if known and known[2] >= spam.MIN_SECONDS and not trapped:
+        entry.keep_files(store=not dry)
+    else:
+        # Space in the database only for those who passed the checks above.
+        entry.forget_files()
     if problems or entry.errors:
         return show(request, page, entry, token, problems, status, trapped)
     step = post.get("schritt")

@@ -1,0 +1,21 @@
+#!/bin/bash
+# Database and files in one encrypted snapshot. FORMS_KEY is not in it: whoever gets the backup and its password
+# still cannot read forms and building dossiers.
+set -euo pipefail
+set -a; . /etc/gemeindeweb/backup.env; set +a
+
+dumps=/srv/gemeindeweb/dump
+install -d -m 700 "$dumps"
+cd /srv/gemeindeweb/app
+# Without compression, so that restic finds what is unchanged since yesterday.
+docker compose exec -T db pg_dump -U gemeinde -Fc -Z0 gemeinde >"$dumps/database.new"
+docker compose exec -T db pg_restore --list <"$dumps/database.new" >/dev/null
+mv "$dumps/database.new" "$dumps/database"
+
+restic backup --quiet --host gemeindeweb "$dumps/database" /srv/gemeindeweb/data
+# The last 5 in any case: going back on the day of an update must not delete the backup made before it.
+restic forget --quiet --host gemeindeweb --prune --keep-last 5 --keep-daily {{ backup_keep_daily }} --keep-weekly {{ backup_keep_weekly }}
+# On Sundays, read a part of the storage back.
+[ "$(date +%u)" != 7 ] || restic check --quiet --read-data-subset=5%
+touch /var/lib/gemeindeweb-backup-ok
+echo "Backup finished"

@@ -7,7 +7,7 @@ from datetime import date
 from html import escape
 
 from . import hazards, oereb
-from .models import Address, GeoState, ParcelExtract
+from .models import Address, GeoState, MapSheet, ParcelExtract
 from .parcels import MAP_SIZE, map_box
 from .register import forget, to_address
 
@@ -44,6 +44,7 @@ def load_parcels(source):
         register_date=day,
         hazards_date=day,
     )
+    load_maps(state, source.read("maps", {}), folder)
     addresses = [to_address([row[c] for c in COLUMNS], anywhere=True) for row in data["addresses"]]
     Address.objects.bulk_create(addresses)
     layers = {"survey": hazards.SURVEY, **{k: p["layer"] for k, p in hazards.PROCESSES.items()}}
@@ -63,6 +64,23 @@ def load_parcels(source):
                 map_type="image/svg+xml",
             )
     state.save()
+
+
+def load_maps(state, data, folder):
+    """Real maps of the example commune, saved with snapshot_maps, because the demo never asks outside."""
+    if not data:
+        return
+    state.map_box, state.map_shift = data["box"], data["shift"]
+    for sheet in data["sheets"]:
+        west, south, east, north = sheet["box"]
+        MapSheet.objects.create(
+            level=sheet["level"],
+            west=west,
+            south=south,
+            east=east,
+            north=north,
+            image=(folder / sheet["file"]).read_bytes(),
+        )
 
 
 def plan(box, data, addresses):

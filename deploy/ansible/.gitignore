@@ -1,0 +1,6 @@
+# Real settings, addresses and secrets of a commune never belong into this public repository.
+/inventory.ini
+/settings.yml
+/secrets.yml
+/.vault-password
+/collections/

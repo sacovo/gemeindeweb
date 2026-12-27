@@ -132,6 +132,8 @@ def tidy(group):
             continue  # the list of days already has the moved one
         if original and original not in regular and original not in listed and new in listed:
             continue
+        if original and new and year and exception["original"][:4] > year and exception["new"][:4] > year:
+            continue  # belongs to the calendar of the next year
         if original and new and year and exception["new"][:4] == year < exception["original"][:4]:
             # The replacement for 1 January of the next year is an additional day of this one
             group.dates.append(exception["new"])

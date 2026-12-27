@@ -3,6 +3,8 @@ import hashlib
 from django.conf import settings
 from django.core.cache import cache
 
+from apps.forms.spam import grouped
+
 
 def _digest(value):
     return hashlib.sha256((value or "").encode("utf-8")).hexdigest()[:32]
@@ -13,8 +15,9 @@ def client_ip(request):
         header = request.META.get(settings.ADMIN_PROXY_IP_HEADER, "")
         parts = [part.strip() for part in header.split(",") if part.strip()]
         if parts:
-            return parts[-1]
-    return (request.META.get("REMOTE_ADDR") or "unknown").strip()
+            return grouped(parts[-1]) or parts[-1]
+    address = (request.META.get("REMOTE_ADDR") or "unknown").strip()
+    return grouped(address) or address
 
 
 def _pair_key(scope, ip, account):

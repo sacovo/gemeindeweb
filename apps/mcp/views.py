@@ -55,7 +55,7 @@ def mcp_endpoint(request):
 
     try:
         message = json.loads(raw_body.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError):
+    except (ValueError, RecursionError):  # Also numbers that are too long, and lists in lists in lists
         return _json_response(jsonrpc_error(-32700, "Parse error: invalid JSON."), status=400)
 
     status, payload = handle_rpc_request(request, message)

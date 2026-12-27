@@ -62,7 +62,10 @@ def main(max_pages):
         # A picture of the whole page and nothing drawn on it: a scanner has guessed the text. Other pages only have
         # a background picture.
         drawn = len(page.lines) + len(page.rects) + len(page.curves)
-        pages.append({"words": words, "tables": tables, "scanned": covered > 0.8 and drawn < 3})
+        # A page with few words that is mostly pictures, or whose letters are drawn as thousands of curves
+        spread = sum(i["width"] * i["height"] for i in page.images) / area if area else 0
+        picture = len(words) < 150 and (spread > 0.4 or len(page.curves) > 3000)
+        pages.append({"words": words, "tables": tables, "scanned": covered > 0.8 and drawn < 3, "picture": picture})
         page.close()
     return {"pages": pages, "total": len(pdf.pages)}
 

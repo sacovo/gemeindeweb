@@ -4,6 +4,7 @@
 {% block band %}{% if service.summary %}<p class="lead">{{ service.summary }}</p>{% endif %}
 <div class="action">{% if "permits" in modules and service.permit_settings.all %}<a class="button" href="{% url 'permits' %}">{{ service.button_label|default:"Vorhaben vorbereiten" }}</a>
 {% elif "rooms" in modules and service.room_settings.all %}<a class="button" href="{% url 'rooms' %}">{{ service.button_label|default:"Freie Räume ansehen" }}</a>
+{% elif "reports" in modules and service.report_settings.all %}<a class="button" href="{% url 'reports' %}">{{ service.button_label|default:"Schaden melden" }}</a>
 {% elif service.online_form %}{% include "forms/_service_action.html" with form=service.online_form %}
 {% elif service.button %}<a class="button" href="{{ service.action_url|target }}">{{ service.button }}</a><p>{% if service.action == "pdf" %}Von{% else %}Weiter auf{% endif %} {{ service.action_url|host }}{% if service.action_cost %}<br>Kosten: {{ service.action_cost }}{% endif %}</p>
 {% elif service.by_phone %}{% firstof service.department.phone site.phone as phone %}<a class="button" href="{{ phone|tel }}">{{ phone }} anrufen</a>{% if service.department %}<p>{{ service.department }}</p>{% endif %}

@@ -22,10 +22,12 @@ class Source:
 
     def __init__(self, folder):
         self.folder = Path(folder)
+        self.reading = "site.json"  # for error messages
 
     def read(self, name, default=()):
         """The content of a file, new for every call, because loaders take it apart. Most files are optional."""
         path = self.folder / f"{name}.json"
+        self.reading = path.name
         return json.loads(path.read_text()) if path.exists() else default
 
 
@@ -50,6 +52,15 @@ def redirect(old, obj):
         LegacyRedirect.objects.update_or_create(old_path=old, defaults={"new_path": obj.get_absolute_url()})
 
 
+def pick(model, value, field="slug"):
+    """The object that a file refers to. Files are written by hand, so a wrong name gets a helpful answer."""
+    found = model.objects.filter(**{field: value}).first()
+    if not found:
+        known = ", ".join(model.objects.order_by(field).values_list(field, flat=True)) or "keine"
+        raise ValueError(f"{model._meta.verbose_name} «{value}» gibt es nicht. Vorhanden: {known}")
+    return found
+
+
 def switch_on(module):
     site = SiteConfig.load()
     if module not in site.modules:
@@ -62,6 +73,7 @@ def load_site(source):
     hours = data.pop("hours", [])
     data.pop("building_department", None)  # apps.directory sets it, once there are departments
     site, _ = SiteConfig.objects.update_or_create(pk=1, defaults=data)
+    site.clean()  # the colour has to be readable on white
     site.hours.all().delete()
     for weekday, opens, closes in hours:
         OpeningHours.objects.create(

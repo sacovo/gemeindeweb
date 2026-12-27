@@ -1,0 +1,19 @@
+# The checksum makes sure that a changed build file leads to a new image.
+proxy_image: "gemeindeweb-caddy:{{ caddy_version }}-{{ (lookup('template', 'Dockerfile.j2') | hash('sha1'))[:8] }}"
+
+# Addresses that work as a key: whoever knows one sees a dossier, a request or a draft. The part after them never gets
+# into a log. A new address of this kind in the app belongs into this list, tests/test_private_links.py asks for it. Used
+# by Caddyfile.j2 and mask.sed.j2.
+proxy_secret_paths:
+  - baugesuch/d
+  - baugesuch/vorbereitet
+  - baugesuch/vorpruefung/grundstueck
+  - formulare/[^/]+/gesendet
+  - grundstueck/auszug
+  - grundstueck/plan
+  - raeume/anfrage
+  - raeume/hauswart
+  - schaden-melden/stand
+  - vorschau
+# A net for addresses nobody thought of: any long run of letters and digits after / or =
+proxy_long_token: '([/=]|%2[Ff])[A-Za-z0-9_:.=-]{22,}'

@@ -79,6 +79,13 @@ class HoursInline(TabularInline):
     model = OpeningHours
     extra = 0
 
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        """The names of the columns are no labels for a screen reader, so every field says its own."""
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field:
+            field.widget.attrs["aria-label"] = field.label
+        return field
+
 
 class EmergencyMessageForm(BaseDialogForm):
     emergency_message = forms.CharField(

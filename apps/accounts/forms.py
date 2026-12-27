@@ -209,6 +209,8 @@ class SafeUserCreationForm(_RoleFormMixin, UserCreationForm):
     def __init__(self, *args, actor=None, **kwargs):
         super().__init__(*args, **kwargs)
         self._configure_roles(actor)
+        # Without it the login only says "wrong password", and accounts are for staff only anyway.
+        self.fields["is_staff"].initial = True
 
     class Meta(UserCreationForm.Meta):
         model = get_user_model()

@@ -443,3 +443,22 @@ section.pii-warning h2 {
 .desk-plan .plan-cancelled { border-left-color: #dc2626; text-decoration: line-through; }
 .desk-plan .plan-add { display: inline-block; min-width: 1.5rem; min-height: 1.5rem; padding-inline: 0.375rem; text-decoration: none; }
 @media print { .desk-plan-tools, .plan-add { display: none !important; } }
+
+/* Reports about damage */
+.desk .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.desk-quick { display: inline-flex; gap: 0.375rem; }
+.desk-quick button { min-height: 1.75rem; padding: 0.125rem 0.625rem; border: 1px solid var(--color-base-400); border-radius: 0.375rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.desk-quick button:hover { background-color: var(--color-base-100); }
+.dark .desk-quick button:hover { background-color: var(--color-base-800); }
+.report-desk { display: grid; gap: 1.5rem; align-items: start; }
+.report-desk > * { min-width: 0; }
+@media (min-width: 80rem) { .report-desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.report-desk-photos { display: flex; flex-wrap: wrap; gap: 1rem; }
+.report-desk-photos .desk-check { margin-top: 0.75rem; }
+.report-desk-photos img { max-width: 12rem; max-height: 12rem; border-radius: 0.375rem; }
+.report-desk .map-scroll { overflow-x: auto; }
+.report-desk .map-canvas { max-width: 720px; }
+.report-desk .map-view { max-width: 100%; height: auto; }
+.report-desk .map-credit { font-size: 0.875rem; }
+.report-desk .pin path { fill: #b3261e; stroke: #fff; stroke-width: 2; }
+.report-desk .pin circle { fill: #fff; }

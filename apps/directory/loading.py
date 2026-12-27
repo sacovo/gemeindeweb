@@ -1,11 +1,11 @@
-from apps.core.loading import redirect, to_slug
+from apps.core.loading import pick, redirect, to_slug
 from apps.core.models import SiteConfig
 
 from .models import Department
 
 
 def department(slug):
-    return Department.objects.get(slug=slug) if slug else None
+    return pick(Department, slug) if slug else None
 
 
 def load_departments(source):

@@ -1,0 +1,103 @@
+- name: Install the basics
+  ansible.builtin.apt:
+    name: [chrony, curl, jq, nftables, rsync, sudo, unattended-upgrades]
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: SSH
+  ansible.builtin.import_tasks: ssh.yml
+
+- name: Firewall
+  ansible.builtin.import_tasks: firewall.yml
+
+- name: Swiss time
+  ansible.builtin.file:
+    src: /usr/share/zoneinfo/Europe/Zurich
+    dest: /etc/localtime
+    state: link
+    force: true
+
+- name: The clock is kept right
+  ansible.builtin.service:
+    name: chrony
+    enabled: true
+    state: started
+
+- name: Look for updates and install them every day
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    mode: "0644"
+
+# Adds to the security updates of the distribution, which are on by default.
+- name: Include Docker in the updates, and restart when an update needs it
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/60gemeindeweb
+    content: |
+      Unattended-Upgrade::Origins-Pattern:: "origin=Docker,label=Docker CE";
+      Unattended-Upgrade::Automatic-Reboot "{{ 'true' if reboot_time else 'false' }}";
+      Unattended-Upgrade::Automatic-Reboot-Time "{{ reboot_time or '04:30' }}";
+    mode: "0644"
+
+- name: Create the swap file
+  ansible.builtin.shell: |
+    set -e
+    fallocate -l {{ swap_gb }}G /swapfile.new
+    chmod 600 /swapfile.new
+    mkswap /swapfile.new
+    mv /swapfile.new /swapfile
+  args:
+    creates: /swapfile
+  when: swap_gb > 0
+
+- name: Use the swap file, now and after a restart
+  ansible.posix.mount:
+    src: /swapfile
+    path: none
+    fstype: swap
+    opts: sw
+    state: present
+  register: base_swap
+  when: swap_gb > 0
+
+- name: Switch the swap file on # noqa: no-handler
+  ansible.builtin.command: swapon -a
+  changed_when: true
+  when: base_swap is changed
+
+- name: Swap only when memory is short, and let Redis save its data
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/60-gemeindeweb.conf
+    content: |
+      vm.swappiness = 10
+      vm.overcommit_memory = 1
+    mode: "0644"
+  notify: Load kernel settings
+
+# All logs, also those of the containers, go to the journal. It is the one place that deletes by age;
+# Docker's own log files are only limited by size and could keep IP addresses for months.
+- name: Create the folder for the journal's settings
+  ansible.builtin.file:
+    path: /etc/systemd/journald.conf.d
+    state: directory
+    mode: "0755"
+
+- name: Delete logs after some days
+  ansible.builtin.copy:
+    dest: /etc/systemd/journald.conf.d/gemeindeweb.conf
+    content: |
+      [Journal]
+      Storage=persistent
+      MaxRetentionSec={{ log_days }}day
+      MaxFileSec=1day
+      SystemMaxUse=1G
+    mode: "0644"
+  notify: Restart the journal
+
+- name: No second copy of the logs in text files
+  ansible.builtin.apt:
+    name: rsyslog
+    state: absent
+    purge: true

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Zurückziehen: {{ report }}{% endblock %}
+{% block crumbs %}{% include "reports/_crumbs.html" %}{% endblock %}
+{% block h1 %}Meldung zurückziehen?{% endblock %}
+{% block band %}<p class="lead">{{ report.title }}</p>{% endblock %}
+{% block content %}<p>Wir löschen die Meldung mit allen Angaben und Fotos sofort. Das lässt sich nicht rückgängig machen.</p>
+<form method="post"><p class="buttons"><button>Ja, zurückziehen</button><a class="button quiet" href="{{ report.private_path }}">Nein, zurück</a></p></form>{% endblock %}

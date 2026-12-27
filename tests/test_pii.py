@@ -19,7 +19,7 @@ from apps.pii.check import check_file, check_text, plain
 from apps.pii.models import Hint
 from apps.pii.tasks import scan_public_content
 from apps.politics.models import Business, BusinessDocument
-from tests.pii.corpus import load, measure
+from tests.pii.corpus import load, load_independent, measure
 
 PERSON = "Gesuch von Arbenita Krasniqi, 1994, Lindenweg 14, 5999 Musterwil"
 INSTALLED = settings.PII_MODEL_DIR
@@ -76,6 +76,46 @@ def test_the_rules_keep_what_was_measured():
     assert docs["none", "strong"] <= 5
 
 
+def test_the_rules_keep_what_independent_texts_showed():
+    result = measure(rules.find, list(load_independent()))
+    docs = result["docs"]
+    assert docs["private", "strong"] >= docs["private"] - 1
+    assert docs["official", "any"] == docs["official"] and docs["official", "strong"] <= 3
+    assert docs["none", "strong"] <= 5
+    assert result["found"]["name"] >= 0.88 * result["marked"]["name"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Kommission\n- Vreni Fankhauser (Präsidium)\n- Rolf Tschudi",
+        "Ressort | Vorsteherin\nBildung | Nicole Brändli\nTiefbau | Rui Carvalho",
+        "Luca Bernasconi          Corinne Jaquier\nGemeindepräsident        Gemeindeschreiberin",
+        "Anwesend: Rosa Kälin (Vorsitz), Nora Rochat, Beat Shala",
+        "Auskunft: Simone Rüegg, Bestattungsamt, Telefon 081 555 12 45",
+        "AUSKUNFT: BRUNNENMEISTER URS ZWAHLEN, TEL 033 555 17 09",
+    ],
+)
+def test_people_in_office_are_recognised_by_what_stands_around(text):
+    assert check_text(text).level == "officials"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Anwesend: Bauverwalter Reto Hofer, Einsprecher Besnik Krasniqi",
+        "Gemeindepräsident Kurt Abegglen begrüsst. Frage von Verena Abegglen zum Steuerfuss.",
+        "Name | Jahrgang | Funktion\nNino Hasler | 2012 | Läufer",
+        "- Gemeinderätin Sonja Hofer informiert über das Budget und den Steuerfuss der Gemeinde\n"
+        "- Peter Marti fragt nach den Kosten der neuen Strassenbeleuchtung im Quartier Rebhalde",
+        "wer hat ihn gesehen? bitte melden bei hans-ruedi käch, mattenweg 9, danke für die hilfe",
+        "Bewilligt wurde das Gesuch von R. von Rotz, Kirchgässli 3.",
+    ],
+)
+def test_private_people_are_not_taken_for_officials(text):
+    assert check_text(text).level == "warning"
+
+
 def test_numbers_need_a_valid_checksum():
     assert found("AHV 756.4821.0937.62") == {("ahv", "756.4821.0937.62")}
     assert not found("AHV 756.4821.0937.61")
@@ -91,7 +131,9 @@ def test_positions_point_into_the_original_text():
 @pytest.mark.parametrize(
     "text",
     ["Aa " * 60_000, "a-" * 90_000, "Anna " * 40_000, "1." * 90_000, "Gemeinderat " * 15_000, "A. " * 60_000]
-    + ["07" * 90_000, " " * 180_000, "Am Am 1 " * 20_000, "x@" * 90_000, "x." * 90_000, "\n-" * 90_000],
+    + ["07" * 90_000, " " * 180_000, "Am Am 1 " * 20_000, "x@" * 90_000, "x." * 90_000, "\n-" * 90_000]
+    + ["- Anna Keller\n" * 15_000, "Anna Keller\tJg\n" * 12_000, "Anna Keller  Beat Moser\nPräsident  Rat\n" * 5_000]
+    + ["Frau von der " * 14_000, "anna keller " * 15_000, "Keller, A. " * 16_000, "Anwesend: Anna Keller, " * 8_000],
 )
 def test_no_text_keeps_the_rules_busy(text):
     start = time.monotonic()

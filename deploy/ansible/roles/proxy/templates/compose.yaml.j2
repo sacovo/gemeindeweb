@@ -1,0 +1,58 @@
+# Written by Ansible. Changes made here are lost.
+name: proxy
+
+services:
+  proxy:
+    container_name: proxy
+    image: {{ proxy_image }}
+    pull_policy: never
+    build: build
+    # Directly on the network of the server: the firewall applies, and Caddy sees the real address of every visitor.
+    # Behind a published port, all visitors with IPv6 can look like one, and one ban would hit them all.
+    network_mode: host
+    labels: { settings: "{{ (lookup('template', 'Caddyfile.j2') ~ lookup('template', 'mask.sed.j2')) | hash('sha1') }}" }
+    # Everything printed goes through mask.sed. If that ends, Caddy is stopped too and both start again.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        rm -f /tmp/log && mkfifo -m 600 /tmp/log
+        { sed -u -E -f /etc/caddy/mask.sed </tmp/log; kill $$$$; } &
+        exec caddy run --config /etc/caddy/Caddyfile >/tmp/log 2>&1
+    env_file: [crowdsec.env]
+    volumes:
+      - ./caddy:/etc/caddy:ro
+      - ./logs:/logs
+      - caddy:/data
+    restart: unless-stopped
+    init: true
+    mem_limit: 1g
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+
+  # Reads Caddy's log and decides who is banned. If it does not run, the website works on without new bans.
+  crowdsec:
+    container_name: crowdsec
+    image: {{ crowdsec_image }}
+    labels: { settings: "{{ [crowdsec_allow, log_days] | to_json | hash('sha1') }}" }
+    env_file: [crowdsec.env]
+    environment:
+      COLLECTIONS: crowdsecurity/caddy
+      # false: sends addresses of attackers to CrowdSec and gets the shared blocklist
+      DISABLE_ONLINE_API: "{{ 'false' if crowdsec_community else 'true' }}"
+    ports: ["127.0.0.1:8081:8080"]
+    volumes:
+      - ./logs:/logs:ro
+      - ./crowdsec/acquis.yaml:/etc/crowdsec/acquis.d/caddy.yaml:ro
+      - ./crowdsec/allow.yaml:/etc/crowdsec/parsers/s02-enrich/gemeindeweb-allow.yaml:ro
+      - ./crowdsec/config.yaml.local:/etc/crowdsec/config.yaml.local:ro
+      - crowdsec-config:/etc/crowdsec
+      - crowdsec-data:/var/lib/crowdsec/data
+    restart: unless-stopped
+    mem_limit: 512m
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  caddy:
+  crowdsec-config:
+  crowdsec-data:

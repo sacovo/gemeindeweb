@@ -1,0 +1,29 @@
+#!/usr/sbin/nft -f
+# Only this table is replaced. Docker keeps its rules in other tables.
+destroy table inet gemeindeweb
+
+table inet gemeindeweb {
+  # What is meant for the server itself. Caddy runs directly on it, without a published Docker port.
+  chain input {
+    type filter hook input priority filter; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    iif "lo" accept
+    meta l4proto { icmp, ipv6-icmp } accept
+    ip6 saddr fe80::/10 udp dport 546 accept comment "address from the provider (DHCPv6)"
+    tcp dport { 80, 443 } accept
+    udp dport 443 accept
+{% for network in ssh_networks or ['any'] %}
+    {{ '' if network == 'any' else ('ip6' if ':' in network else 'ip') ~ ' saddr ' ~ network ~ ' ' }}tcp dport 22 accept
+{% endfor %}
+  }
+
+  # What goes on to a container. A port published with Docker ("5432:5432") does not pass the chain above:
+  # this is why such ports are often open to the world although a firewall is running. Here nobody outside may start
+  # a connection to a container, whatever its compose file says. Containers themselves may go out.
+  chain forward {
+    type filter hook forward priority filter - 5; policy drop;
+    ct state established,related accept
+    iifname { "docker0", "br-*" } accept
+  }
+}

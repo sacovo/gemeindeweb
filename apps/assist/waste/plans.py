@@ -10,7 +10,7 @@ from django.utils import timezone
 from apps.assist.models import CalendarImport
 from apps.waste.models import CollectionDate, Schedule, ScheduleException, WasteType, Zone
 
-from .checks import DOUBT, INFO, Finding, Old, check_group, day_text, is_doubtful
+from .checks import DOUBT, INFO, Finding, Old, check_group, day_text, is_doubtful, same_rhythm
 from .groups import Group, iso, whole_year
 from .proposal import Names
 from .source import Source
@@ -346,6 +346,24 @@ def missing_types(groups, year):
     return result
 
 
-def preselected(group, found):
-    """Only what no check has a question about, and never from a scan or for a missing waste type."""
-    return not group.applied and not is_doubtful(found)
+def preselected(group, found, year=None, *, by_model=False):
+    """Only what no check has a question about, and never from a scan or for a missing waste type.
+
+    Without a model an earlier year has to confirm it as well: the rules do not notice what they have misread.
+    What somebody has just typed in is their own word.
+    """
+    if group.applied or is_doubtful(found):
+        return False
+    typed = group.by_hand and not group.lines
+    return typed or by_model or bool(confirmed_by(group, year))
+
+
+def confirmed_by(group, year):
+    """The last year on the website with this waste type and zone, if it has the same rhythm. Otherwise None."""
+    if not group.type_id or not year:
+        return None
+    for before in range(year - 1, year - 4, -1):
+        days = _days(group.type_id, group.zone_id, before)
+        if days:
+            return before if same_rhythm(days, group.days()) else None
+    return None

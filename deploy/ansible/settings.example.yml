@@ -1,0 +1,58 @@
+# All settings of one commune. Copy to settings.yml. Secrets are in secrets.yml.
+
+# --- Website ---
+domain: www.gemeinde.example
+redirect_domains: [gemeinde.example]    # These lead to the domain above. Their DNS must point here too
+acme_email: informatik@gemeinde.example # Let's Encrypt writes here when something is wrong with a certificate
+app_version: v0.4.0                     # Tag of a release. Change it to update or to go back
+app_repository: https://github.com/sacovo/gemeindeweb.git
+permits_max_gb: 20                      # Space for all building dossiers together
+
+# --- Mail for new entries ---
+email_host: ""
+email_port: 587
+email_user: ""
+email_from: ""
+
+# More settings of the app from its README, for example { PII_SECONDS: "3" }
+app_env: {}
+
+# --- Access to the server ---
+deploy_user: deploy
+deploy_ssh_keys:                        # Public keys. Best two, from two people
+  - ssh-ed25519 AAAA... name@computer
+ssh_networks: []                        # Empty: SSH from everywhere, only with a key. Otherwise for example [198.51.100.0/24]
+admin_networks: []                      # Empty: /admin/ from everywhere, with second factor. Otherwise only from these
+
+# --- Protection ---
+waf_mode: detect                        # detect: only write down. block: refuse. See README before changing
+waf_exceptions: []                      # Lines against false alarms, numbers from 2000 on, see README
+crowdsec_allow: []                      # Never banned for their behaviour, for example the town hall's own address
+crowdsec_community: false               # true: get the shared blocklist, and send addresses of attackers to CrowdSec
+log_days: 7                             # Logs contain IP addresses and are deleted after this many days
+
+# --- Backup ---
+# Empty: no backup. Otherwise an address restic knows, on another machine than this server:
+#   s3:https://s3.storage.example/bucket   or   rest:https://backup.example/
+restic_repository: ""
+backup_time: "02:30"
+backup_keep_daily: 7                    # Deleted personal data stays this long in backups
+backup_keep_weekly: 4
+
+# --- Operation ---
+# Called every 10 minutes while all is well, with /fail added when something is wrong. Works with Healthchecks
+monitor_url: ""
+reboot_time: "04:30"                    # Restarts at this time when a security update needs it. Empty: never by itself
+swap_gb: 2
+
+# --- Only for a trial without a public address ---
+tls_internal: false                     # true: certificate made by Caddy itself, browsers warn
+
+# --- Versions, checked on 26 December 2026 ---
+postgres_image: postgres:17.12-alpine   # Never change 17 to another main version here, see README
+redis_image: redis:8.12.2-alpine
+crowdsec_image: crowdsecurity/crowdsec:v1.8.3
+caddy_version: 2.11.9
+caddy_coraza_version: v2.7.1            # The WAF in Caddy
+caddy_crs_version: v4.32.0              # Its rules: OWASP Core Rule Set
+caddy_crowdsec_version: v0.15.2         # Asks CrowdSec for banned addresses

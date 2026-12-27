@@ -1,0 +1,24 @@
+#!/bin/bash
+# Looks at the server and tells the monitoring service. Says nothing about people or content.
+set -uo pipefail
+problems=()
+
+# Through Caddy and the app down to the database.
+curl -fsS{{ 'k' if tls_internal else '' }} -m 20 -o /dev/null --resolve {{ domain }}:443:127.0.0.1 https://{{ domain }}/ {{ '-u check:"$(sed -n s/^SITE_PASSWORD=//p /srv/gemeindeweb/app/app.env)"' if 'SITE_PASSWORD' in app_secret_env else '' }} ||
+  problems+=("website does not answer")
+for name in app-web-1 app-worker-1 app-beat-1 app-db-1 app-redis-1 proxy crowdsec; do
+  [ "$(docker inspect -f '{% raw %}{{.State.Running}}{{if .State.Health}} {{.State.Health.Status}}{{end}}{% endraw %}' "$name" 2>/dev/null | sed 's/ healthy//')" = true ] ||
+    problems+=("$name does not run")
+done
+{% if restic_repository %}
+[ -n "$(find /var/lib/gemeindeweb-backup-ok -mmin -1560 2>/dev/null)" ] || problems+=("no backup in the last 26 hours")
+! systemctl is-failed --quiet gemeindeweb-backup.service || problems+=("the last backup failed")
+{% endif %}
+[ "$(df --output=pcent /srv | tail -1 | tr -dc 0-9)" -lt 85 ] || problems+=("disk almost full")
+
+{% if monitor_url %}
+if [ -z "${problems[*]:-}" ]; then end=""; else end="/fail"; fi
+curl -fsS -m 10 --retry 3 -o /dev/null --data-raw "${problems[*]:-}" "{{ monitor_url }}$end" || echo "Monitoring service not reachable"
+{% endif %}
+[ -z "${problems[*]:-}" ] || { printf 'Problem: %s\n' "${problems[@]}"; exit 1; }
+echo "All well"

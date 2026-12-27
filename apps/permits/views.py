@@ -1,4 +1,5 @@
 import logging
+import time
 from functools import wraps
 
 from django.core.exceptions import ObjectDoesNotExist
@@ -19,13 +20,17 @@ from apps.forms.answers import many_lines, one_line
 from apps.precheck import dossier as precheck
 from apps.precheck import engine
 
-from . import completeness, hooks, prepare, services, steps, storage
+from . import completeness, hooks, inspection, prepare, services, steps, storage
 from .models import PermitSettings, ProjectKind
 
 logger = logging.getLogger(__name__)
 WHAT = {"voranfrage": 1, "gesuch": 2}
 HONEYPOT = "webseite"
 STARTS_PER_HOUR, FILES_PER_HOUR = 15, 300
+# A whole room may try the demo at once. It keeps what people type for an hour, so it needs a limit as well.
+DEMO_STARTS_PER_HOUR = 60
+# Every new link is a mail to an address that nobody has confirmed.
+LINKS_PER_HOUR = 5
 LOST = "Dieser Link ist nicht mehr gültig."
 
 
@@ -124,7 +129,7 @@ def _new_dossier(request, page, level, template, context, fields=None, kind=None
         if not problems and "email_error" not in context:
             if not services.available():
                 return None, unavailable(request)
-            if not services.is_demo() and spam.limited(request, "permit-start", STARTS_PER_HOUR):
+            if spam.limited(request, "permit-start", DEMO_STARTS_PER_HOUR if services.is_demo() else STARTS_PER_HOUR):
                 problems.append("Von Ihrem Internetanschluss kamen sehr viele Anfragen. Bitte warten Sie eine Stunde.")
                 status = 429
             else:
@@ -187,13 +192,17 @@ def page(request, dossier, template, status=200, **extra):
 @private
 @require_GET
 def overview(request, token):
-    dossier = opened(token)
+    return _overview(request, opened(token))
+
+
+def _overview(request, dossier, status=200, problem=""):
     files = services.files(dossier)
     if dossier.is_draft:
         found = completeness.check(dossier, files)
-        return page(request, dossier, "permits/overview.html", link=request.build_absolute_uri(), found=found)
+        link = request.build_absolute_uri(dossier.private_path())
+        return page(request, dossier, "permits/overview.html", status, link=link, found=found, problem=problem)
     waiting = dossier.requests.filter(answered_at=None).last() if not services.is_demo() else None
-    return page(request, dossier, "permits/sent.html", **sent_context(dossier, files, waiting))
+    return page(request, dossier, "permits/sent.html", status, **sent_context(dossier, files, waiting, problem=problem))
 
 
 def sent_context(dossier, files, waiting=None, **extra):
@@ -209,6 +218,9 @@ def sent_context(dossier, files, waiting=None, **extra):
 @private
 @require_POST
 def renew(request, token):
+    if spam.limited(request, "permit-link", LINKS_PER_HOUR):
+        text = "Sie haben gerade mehrere neue Links gemacht. Dieser hier gilt weiter. Bitte warten Sie eine Stunde."
+        return _overview(request, opened(token), 429, problem=text)
     with services.editing(token) as dossier:
         old = dossier.token
         dossier.renew_link()
@@ -484,16 +496,17 @@ def upload(request, token):
     slot = request.POST.get("unterlage", "")
     dossier = opened(token)
     problems = [] if chosen else ["Bitte wählen Sie zuerst eine Datei."]
-    if not services.is_demo() and spam.limited(request, "permit-file", FILES_PER_HOUR):
-        problems.append("Das waren sehr viele Dateien. Bitte warten Sie eine Stunde.")
-        chosen = []
+    until = time.monotonic() + inspection.SECONDS
     for item in chosen:
+        if spam.limited(request, "permit-file", FILES_PER_HOUR):
+            problems.append("Das waren sehr viele Dateien. Bitte warten Sie eine Stunde.")
+            break
         try:
             if services.is_demo():
                 with services.editing(token) as fresh:
-                    services.add_whole(fresh, item, slot)
+                    services.add_whole(fresh, item, slot, until)
             else:
-                services.add_whole(dossier, item, slot)
+                services.add_whole(dossier, item, slot, until)
                 with services.editing(token) as fresh:
                     fresh.touch()
         except services.Refused as error:

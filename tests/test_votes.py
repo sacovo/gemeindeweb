@@ -1,4 +1,6 @@
+import threading
 from datetime import date, datetime, timedelta
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -10,8 +12,8 @@ from django.utils import timezone
 
 from apps.core.models import SiteConfig
 from apps.search.engine import index_object, search
-from apps.votes import snapshot
-from apps.votes.importer import ImportPayloadError, import_vote_payload, sync_votes
+from apps.votes import importer, snapshot
+from apps.votes.importer import ImportPayloadError, http_fetch, import_vote_payload, sync_votes
 from apps.votes.models import BFS_ATTRIBUTION, Proposal, VoteDay, VoteResult, VoteSource
 from apps.votes.tasks import poll_vote_sunday, sync_votes_daily
 from apps.votes.validation import shorten_title, validate_result_numbers
@@ -828,7 +830,7 @@ def test_every_output_says_whose_results_these_are(client, demo):
     # Every entry of the archive, also when only that part is loaded
     part = client.get("/politik/abstimmungen/", headers={"HX-Request": "true", "HX-Target": "abstimmungen-archiv"})
     html = part.content.decode()
-    assert "<html" not in html
+    assert "<html" not in html and f"data-say>{Proposal.objects.count()} Vorlagen gefunden<" in html
     assert html.count("Echtes Resultat: Guttannen") == Proposal.objects.filter(source="bfs").count()
     assert html.count(INVENTED) == 2
 
@@ -883,10 +885,11 @@ def test_official_results_stay_visible_after_a_communal_vote(client, demo):
 
 
 def test_demo_still_makes_sense_a_year_later(client, monkeypatch):
+    # A Sunday: the invented vote must not be the one of today, whose votes nobody has counted yet.
     monkeypatch.setattr("django.utils.timezone.localdate", lambda *args: date(2027, 12, 26))
     call_command("load_commune", "demo/musterwil", reset=True, verbosity=0)
     html = client.get("/politik/abstimmungen/").content.decode()
-    assert "Neuster Abstimmungstag: 26. Dezember 2027" in html
+    assert "Neuster Abstimmungstag: 19. Dezember 2027" in html
     assert "Letzte eidgenössische oder kantonale Abstimmung: " in html
     assert "Zwischenresultat" not in html
 
@@ -934,3 +937,41 @@ def test_snapshot_command_keeps_only_the_example_commune(monkeypatch):
     monkeypatch.setitem(fetcher.__globals__, "_national_payload", lambda: interim)
     with pytest.raises(ImportPayloadError):
         snapshot.build(782, "Guttannen", date(2026, 1, 1), fetcher=fetcher, delay=0, log=lambda text: None)
+
+
+@pytest.mark.parametrize(
+    "address", ["http://127.0.0.1:{port}/", "https://127.0.0.1:{port}/", "https://localhost:{port}/", "file://{file}"]
+)
+def test_catalogue_cannot_point_inside(address, tmp_path):
+    """The addresses of the files come from outside. They must not lead to our own network or disk."""
+    asked = []
+
+    class Inside(BaseHTTPRequestHandler):
+        def do_GET(self):
+            asked.append(self.path)
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"{}")
+
+        def log_message(self, *args):
+            pass
+
+    (tmp_path / "secret.json").write_text("{}")
+    with HTTPServer(("127.0.0.1", 0), Inside) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        with pytest.raises(ImportPayloadError):
+            http_fetch(address.format(port=server.server_port, file=tmp_path / "secret.json"), timeout=3)
+        server.shutdown()
+    assert not asked
+
+
+def test_an_answer_that_drips_is_given_up(monkeypatch):
+    clock = iter(range(0, 10_000, 50))
+    monkeypatch.setattr(importer.time, "monotonic", lambda: next(clock))
+
+    class Drip:
+        def read1(self, size):
+            return b" "
+
+    with pytest.raises(ImportPayloadError, match="zu lange"):
+        importer._read(Drip(), "https://example.org/")

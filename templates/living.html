@@ -8,5 +8,7 @@
 <ul class="plain"><li><a href="{% url 'waste' %}#tage">Alle Sammeltage und Zonen</a></li><li><a href="{% url 'waste' %}#was">Was gehört wohin?</a></li></ul></section>
 {% if "school" in modules %}<section aria-labelledby="s"><h2 id="s">Schulferien</h2>
 <ul class="plain"><li><a href="{% url 'school' %}">Nächste Ferien, Feiertage und schulfreie Tage</a></li></ul></section>{% endif %}
+{% if "reports" in modules %}<section aria-labelledby="m"><h2 id="m">Schaden melden</h2>
+<ul class="plain"><li><a href="{% url 'reports' %}">Lampe defekt, Schlagloch, Abfall? Auf der Karte melden</a></li></ul></section>{% endif %}
 {% view3d_commune as commune_3d %}{% if commune_3d %}<section aria-labelledby="d"><h2 id="d">Die Gemeinde in 3D</h2>
 <p><a href="{% url 'view3d' %}">{{ commune_3d }} von allen Seiten, mit Karten seit 1864</a></p></section>{% endif %}</div>{% section_pages "leben" %}{% endblock %}

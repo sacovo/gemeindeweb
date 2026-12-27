@@ -1,0 +1,10 @@
+# Everything Caddy and the WAF print goes through this before anybody stores it. The WAF writes the full address and
+# the text that made it suspicious, which may be a secret link or somebody's entry in a form.
+s#(/({{ proxy_secret_paths | join('|') | replace('[^/]', '[^/" ]') }})/)[^]/? "\\]+#\1***#g
+s#{{ proxy_long_token }}#\1***#g
+s#([?&]q=)[^]&" \\]*#\1***#g
+s#"(Referer|Hx-Current-Url|Location)":\["[^]]*\]#"\1":["***"]#g
+# Of a finding only the place stays: ARGS:text is the form field "text".
+s#Matched Operator ([^ ]+) matched .* at ([A-Z_]+(:[A-Za-z0-9_.-]*)?)\. \[file#\1 at \2 [file#
+s#\[data \\".*found within ([A-Z_]+(:[A-Za-z0-9_.-]*)?).*\\"\] \[severity#[found \\"\1\\"] [severity#
+s#\[data \\".*\\"\] \[severity#[severity#

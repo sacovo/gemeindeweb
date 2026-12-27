@@ -6,7 +6,7 @@ import re
 from django.core.files import File
 from django.utils.formats import date_format
 
-from apps.core.loading import to_date
+from apps.core.loading import pick, to_date
 from apps.directory.models import Department
 from apps.politics.models import Business, BusinessDocument
 from apps.services.models import Topic
@@ -48,11 +48,11 @@ def load_pages(source):
         if key in ("image", "file") and value:
             return files[value].pk
         if key == "department" and value:
-            return Department.objects.get(slug=value).pk
+            return pick(Department, value).pk
         if key == "topic" and value:
-            return Topic.objects.get(slug=value).pk
+            return pick(Topic, value).pk
         if key == "url" and str(value).startswith("business:"):
-            return Business.objects.get(number=value.removeprefix("business:")).get_absolute_url()
+            return pick(Business, value.removeprefix("business:"), "number").get_absolute_url()
         date = DATE.match(value) if isinstance(value, str) else None
         if date:
             day = date[1]

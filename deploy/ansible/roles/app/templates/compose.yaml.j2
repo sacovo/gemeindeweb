@@ -1,0 +1,63 @@
+# Written by Ansible. Changes made here are lost.
+name: app
+
+x-app: &app
+  image: gemeindeweb:{{ app_version }}
+  pull_policy: never
+  build:
+    context: {{ app_repository }}#{{ app_version }}
+    args: { UV_SYNC_ARGS: --no-dev }
+  # raw: a $ in a password stays a $
+  env_file: [{ path: app.env, format: raw }]
+  volumes:
+    - /srv/gemeindeweb/data/media:/media
+    - /srv/gemeindeweb/data/private:/private
+    - /srv/gemeindeweb/data/view3d:/view3d
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+  restart: unless-stopped
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  web:
+    <<: *app
+    # A large PDF or a slow check may take longer than the 30 seconds gunicorn allows by default.
+    command: gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 3 --timeout 120
+    # Only for Caddy on this server.
+    ports: ["127.0.0.1:8000:8000"]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), 3)"]
+      interval: 10s
+      start_period: 30s
+  worker:
+    <<: *app
+    command: celery -A config worker -l info --concurrency 2
+    mem_limit: 1g
+  beat:
+    <<: *app
+    command: celery -A config beat -l info --schedule /tmp/celerybeat
+    mem_limit: 256m
+  db:
+    image: {{ postgres_image }}
+    env_file: [{ path: db.env, format: raw }]
+    volumes: ["db:/var/lib/postgresql/data"]
+    restart: unless-stopped
+    mem_limit: 1g
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gemeinde"]
+      interval: 5s
+      retries: 30
+  redis:
+    image: {{ redis_image }}
+    volumes: ["redis:/data"]
+    restart: unless-stopped
+    mem_limit: 256m
+
+volumes:
+  db:
+  redis:

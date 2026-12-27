@@ -4,9 +4,8 @@ from celery import shared_task
 from django.utils import timezone
 
 from apps.core.models import SiteConfig
-from apps.core.modules import is_enabled
 
-from . import hazards, register
+from . import hazards, maps, register
 from .models import GeoState, ParcelExtract
 from .parcels import KEEP
 
@@ -16,7 +15,8 @@ def nightly():
     """Not all communes at the same minute."""
     if not GeoState.load().is_invented:
         ParcelExtract.objects.filter(fetched_at__lt=timezone.now() - KEEP).delete()
-    if is_enabled("parcel"):
+    maps.forget_old()
+    if maps.is_used():
         update.apply_async(countdown=random.randint(0, 45 * 60))
 
 

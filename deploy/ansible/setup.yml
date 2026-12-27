@@ -1,0 +1,28 @@
+# Sets up the server and keeps it up to date. Safe to run again at any time.
+- name: Gemeindeweb on one server
+  hosts: website
+  become: true
+  vars_files: [settings.yml, secrets.yml]
+  pre_tasks:
+    - name: Settings are complete
+      ansible.builtin.assert:
+        that:
+          - domain is not search('example$')
+          - waf_mode in ['detect', 'block']
+          - forms_key | length >= 44
+          - secret_key | length > 40
+          - restic_password | length > 40
+          - postgres_password is match('^[A-Za-z0-9_-]{20,}$')
+          - deploy_ssh_keys | select('search', 'AAAA\\.\\.\\.') | length == 0
+        fail_msg: Check settings.yml and secrets.yml.
+        quiet: true
+    - name: Debian 13 or Ubuntu 26.04
+      ansible.builtin.assert:
+        that: ansible_facts.distribution ~ ansible_facts.distribution_major_version in ['Debian13', 'Ubuntu26']
+        quiet: true
+  roles:
+    - { role: base, tags: base }
+    - { role: docker, tags: docker }
+    - { role: backup, tags: backup }
+    - { role: app, tags: app }
+    - { role: proxy, tags: proxy }

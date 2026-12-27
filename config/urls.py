@@ -21,6 +21,7 @@ urlpatterns = [
     path("baugesuch/vorpruefung/", include("apps.precheck.urls")),
     path("baugesuch/", include("apps.permits.urls")),
     path("raeume/", include("apps.rooms.urls")),
+    path("schaden-melden/", include("apps.reports.urls")),
     path("schulferien/", include("apps.school.urls")),
     path("", include("apps.news.urls")),
     path("", include("apps.mcp.urls")),

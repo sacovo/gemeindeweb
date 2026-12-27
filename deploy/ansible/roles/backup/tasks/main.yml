@@ -1,0 +1,84 @@
+- name: Install the check of the server
+  ansible.builtin.template:
+    src: gemeindeweb-check.j2
+    dest: /usr/local/sbin/gemeindeweb-check
+    mode: "0700"
+
+- name: Install restic
+  ansible.builtin.apt:
+    name: restic
+
+- name: Create the folder for the backup's settings
+  ansible.builtin.file:
+    path: /etc/gemeindeweb
+    state: directory
+    mode: "0700"
+
+- name: Write the login of the backup storage
+  ansible.builtin.template:
+    src: backup.env.j2
+    dest: /etc/gemeindeweb/backup.env
+    mode: "0600"
+  no_log: true
+
+- name: Install the command that makes a backup
+  ansible.builtin.template:
+    src: gemeindeweb-backup.j2
+    dest: /usr/local/sbin/gemeindeweb-backup
+    mode: "0700"
+
+- name: Install the services
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/gemeindeweb-{{ item }}.service
+    content: |
+      [Unit]
+      Description=Gemeindeweb {{ item }}
+      After=docker.service network-online.target
+      Wants=network-online.target
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/gemeindeweb-{{ item }}
+    mode: "0644"
+  loop: [backup, check]
+
+- name: Install the timers
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/gemeindeweb-{{ item.name }}.timer
+    content: |
+      [Unit]
+      Description=Gemeindeweb {{ item.name }}
+      [Timer]
+      OnCalendar={{ item.when }}
+      Persistent=true
+      [Install]
+      WantedBy=timers.target
+    mode: "0644"
+  loop:
+    - { name: backup, when: "*-*-* {{ backup_time }}:00" }
+    - { name: check, when: "*:0/10" }
+
+- name: Start the check
+  ansible.builtin.systemd:
+    name: gemeindeweb-check.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+
+- name: Start the nightly backup, if there is a storage
+  ansible.builtin.systemd:
+    name: gemeindeweb-backup.timer
+    enabled: "{{ restic_repository | length > 0 }}"
+    state: "{{ 'started' if restic_repository else 'stopped' }}"
+
+# Exit code 10: the storage answers, but holds no backup yet. Any other error stops here.
+- name: Look for the backup
+  ansible.builtin.shell: set -a; . /etc/gemeindeweb/backup.env; restic cat config
+  register: backup_repository
+  changed_when: false
+  failed_when: backup_repository.rc not in [0, 10]
+  when: restic_repository | length > 0
+
+- name: Prepare the storage
+  ansible.builtin.shell: set -a; . /etc/gemeindeweb/backup.env; restic init
+  changed_when: true
+  when: restic_repository | length > 0 and backup_repository.rc == 10

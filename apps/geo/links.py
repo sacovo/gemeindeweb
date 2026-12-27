@@ -4,7 +4,7 @@ from django.urls import reverse
 
 from apps.core.modules import is_enabled
 
-from . import tokens
+from . import maps, tokens
 from .search import _split, normalise, search
 
 
@@ -25,4 +25,4 @@ def parcel_page(street, parcel):
 
 
 def address_search():
-    return reverse("address_suggestions") if is_enabled("parcel") else ""
+    return reverse("address_suggestions") if maps.is_used() else ""

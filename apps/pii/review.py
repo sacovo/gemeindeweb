@@ -145,6 +145,8 @@ class Review:
                 asks.append((file.label, check))
                 self._confirm.append(key)
 
+        # The model is installed but did not answer: then "nothing found" is worth less, and people should know.
+        self.model_failed = reader.failed
         self.token = salted_hmac("apps.pii.confirm", "\0".join(self.keys), algorithm="sha256").hexdigest()
         confirmed = any(hmac.compare_digest(self.token.encode(), str(given).encode()) for given in seen)
         self.question = _question(self.token, asks) if asks and not confirmed else None

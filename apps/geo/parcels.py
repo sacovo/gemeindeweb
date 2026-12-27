@@ -32,12 +32,15 @@ class NoExtract(client.SourceError):
 
 
 @contextmanager
-def one_at_a_time():
-    """At most one request to the canton. Also keeps a slow canton from blocking the whole website."""
-    until = time.monotonic() + WAIT
+def one_at_a_time(lock=LOCK, wait=WAIT):
+    """At most one request to the canton. Also keeps a slow canton from blocking the whole website.
+
+    Another service takes a lock of its own.
+    """
+    until = time.monotonic() + wait
     with connection.cursor() as cursor:
         while True:
-            cursor.execute("SELECT pg_try_advisory_lock(%s)", [LOCK])
+            cursor.execute("SELECT pg_try_advisory_lock(%s)", [lock])
             if cursor.fetchone()[0]:
                 break
             if time.monotonic() > until:
@@ -47,7 +50,7 @@ def one_at_a_time():
         yield
     finally:
         with connection.cursor() as cursor:
-            cursor.execute("SELECT pg_advisory_unlock(%s)", [LOCK])
+            cursor.execute("SELECT pg_advisory_unlock(%s)", [lock])
 
 
 def _pause(state, error):

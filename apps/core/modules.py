@@ -17,12 +17,13 @@ MODULES = {
     "view3d": ("3D-Ansicht", "Zeigt die Gemeinde mit Gelände und Gebäuden, dazu historische Karten."),
     "rooms": ("Räume und Hallen", "Zeigt, wann Räume frei sind, nimmt Anfragen an und verwaltet Reservationen."),
     "school": ("Schulferien", "Ferien, Feiertage und schulfreie Tage für Eltern, auch als Kalender zum Abonnieren."),
+    "reports": ("Schaden melden", "Nimmt Meldungen zu Strassen, Lampen oder Spielplätzen an und zeigt ihren Stand."),
     "assistants": (
         "Zugang für KI-Assistenten",
         "Öffentlicher Lesezugang für KI-Assistenten über das MCP-Protokoll (/mcp).",
     ),
 }
-BFS_MODULES = {"votes", "parcel", "view3d"}
+BFS_MODULES = {"votes", "parcel", "view3d", "reports"}
 
 
 def is_enabled(key):

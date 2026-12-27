@@ -1,4 +1,4 @@
-from apps.core.loading import redirect, to_date, to_slug
+from apps.core.loading import pick, redirect, to_date, to_slug
 
 from .models import CollectionDate, Schedule, WasteType, Zone
 
@@ -15,8 +15,8 @@ def load_waste(source):
     Schedule.objects.all().delete()
     for row in data.get("schedules", []):
         schedule = Schedule.objects.create(
-            waste_type=WasteType.objects.get(slug=row["type"]),
-            zone=Zone.objects.filter(slug=row.get("zone")).first(),
+            waste_type=pick(WasteType, row["type"]),
+            zone=pick(Zone, row["zone"]) if row.get("zone") else None,
             weekday=row["weekday"],
             starts_on=to_date(row["from"]),
             ends_on=to_date(row["to"]),
@@ -29,7 +29,7 @@ def load_waste(source):
         for day in row["on"]:
             CollectionDate.objects.create(
                 date=to_date(day),
-                waste_type=WasteType.objects.get(slug=row["type"]),
-                zone=Zone.objects.filter(slug=row.get("zone")).first(),
+                waste_type=pick(WasteType, row["type"]),
+                zone=pick(Zone, row["zone"]) if row.get("zone") else None,
                 note=row.get("note", ""),
             )

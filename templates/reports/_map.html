@@ -1,0 +1,5 @@
+{# Shows a view of apps/geo/maps.py. Needs: view, label. Either pins [(report, x, y)] or pin (x, y). #}
+<div class="map"><div class="map-scroll" tabindex="0" role="region" aria-label="{{ label }}" data-map-scroll><div class="map-canvas"><svg class="map-view" width="720" height="480" viewBox="0 0 720 480"{% if not pins %} aria-hidden="true"{% endif %}><image href="{{ view.url }}" width="720" height="480"/>
+{% for report, x, y in pins %}<a href="{{ report.public_path }}" aria-label="{{ report.number }}: {{ report.title }}, {{ report.get_status_display }}" class="pin{% if not report.is_open %} pin--closed{% endif %}"><g transform="translate({{ x }} {{ y }})">{% include "reports/_pin.html" %}<text y="-21" text-anchor="middle">{{ report.number }}</text></g></a>{% endfor %}
+{% if pin %}<g class="pin" transform="translate({{ pin.0 }} {{ pin.1 }})">{% include "reports/_pin.html" %}<circle cy="-27" r="5"/></g>{% endif %}</svg></div></div>
+<p class="map-credit">{% if view.is_aerial %}Luftbild{% else %}Karte{% endif %}: © swisstopo</p></div>

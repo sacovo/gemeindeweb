@@ -1,6 +1,5 @@
-from apps.core.loading import redirect, to_slug
+from apps.core.loading import pick, redirect, to_slug
 from apps.directory.loading import department
-from apps.directory.models import Department
 
 from .models import Service, Topic
 
@@ -28,9 +27,9 @@ def _services(rows):
     for row in rows:
         old, topics, dep = row.pop("old", ""), row.pop("topics", []), row.pop("department", None)
         routes = row.pop("routes", [])
-        row["department"] = Department.objects.filter(slug=dep).first() if dep else None
+        row["department"] = department(dep)
         obj, _ = Service.objects.update_or_create(slug=row.pop("slug", to_slug(row["title"])), defaults=row)
-        obj.topics.set(Topic.objects.filter(slug__in=topics))
+        obj.topics.set([pick(Topic, slug) for slug in topics])
         obj.routes.all().delete()
         for i, route in enumerate(routes):
             obj.routes.create(position=i, **route)
@@ -46,10 +45,10 @@ def _topic_details(rows):
             service, place = step.pop("service", None), step.pop("department", None)
             topic.steps.create(
                 position=i,
-                service=Service.objects.get(slug=service) if service else None,
+                service=pick(Service, service) if service else None,
                 department=department(place),
                 **step,
             )
         for i, group in enumerate(row.get("groups", [])):
             entry = topic.groups.create(position=i, name=group["name"])
-            entry.services.set([Service.objects.get(slug=slug) for slug in group["services"]])
+            entry.services.set([pick(Service, slug) for slug in group["services"]])

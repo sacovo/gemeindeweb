@@ -984,3 +984,29 @@ def test_staff_verified_required_decorator_protects_external_views():
     r_stale = preview_view(stale_req)
     assert r_stale.status_code == 302
     assert r_stale.url == f"/admin/login/?{expected_next}"
+
+
+def test_second_factor_counts_under_any_prefix(commune):
+    """A server may put a prefix in front of the address, or believe a header that names one."""
+    user = _make_user("chefin", is_superuser=True)
+    client = Client()
+    client.post(reverse("admin:login"), {"username": user.username, "password": "ein-sicheres-passwort"})
+    answer = client.get("/admin/auth/user/", SCRIPT_NAME="/x")
+    assert answer.status_code == 302
+    assert "/admin/2fa/setup/" in answer["Location"]
+
+
+def test_nobody_sees_the_second_factor_of_others(commune):
+    other = TOTPDevice.objects.create(user=_make_user("andere", is_superuser=True), name="App", confirmed=True)
+    client, _ = _make_verified_client(_make_user("chef", is_superuser=True))
+    for page in ("config", "qrcode"):
+        assert client.get(f"/admin/otp_totp/totpdevice/{other.pk}/{page}/").status_code == 403
+    assert other.key not in client.get(f"/admin/otp_totp/totpdevice/{other.pk}/change/").content.decode()
+
+
+def test_a_whole_ipv6_network_counts_as_one_connection(settings):
+    settings.ADMIN_TRUST_PROXY_IP = True
+    header = "HTTP_X_FORWARDED_FOR"
+    seen = [client_ip(RequestFactory().get("/", **{header: f"9.9.9.9, 2001:db8:0:1::{n}"})) for n in range(3)]
+    assert len(set(seen)) == 1
+    assert client_ip(RequestFactory().get("/", **{header: "2001:db8:0:2::1"})) not in seen

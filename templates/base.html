@@ -22,7 +22,7 @@
 <a class="search-link" href="{% url 'search' %}">Suche</a>
 <button class="menu-button" type="button" data-menu aria-expanded="false" aria-controls="hauptmenue">Menü</button>
 <nav class="nav" id="hauptmenue" aria-label="Hauptmenü"><ul>
-<li><a href="{% url 'services' %}" {% section '/dienstleistungen/' %}>Dienstleistungen</a></li>
+<li><a href="{% url 'services' %}" {% section '/dienstleistungen/' '/schaden-melden/' %}>Dienstleistungen</a></li>
 <li><a href="{% url 'living' %}" {% section '/leben/' '/entsorgung/' '/veranstaltungen/' '/schulferien/' %}>Leben in {{ site.name }}</a></li>
 <li><a href="{% url 'politics' %}" {% section '/politik/' %}>Politik</a></li>
 <li><a href="{% url 'notices' %}" {% section '/mitteilungen/' %}>Amtliches</a></li>

@@ -20,7 +20,7 @@ from django.conf import settings
 from . import model, rules
 
 # Raise this when rules or model change: stored results of an older version are checked again.
-VERSION = "1"
+VERSION = "2"
 MAX_CHARS = 300_000
 MAX_CHARS_MODEL = 60_000
 MAX_BYTES = 30 * 1024 * 1024

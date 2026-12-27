@@ -2,11 +2,16 @@ from itertools import groupby
 
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
+from django.views.decorators.csrf import csrf_exempt, csrf_protect
+
+from apps.forms.spam import limited
 
 from .models import Document, Issue
 from .services import find
 
 MAX_CHECK = 15 * 1024 * 1024
+CHECKS_PER_HOUR = 60
+TOO_LARGE = "Diese Datei ist zu gross für eine unserer Ausgaben."
 
 
 def index(request):
@@ -44,15 +49,29 @@ def document(request, year, number, position):
     return pdf_response(get_object_or_404(documents, issue__year=year, issue__number=number, position=position))
 
 
+@csrf_exempt
 def check(request):
     """Compares a file with our checksums. The file is not kept."""
+    if request.method == "POST":
+        # Before anything reads the request, because Django writes large files to the disk while it reads.
+        length = request.META.get("CONTENT_LENGTH") or ""
+        if length.isdigit() and int(length) > MAX_CHECK + 100_000:
+            return render(request, "publications/check.html", {"error": TOO_LARGE}, status=413)
+        if limited(request, "issue-check", CHECKS_PER_HOUR):
+            text = "Das waren sehr viele Prüfungen. Bitte warten Sie eine Stunde."
+            return render(request, "publications/check.html", {"error": text}, status=429)
+    return _check(request)
+
+
+@csrf_protect
+def _check(request):
     context = {}
     if request.method == "POST":
         upload = request.FILES.get("datei")
         if not upload:
             context["error"] = "Wählen Sie zuerst eine PDF-Datei."
         elif upload.size > MAX_CHECK:
-            context["error"] = "Diese Datei ist zu gross für eine unserer Ausgaben."
+            context["error"] = TOO_LARGE
         else:
             context.update(checked=True, name=upload.name, document=find(upload.read()))
     return render(request, "publications/check.html", context)

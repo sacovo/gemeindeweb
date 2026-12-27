@@ -5,8 +5,10 @@
 .assist .pb-back{margin-bottom:1rem}
 .assist .pb-field{margin-top:1rem}
 .assist .pb-field fieldset legend{margin-bottom:.35rem;font-weight:600}
-.assist .pb-field ul,.assist .pb-field fieldset>div{display:grid;gap:.35rem;margin:0;padding:0;list-style:none}
+.assist .pb-field ul,.assist .pb-field fieldset>div{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;margin:0;padding:0;list-style:none}
 .assist .pb-check{align-items:flex-start;font-weight:500;line-height:1.45}
+.assist .pb-field fieldset{min-width:0}
+.assist .pb-field fieldset :is(label,label *){white-space:normal}
 .assist .pb-check input{flex:none;margin-top:.1rem}
 .assist-example{margin-top:.35rem;padding:.6rem .8rem;border-radius:6px;background:var(--soft);font-family:ui-monospace,monospace;font-size:.8125rem;white-space:pre-wrap}
 .assist .pb-pair select{max-width:none}
@@ -67,6 +69,10 @@
 .dark .assist-months ins{background:#123d22;color:#bbf7d0}
 .assist-beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}
 .assist-beside img{width:100%;border:1px solid var(--edge);border-radius:6px;background:#fff}
+.assist-refused{margin-bottom:2.25rem;padding:1.1rem 1.25rem 1.25rem;border:1px solid var(--edge);border-radius:8px;background:var(--card)}
+.assist .assist-refused h2{margin-bottom:.35rem;font-size:1.125rem}
+.assist-refused p{max-width:75ch;margin-top:.5rem;line-height:1.55}
+.assist-refused .pb-actions{max-width:none;margin-block:1rem}
 .assist-rest{padding:1rem 1.25rem 1.1rem;border:1px solid var(--edge);border-radius:8px}
 .assist-rest h3{margin-top:.9rem;font-weight:600}
 .assist-rest p{margin-top:.5rem}
@@ -82,7 +88,7 @@
 .assist-facts ul{margin:.25rem 0 0;padding:0;list-style:none}
 .assist-facts a{text-decoration:underline;text-underline-offset:.15em}
 @media (max-width:640px){
-  .assist-card,.assist-rest{padding-inline:.9rem}
+  .assist-card,.assist-rest,.assist-refused{padding-inline:.9rem}
   .assist-beside,.assist-sides{grid-template-columns:minmax(0,1fr)}
   .assist-sides{gap:.6rem}
   .assist-head .pb-button{margin-left:0}

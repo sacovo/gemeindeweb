@@ -5,6 +5,7 @@
 <div class="action"><a class="button" href="{% url 'permit_step' dossier.token first_step %}">{% if found.done %}Weitermachen{% else %}Ausfüllen{% endif %}</a></div>{% endblock %}
 {% block content %}<div class="with-aside"><div class="body">
 {% include "permits/_demo.html" %}
+{% if problem %}<p class="error" role="alert"><strong>{{ problem }}</strong></p>{% endif %}
 <section class="first" aria-labelledby="link"><h2 id="link">Ihr Link</h2>
 <p>Mit diesem Link machen Sie später weiter.{% if not demo %} Wir haben ihn Ihnen auch per E-Mail geschickt.{% endif %}</p>
 <p class="field secret-link"><label class="vh" for="adresse">Ihr Link</label><input type="text" id="adresse" value="{{ link }}" readonly></p>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load rooms %}{% block title %}{% if problems or form.errors %}Fehler: {% endif %}Beschreiben und senden, Schritt 3 von 3{% endblock %}
+{% block remark %}{% include "reports/_remark.html" %}{% endblock %}
+{% block crumbs %}{% include "reports/_crumbs.html" %}{% endblock %}
+{% block h1 %}Beschreiben und senden{% endblock %}
+{% block band %}<p class="lead">Schritt 3 von 3. {{ place.category }}{% if place.street %}, in der Nähe: {{ place.street }}{% elif place.point %}, auf der Karte gesetzt{% endif %}</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+{% include "reports/_demo.html" %}
+{% if problems or form.errors %}<div class="errors" id="fehler" role="alert" tabindex="-1" autofocus><h2>Noch nicht gesendet</h2><ul>{% for text in problems %}<li>{{ text }}</li>{% endfor %}{% for id, label, text in form.problems %}<li><a href="#{{ id }}">{{ label }} {{ text }}</a></li>{% endfor %}</ul></div>{% endif %}
+<form class="form" method="post" action="{% url 'report_new' %}" enctype="multipart/form-data" novalidate>{% include "reports/_state_fields.html" %}
+{% include "rooms/_field.html" with field=form.beschreibung %}
+{% if conf.takes_photos %}<div class="field"><label for="fotos">Fotos <span class="optional">(freiwillig, höchstens {{ most_photos }})</span></label><p class="hint" id="fotos-hilfe">Bitte ohne Personen und Kontrollschilder. Angaben zu Ort, Zeit und Gerät entfernen wir aus dem Foto.</p>
+{% if kept %}<p class="kept">{{ kept|length }} Foto{{ kept|pluralize:"s" }} {{ kept|pluralize:"ist,sind" }} schon da.</p>{% for row, key in kept %}<input type="hidden" name="foto" value="{{ key }}">{% endfor %}{% endif %}
+{% if kept|length < most_photos %}<input type="file" id="fotos" name="fotos" accept="{{ accept }}" multiple aria-describedby="fotos-hilfe">{% endif %}</div>{% endif %}
+<fieldset class="field"><legend>Möchten Sie eine Antwort?</legend><p class="hint">Sie können auch ohne Namen melden. Ihre Angaben sieht nur die Gemeinde.</p>
+{% include "rooms/_field.html" with field=form.email %}{% include "rooms/_field.html" with field=form.name %}{% include "rooms/_field.html" with field=form.telefon %}</fieldset>
+<div class="{% if show_honeypot %}field{% else %}trap{% endif %}"{% if not show_honeypot %} aria-hidden="true"{% endif %}><label for="{{ honeypot }}">Dieses Feld leer lassen</label><input type="text" id="{{ honeypot }}" name="{{ honeypot }}" autocomplete="off"{% if not show_honeypot %} tabindex="-1"{% endif %}></div>
+<p>{% if conf.show_at_once %}Kategorie und Ort sind sofort öffentlich.{% else %}Die Meldung ist erst öffentlich, wenn wir sie angeschaut haben.{% endif %} Text{% if conf.takes_photos %} und Fotos{% endif %} prüfen wir zuerst.{% if not demo %} Wir speichern Ihre Angaben verschlüsselt und löschen sie {{ conf.keep_days }} Tage, nachdem die Sache erledigt ist, Ihren Kontakt spätestens nach {{ conf.contact_days }} Tagen. <a href="{% url 'privacy' %}">Datenschutz</a>{% endif %}</p>
+<p class="buttons"><button name="schritt" value="senden">Meldung senden</button><button class="quiet" name="schritt" value="zurueck">Ort ändern</button></p></form></div>
+{% include "_contact.html" with department=place.category.office %}</div>{% endblock %}

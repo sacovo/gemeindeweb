@@ -40,6 +40,11 @@ def address(request):
     if settings.TRUST_PROXY_HEADER:
         # Only the last entry comes from our own proxy. Everything before it can be made up.
         value = request.headers.get("X-Forwarded-For", "").split(",")[-1].strip() or value
+    return grouped(value)
+
+
+def grouped(value):
+    """One connection has a whole network of IPv6 addresses, so the network counts. None if it is no address."""
     try:
         ip = ipaddress.ip_address(value)
     except ValueError:
@@ -49,12 +54,24 @@ def address(request):
     return str(ip)
 
 
+def _count(request, what):
+    return f"forms:{what}:{salted_hmac('forms.address', address(request) or '').hexdigest()}"
+
+
+def used_up(request, what, limit):
+    """Whether limited() has counted this often. Counts nothing itself."""
+    try:
+        return (cache.get(_count(request, what)) or 0) >= limit
+    except Exception as error:
+        logger.warning("Rate limit skipped: %s", type(error).__name__)
+        return False
+
+
 def limited(request, what, limit):
     """Counts per hour. Without a working cache nobody is stopped."""
-    source = address(request)
-    if not source:
+    if not address(request):
         return False
-    key = f"forms:{what}:{salted_hmac('forms.address', source).hexdigest()}"
+    key = _count(request, what)
     try:
         cache.add(key, 0, HOUR)
         return cache.incr(key) > limit

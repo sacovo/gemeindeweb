@@ -7,7 +7,7 @@ from datetime import timedelta
 
 from .dates import WEEKDAYS, find_full, holiday_near, holidays, weekday_number
 from .groups import Group, families, iso, mentions, mentions_zone, tidy, weekly_days, whole_year
-from .source import IRREGULAR, SHEET
+from .source import IRREGULAR, SHEET, SYMBOLS
 
 MAX_ENTRIES = 40
 _text = {"type": "string"}
@@ -279,12 +279,47 @@ _MOVED = re.compile(r"\bersatz|\bverschoben|\bneu(?:er)?\b|->|→|\bauf\b", re.I
 _CANCELLED = re.compile(r"fällt aus|entfällt|keine (?:abfuhr|sammlung)", re.IGNORECASE)
 
 
+# "Ab dem 1. Januar gilt", "Anmeldung bis 5. März": a day from which or until which something holds
+_LIMIT = re.compile(r"\b(?:ab|bis)(?:\s+(?:dem|den|am|zum|spätestens))*\s*$", re.IGNORECASE)
+# "Dorf, ausgenommen Berg"
+_WITHOUT_PLACES = re.compile(r"\b(?:Ausnahmen?|ausgenommen|ausser|ohne)\b[^|)]*", re.IGNORECASE)
+
+
+def _limits(line, year):
+    """Days of a sentence that are no collections, although they stand beside a waste type."""
+    if line.from_table:
+        return set()
+    found = [(position, day) for position, day, _, _ in find_full(line.text, year) if day]
+    # "Feiertage: 1. Jan.: Neujahr / 3. Apr.: Karfreitag / ..."
+    days = {day for _, day in found}
+    if len(days) >= 3 and len(days & set(holidays(year))) >= 0.7 * len(days):
+        if not _INSTEAD.search(line.text) and not _MOVED.search(line.text):
+            return {day.isoformat() for _, day in found}
+    limits = {day.isoformat() for position, day in found if _LIMIT.search(line.text[:position])}
+    return limits - {day.isoformat() for position, day in found if not _LIMIT.search(line.text[:position])}
+
+
+def _season(line, year):
+    """ "jeden Mittwoch ab 5. April bis 31. Oktober": the checks ask about every period that is not the whole year."""
+    span, days = whole_year(year), _limits(line, year)
+    for position, day, _, _ in find_full(line.text, year) if days else ():
+        before = _LIMIT.search(line.text[:position])
+        if before and day.year == year:
+            span["to" if before[0].lower().startswith("bis") else "from"] = day.isoformat()
+    return span if span["from"] < span["to"] else whole_year(year)
+
+
 def read_with_rules(source, year, names):
-    """Without a model: lines that name a waste type and a day. Enough for typed lists and simple calendars."""
+    """Without a model: lines that name a waste type and a day. Enough for typed lists and simple calendars.
+
+    What cannot be told apart is left out: no entry is better than a wrong one.
+    """
     groups, sheets = {}, any(line.text.startswith(SHEET) for line in source.lines)
     in_tables = set()
     # A table that lists the days beats a sentence about the rhythm.
-    for line in sorted(source.lines, key=lambda n: not (n.from_table and n.dates)):
+    # Next to a sheet of symbols only a table counts. Single dates in the text are not the calendar.
+    usable = [n for n in source.lines if n.is_clear() and (n.from_table or SYMBOLS not in source.warnings)]
+    for line in sorted(usable, key=lambda n: not (n.from_table and n.dates)):
         if not line.dates and (not line.weekdays() or sheets):
             continue
         # The start of a line names the waste type, the rest often talks about others.
@@ -294,16 +329,19 @@ def read_with_rules(source, year, names):
         types = [t for t in types if t in exact or not families(t[0]) & families(" ".join(n for n, _ in exact))]
         if not types:
             continue
-        zones = [(n, pk) for n, pk in names.zones.items() if mentions_zone(n, line.text)] or [("", None)]
+        about = _WITHOUT_PLACES.sub(" ", line.text)
+        # A place we do not know stays visible, or the days of all villages would become one entry.
+        zones = [(n, pk) for n, pk in names.zones.items() if mentions_zone(n, about)] or [(line.place, None)]
         dates, exceptions = _pairs(line, year)
-        dates = _in_year(dates, year)
+        limits = _limits(line, year)
+        dates = [day for day in _in_year(dates, year) if day not in limits]
         rhythm = line.weekdays(without_dates=True)
         weekly = []
         # "Dienstag und Freitag" is a rhythm as well, as long as no dates make it unclear
         if (len(rhythm) == 1 or rhythm and not line.dates) and (line.ranges or not IRREGULAR.search(line.text)):
             other_days = dates and not any(iso(day).weekday() in rhythm for day in dates)
-            if not line.dates or line.is_weekly() or exceptions or other_days:
-                span = {"from": line.ranges[0][0], "to": line.ranges[0][1]} if line.ranges else whole_year(year)
+            if not dates or line.is_weekly() or exceptions or other_days:
+                span = {"from": line.ranges[0][0], "to": line.ranges[0][1]} if line.ranges else _season(line, year)
                 weekly = [{"weekday": weekday, **span} for weekday in sorted(rhythm)]
         elif not line.dates:
             continue
@@ -314,6 +352,8 @@ def read_with_rules(source, year, names):
                 reason = holiday_near(iso(original or day))
                 exceptions.append({"original": original, "new": day, "reason": reason, "computed": True})
             dates = []
+        if not (weekly or dates or exceptions):
+            continue
         if line.from_table and line.dates:
             in_tables |= {name for name, _ in types}
         elif weekly and not line.dates and not line.ranges:

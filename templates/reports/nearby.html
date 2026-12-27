@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Schon gemeldet? Schritt 2 von 3{% endblock %}
+{% block remark %}{% include "reports/_remark.html" with shows_map=1 %}{% endblock %}
+{% block crumbs %}{% include "reports/_crumbs.html" %}{% endblock %}
+{% block h1 %}Ist es schon gemeldet?{% endblock %}
+{% block band %}<p class="lead">Schritt 2 von 3. In der Nähe {% if found|length == 1 %}gibt es schon eine Meldung{% else %}gibt es schon {{ found|length }} Meldungen{% endif %}.</p>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body"><form method="post" action="{% url 'report_new' %}">{% include "reports/_state_fields.html" %}
+<ul class="report-near">{% for report, metres in found %}<li><h2>{{ report.title }}</h2><p>{% include "reports/_state.html" %} <span class="meta">{% if metres %}etwa {{ metres }} m entfernt{% else %}am gleichen Ort{% endif %}, gemeldet am {{ report.created_at|date:"j. F Y" }}</span></p>{% if report.public_text %}<p>{{ report.public_text|linebreaksbr }}</p>{% endif %}
+<p class="buttons">{% if report.is_open %}<button class="quiet" formaction="{% url 'report_seen' report.pk %}">Das ist es, ich habe es auch gesehen<span class="vh">: {{ report.title }}</span></button>{% endif %}<a class="report-more" href="{{ report.public_path }}" target="_blank" rel="noopener">Ansehen<span class="vh">: {{ report.title }}, in einem neuen Fenster</span></a></p></li>{% endfor %}</ul>
+<p class="buttons"><button name="schritt" value="neu">Nein, etwas Neues melden</button><button class="quiet" name="schritt" value="zurueck">Ort ändern</button></p></form></div>
+{% include "_contact.html" %}</div>{% endblock %}

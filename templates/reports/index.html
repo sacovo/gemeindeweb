@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load static %}{% block title %}Schaden melden{% endblock %}{% block description %}Defekte Lampe, Schlagloch oder Abfall melden und sehen, was schon gemeldet ist.{% endblock %}
+{% block head %}{% if view %}<script src="{% static 'js/reports.js' %}" defer></script>{% endif %}{% endblock %}
+{% block remark %}{% include "reports/_remark.html" with shows_map=area %}{% endblock %}
+{% block crumbs %}{% include "reports/_crumbs.html" with is_start=1 %}{% endblock %}
+{% block h1 %}Schaden melden{% endblock %}
+{% block band %}<p class="lead">Lampe defekt, Schlagloch, Abfall am Weg? Zeigen Sie uns die Stelle auf der Karte. Sie brauchen kein Konto.</p>
+<div class="action"><a class="button" href="{% url 'report_new' %}">Neue Meldung</a><p>Wir schauen sie innert {{ conf.answer_days }} Arbeitstagen an.</p></div>{% endblock %}
+{% block content %}<div class="with-aside"><div class="body">
+<section aria-labelledby="liste"><h2 id="liste">Schon gemeldet</h2>
+{% if demo or site.example_place %}<p>Alle Meldungen auf dieser Seite sind erfunden.</p>{% endif %}
+<ul class="switch" aria-label="Auswahl"><li><a href="{% url 'reports' %}"{% if not state %} aria-current="true"{% endif %}>Alle</a></li><li><a href="?stand=offen"{% if state == "offen" %} aria-current="true"{% endif %}>Offen</a></li><li><a href="?stand=erledigt"{% if state == "erledigt" %} aria-current="true"{% endif %}>Erledigt</a></li></ul>
+{% if view and reports %}<div id="karte">{% include "reports/_map.html" with label="Karte mit den Meldungen dieser Liste" %}
+{% if area.top %}<nav class="map-buttons" aria-label="Kartenausschnitt">{% include "reports/_map_links.html" %}</nav>{% endif %}</div>{% endif %}
+{% if reports %}<ol class="report-list">{% for report in reports %}<li><span class="report-number" aria-hidden="true">{{ report.number }}</span><div><h3><a href="{{ report.public_path }}">{{ report.title }}</a></h3><p>{% include "reports/_state.html" %} <span class="meta">{% if report.is_open %}gemeldet am {{ report.created_at|date:"j. F Y" }}{% else %}am {{ report.closed_on|date:"j. F Y" }}{% endif %}{% if not report.is_on_map %}, ohne Punkt auf der Karte{% endif %}</span></p></div></li>{% endfor %}</ol>
+{% if page.has_other_pages %}<nav class="pager" aria-label="Seiten">{% if page.has_previous %}<a class="button quiet" href="?stand={{ state }}&amp;seite={{ page.previous_page_number }}">Neuere</a>{% endif %}<span>Seite {{ page.number }} von {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="button quiet" href="?stand={{ state }}&amp;seite={{ page.next_page_number }}">Ältere</a>{% endif %}</nav>{% endif %}
+{% else %}<p>{% if state %}Hier gibt es zurzeit keine Meldungen.{% else %}Zurzeit ist nichts gemeldet.{% endif %} Haben Sie etwas gesehen? <a href="{% url 'report_new' %}">Neue Meldung</a></p>{% endif %}</section>
+{% if conf.not_ours_list %}<section aria-labelledby="andere"><h2 id="andere">Dafür sind andere zuständig</h2><ul>{% for line in conf.not_ours_list %}<li>{{ line }}</li>{% endfor %}</ul></section>{% endif %}
+<section aria-labelledby="oeffentlich"><h2 id="oeffentlich">Was andere sehen</h2>
+<p>{% if conf.show_at_once %}Öffentlich sind sofort nur Kategorie, Ort und Stand.{% else %}Öffentlich ist eine Meldung erst, wenn wir sie angeschaut haben.{% endif %} Text{% if conf.takes_photos %} und Fotos{% endif %} zeigen wir erst, wenn wir sie geprüft haben. Wer etwas gemeldet hat, steht nie auf der Website.</p>
+<p>Erledigtes bleibt {{ conf.public_days }} Tage sichtbar.</p></section></div>
+{% include "_contact.html" %}</div>{% endblock %}

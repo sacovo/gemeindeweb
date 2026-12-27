@@ -159,7 +159,7 @@ def test_typed_text_stays_out_of_addresses(client, canton):
 
 def test_live_suggestions(client, place):
     page = client.post("/grundstueck/", {"q": "büel"}, headers={"HX-Request": "true"}).content.decode()
-    assert page.count("<li>") == 3 and "<html" not in page
+    assert page.count("<li>") == 3 and "<html" not in page and "data-say>3 Vorschläge" in page
     form = client.get("/grundstueck/").content.decode()
     assert 'method="post"' in form and "hx-post" in form and "hx-get" not in form
 
@@ -610,22 +610,29 @@ def test_redirects_are_not_followed(place, web):
     assert len(web.calls) == 1
 
 
-@pytest.mark.parametrize("ip", ["127.0.0.1", "10.0.0.1", "169.254.169.254", "::1", "::ffff:10.0.0.1"])
-def test_names_that_point_inside_are_refused(monkeypatch, ip):
-    class Connection:
-        closed = False
+INSIDE = ["127.0.0.1", "10.0.0.1", "169.254.169.254", "224.0.0.1", "::1", "ff02::1", "::ffff:10.0.0.1"]
 
-        def getpeername(self):
-            return (ip, 443)
 
-        def close(self):
-            self.closed = True
+def looked_up(*ips):
+    return lambda host, port, **options: [(None, None, None, "", (ip, port)) for ip in ips]
 
-    connection = Connection()
-    monkeypatch.setattr(http.socket, "create_connection", lambda *a: connection)
-    with pytest.raises(OSError):
-        http._connect_public(("geo.example.org", 443), 1)
-    assert connection.closed
+
+@pytest.mark.parametrize("ip", [*INSIDE, "64:ff9b::7f00:1"])
+def test_names_that_point_inside_are_never_connected(monkeypatch, ip):
+    connected = []
+    monkeypatch.setattr(http.socket, "create_connection", lambda address, *a: connected.append(address[0]))
+    for found in ([ip], ["93.184.215.14", ip]):
+        monkeypatch.setattr(http.socket, "getaddrinfo", looked_up(*found))
+        with pytest.raises(OSError):
+            http.connect_public(("geo.example.org", 443), 1)
+    assert not connected
+
+
+@pytest.mark.parametrize("ip", ["93.184.215.14", "2606:4700::1", "64:ff9b::5db8:d70e"])
+def test_public_names_are_connected_by_the_checked_address(monkeypatch, ip):
+    monkeypatch.setattr(http.socket, "getaddrinfo", looked_up(ip))
+    monkeypatch.setattr(http.socket, "create_connection", lambda address, *a: address)
+    assert http.connect_public(("geo.example.org", 443), 1) == (ip, 443)
 
 
 # The demo

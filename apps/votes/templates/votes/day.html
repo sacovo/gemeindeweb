@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Abstimmung vom {{ day.date|date:"j. F Y" }}{% endblock %}
 {% block remark %}{% if show_example_place %}{% include "_example_place.html" %}{% endif %}{% endblock %}
-{% block crumbs %}<nav class="crumbs" aria-label="Brotkrümel"><a href="{% url 'votes' %}">Abstimmungsresultate</a></nav>{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'votes' %}">Abstimmungsresultate</a></p>{% endblock %}
 {% block h1 %}Abstimmung vom {{ day.date|date:"j. F Y" }}{% endblock %}
 {% block band %}
     <p class="lead">

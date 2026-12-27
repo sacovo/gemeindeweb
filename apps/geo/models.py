@@ -26,6 +26,9 @@ class GeoState(models.Model):
     bfs_number = models.PositiveIntegerField("Daten der Gemeinde", null=True, editable=False)
     canton = models.CharField("Kanton", max_length=2, blank=True, editable=False)
     bbox = models.JSONField(default=list, editable=False)
+    # Only in the demo: its maps show a real village, its addresses are invented. Empty: bbox, and nothing to shift.
+    map_box = models.JSONField(default=list, editable=False)
+    map_shift = models.JSONField(default=list, editable=False)
 
     service_url = models.CharField("Dienst laut Bund", max_length=300, blank=True, editable=False)
     service_override = models.CharField(
@@ -160,3 +163,23 @@ class ParcelExtract(models.Model):
 
     def __str__(self):
         return self.egrid
+
+
+class MapSheet(models.Model):
+    """One image of a map, see maps.py. Holds no trace of who looked at it."""
+
+    level = models.PositiveSmallIntegerField()
+    west = models.FloatField()
+    south = models.FloatField()
+    east = models.FloatField()
+    north = models.FloatField()
+    image = models.BinaryField()
+    fetched_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        verbose_name = "Kartenbild"
+        verbose_name_plural = "Kartenbilder"
+        constraints = [models.UniqueConstraint(fields=["level", "west", "south"], name="one_sheet_per_view")]
+
+    def __str__(self):
+        return f"{self.level}: {self.west:.0f} / {self.south:.0f}"

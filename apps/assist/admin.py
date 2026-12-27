@@ -453,7 +453,7 @@ class CalendarImportAdmin(ModelAdmin):
                 request.session[f"assist-answer-{entry.pk}"] = data["personal"]
                 return self.to(entry)
             except Unreadable as error:
-                pdf.add_error("file", f"{error} Sie können die Termine unten einfügen oder von Hand erfassen.")
+                pdf.add_error("file", f"{error} Oben können Sie die Termine eintippen oder als Liste einfügen.")
         elif which == "text" and text.is_valid():
             return self.to(
                 imports.start_text(text.cleaned_data["text"], year=text.cleaned_data["year"], user=request.user)
@@ -462,7 +462,7 @@ class CalendarImportAdmin(ModelAdmin):
             return self.to(imports.start_by_hand(year=hand.cleaned_data["year"], user=request.user))
         writer = str(config.writer) if config.is_ready else ""
         return self.respond(
-            request, "start", "Abfallkalender einlesen", pdf=pdf, text=text, hand=hand, writer=writer, reader=reader
+            request, "start", "Neuer Abfallkalender", pdf=pdf, text=text, hand=hand, writer=writer, reader=reader
         )
 
     def _entry(self, pk):
@@ -483,7 +483,8 @@ class CalendarImportAdmin(ModelAdmin):
             "review",
             f"{entry}",
             entry=entry,
-            look=look,
+            look=[card for card in look if card.level],
+            compare=[card for card in look if not card.level],
             quiet=quiet,
             applied=applied,
             rest=rest,
@@ -531,6 +532,7 @@ class CalendarImportAdmin(ModelAdmin):
             form=form,
             reader=config.reader,
             lines=len(entry.source.get("lines", [])),
+            warnings=entry.source.get("warnings", []),
         )
 
     def go_on(self, request, pk):
@@ -587,6 +589,8 @@ class CalendarImportAdmin(ModelAdmin):
         group = groups[index] if index is not None else None
         mark = plans.seal(group, entry.year) if group else ""
         main, weekly, exceptions = waste_forms.initial(group) if group else ({}, [], [])
+        if not group and request.GET.get("abfallart", "").isdigit():
+            main = {"waste_type": int(request.GET["abfallart"])}
         data = request.POST if request.method == "POST" else None
         form = waste_forms.GroupForm(data, initial=main, year=entry.year)
         weeks = waste_forms.WeeklyFormSet(data, initial=weekly, prefix="woche")
@@ -612,7 +616,8 @@ class CalendarImportAdmin(ModelAdmin):
             "edit",
             group.title if group else "Neuer Eintrag",
             entry=entry,
-            group=group,
+            # Not "group": the admin's own templates use that name
+            can_remove=group is not None,
             form=form,
             weeks=weeks,
             moves=moves,

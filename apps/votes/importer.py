@@ -1,8 +1,10 @@
 """Import federal and cantonal vote results from opendata.swiss / BFS JSON files."""
 
+import http.client
 import json
 import logging
 import re
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -15,6 +17,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 
+from apps.geo.client import connect_public
 from apps.search.engine import index_object
 
 from .models import BFS_ATTRIBUTION, Proposal, VoteDay, VoteResult, VoteSource
@@ -43,6 +46,46 @@ class ImportPayloadError(ValueError):
     """Raised when a downloaded payload is malformed or incomplete."""
 
 
+MAX_ANSWER = 60 * 1024 * 1024
+MAX_SECONDS = 120
+
+
+class _PublicHTTPS(urllib.request.HTTPSHandler):
+    def https_open(self, request):
+        def connection(host, **options):
+            result = http.client.HTTPSConnection(host, context=ssl.create_default_context(), **options)
+            result._create_connection = connect_public
+            return result
+
+        return self.do_open(connection, request)
+
+
+def _opener():
+    """The catalogue names the addresses. Only public ones over HTTPS count, also after a redirect, and no files."""
+    opener = urllib.request.OpenerDirector()
+    for handler in (
+        _PublicHTTPS,
+        urllib.request.HTTPRedirectHandler,
+        urllib.request.HTTPDefaultErrorHandler,
+        urllib.request.HTTPErrorProcessor,
+        urllib.request.UnknownHandler,
+    ):
+        opener.add_handler(handler())
+    return opener
+
+
+def _read(answer, url):
+    """The whole answer. The time limit of a connection only counts for each piece of it."""
+    body, until = bytearray(), time.monotonic() + MAX_SECONDS
+    while part := answer.read1(1 << 20):
+        body += part
+        if len(body) > MAX_ANSWER:
+            raise ImportPayloadError(f"Die Antwort von {url} ist zu gross.")
+        if time.monotonic() > until:
+            raise ImportPayloadError(f"Die Antwort von {url} dauert zu lange.")
+    return bytes(body)
+
+
 def http_fetch(url, *, etag=None, last_modified=None, timeout=25):
     """Fetch JSON over HTTP(S) with ETag support. Returns (status, payload, headers)."""
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
@@ -52,8 +95,8 @@ def http_fetch(url, *, etag=None, last_modified=None, timeout=25):
         headers["If-Modified-Since"] = last_modified
     req = urllib.request.Request(url, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8")
+        with _opener().open(req, timeout=timeout) as resp:
+            raw = _read(resp, url).decode("utf-8")
             try:
                 data = json.loads(raw)
             except json.JSONDecodeError as exc:

@@ -3,7 +3,7 @@
 {% block head %}{% htmx_script %}{% endblock %}
 {% block title %}Abstimmungsresultate{% endblock %}
 {% block remark %}{% if show_example_place %}{% include "_example_place.html" %}{% endif %}{% endblock %}
-{% block crumbs %}<nav class="crumbs" aria-label="Brotkrümel"><a href="{% url 'politics' %}">Politik</a></nav>{% endblock %}
+{% block crumbs %}<p class="crumbs"><a href="{% url 'politics' %}">Politik</a></p>{% endblock %}
 {% block h1 %}Abstimmungsresultate{% endblock %}
 {% block band %}<p class="lead">Resultate der eidgenössischen, kantonalen und kommunalen Abstimmungen.</p>{% endblock %}
 {% block content %}

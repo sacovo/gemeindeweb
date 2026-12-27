@@ -16,7 +16,7 @@ from django.utils import timezone
 
 from . import client
 from .geometry import bbox, polygons
-from .models import Address, GeoState, HazardArea, ParcelExtract
+from .models import Address, GeoState, HazardArea, MapSheet, ParcelExtract
 from .oereb import safe_url
 from .search import normalise, normalise_number, normalise_parcel
 
@@ -100,7 +100,7 @@ def read(archive, bfs):
 
 def forget(state):
     """Everything belongs to one commune. Used when the BFS number changes and when real data replaces a demo."""
-    for model in (Address, HazardArea, ParcelExtract):
+    for model in (Address, HazardArea, ParcelExtract, MapSheet):
         model.objects.all().delete()
     keep = state.service_override if not state.is_invented else ""
     GeoState.objects.all().delete()

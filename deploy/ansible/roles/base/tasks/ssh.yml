@@ -1,0 +1,63 @@
+- name: Create the user for all further work
+  ansible.builtin.user:
+    name: "{{ deploy_user }}"
+    shell: /bin/bash
+    password: "!"
+
+- name: Allow the keys from the settings, and only those
+  ansible.posix.authorized_key:
+    user: "{{ deploy_user }}"
+    key: "{{ deploy_ssh_keys | join('\n') }}"
+    exclusive: true
+
+# There is no password that could be asked for.
+- name: Allow sudo without a password
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/{{ deploy_user }}
+    content: "{{ deploy_user }} ALL=(ALL) NOPASSWD: ALL\n"
+    mode: "0440"
+    validate: visudo -cf %s
+
+# Before any other login is closed. If this fails, the play stops and the server is as open as before.
+- name: Check that the new user can log in and use sudo
+  ansible.builtin.command: "true"
+  changed_when: false
+  vars:
+    ansible_user: "{{ deploy_user }}"
+
+- name: Go on as this user, also in the first run
+  ansible.builtin.set_fact:
+    ansible_user: "{{ deploy_user }}"
+
+# Settings of a later file do not count, so this one has to come first.
+- name: Only keys, only this user
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/00-gemeindeweb.conf
+    content: |
+      AllowUsers {{ deploy_user }}
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      AllowAgentForwarding no
+      X11Forwarding no
+    mode: "0644"
+    validate: sshd -t -f %s
+  register: base_sshd
+
+# If nobody can log in within five minutes, the server takes the change back by itself.
+- name: Load the SSH settings, with a way back # noqa: no-handler
+  ansible.builtin.shell: |
+    set -e
+    systemctl stop gemeindeweb-undo-ssh.timer 2>/dev/null || true
+    systemd-run --quiet --unit=gemeindeweb-undo-ssh --on-active=300 \
+      sh -c 'rm -f /etc/ssh/sshd_config.d/00-gemeindeweb.conf; systemctl reload ssh'
+    systemctl reload ssh
+  changed_when: true
+  when: base_sshd is changed
+
+- name: Close the old connection
+  ansible.builtin.meta: reset_connection
+
+- name: Log in again as the new user, then keep the settings # noqa: command-instead-of-module
+  ansible.builtin.shell: systemctl stop gemeindeweb-undo-ssh.timer 2>/dev/null || true
+  changed_when: false

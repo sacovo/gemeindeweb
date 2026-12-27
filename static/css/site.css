@@ -30,7 +30,9 @@ a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:.08e
 a:hover{text-decoration-thickness:.16em}
 a[href^="tel:"]{white-space:nowrap}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
-main:focus{outline:0}
+/* Safari marks only the day or the hour in these fields */
+input:is([type=date],[type=time]):focus-within{outline:3px solid var(--focus);outline-offset:3px}
+main:focus,.slot:focus{outline:0}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gap)}
 .meta{color:var(--muted);font-size:1rem;line-height:1.45}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -233,7 +235,7 @@ address{font-style:normal;font-weight:700;line-height:1.45}
 .contact{border-top:6px solid var(--accent);background:var(--raised);padding:1.25rem;align-self:start}
 .contact h2{font-size:1.4rem}
 .contact p:last-child{margin:0}
-.contact a{display:inline-block;padding-block:.35rem}
+.contact a{display:inline-block;max-width:100%;padding-block:.35rem}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1.25rem;font-variant-numeric:tabular-nums}
 .facts dt{font-weight:700}
 .facts dd{margin:0}
@@ -254,7 +256,7 @@ th,td{text-align:left;padding:.5rem .8rem .5rem 0;border-bottom:1px solid var(--
 .band .opening.yes::before{background:#fff}
 
 @media (prefers-reduced-motion:no-preference){a,.button{transition:text-decoration-thickness .12s}}
-@media print{.nav,.menu-button,.search-link,.bar:not(.remark),.foot,.searchbox,.filter,.letters-bar,.switch{display:none}.hero,.band{background:none;color:#000}.band a{color:#000}.hero::after,.band::after{display:none}body{font-size:11pt}}
+@media print{.nav,.menu-button,.search-link,.bar:not(.remark),.foot,.searchbox,.filter,.letters-bar,.switch{display:none}.js .menu-button{display:none}:root{color-scheme:light}.bar{background:none;color:#000}.hero,.band{background:none;color:#000}.hero a,.band a{color:#000}.vote-bar,.vote-track::after,.state::before,.opening::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero::after,.band::after{display:none}body{font-size:11pt}}
 
 /* official issues */
 .body .list{padding:0}
@@ -416,6 +418,7 @@ input[type=file]{max-width:100%;min-height:48px;font:inherit;padding-block:.6rem
 .room-search label{display:block;margin-bottom:.25rem}
 .room-search input{display:block;width:100%;height:52px;padding:.5rem .8rem;border:2px solid #fff;border-radius:4px;background:#fff;color:#1c1b19;color-scheme:light;font:inherit}
 .room-search button{background:#1c1b19;border-color:#fff}
+.room-search input:focus-within{outline-color:#fff}
 .room-search .error{color:#fff}
 .room-search .wrong{border-color:#fff}
 .filter input[type=date]{display:block;width:100%;height:52px;padding:.5rem .8rem;border:2px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit}
@@ -462,3 +465,66 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 .combo-box li[aria-selected=true]{outline:3px solid var(--focus);outline-offset:-3px}
 .combo-box small{display:block;color:var(--muted)}
 .combo-box .suggest-note{margin:0;border-bottom:1px solid var(--line)}
+
+/* reports and maps */
+.alarm a{color:inherit;display:inline-block;padding-block:.2rem;margin-right:.6rem}
+.alarm :focus-visible{outline-color:#1c1b19}
+.report-form .field{margin-bottom:2.25rem}
+.report-form legend h2{margin:0}
+.report-form textarea,.report-search input{display:block;width:100%;min-height:52px;padding:.5rem .8rem;border:2px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;caret-color:var(--accent)}
+.report-kinds{display:grid;gap:0 1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin-top:.5rem}
+.report-search{max-width:38rem;margin-bottom:.75rem}
+.report-search-row{display:flex;gap:.5rem;align-items:start;margin-top:.4rem}
+.report-search-row>:first-child{flex:1;min-width:0}
+.report-locate{margin-bottom:.75rem}
+.report-words{max-width:38rem;margin-top:1.5rem}
+.map-note{margin-block:.75rem}
+.map-choices{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1rem;padding:0}
+.map-choices button,.map-buttons :is(button,.button){min-width:44px;min-height:44px;padding:.25rem .9rem}
+.map{max-width:724px}
+.map-scroll{overflow-x:auto;border:2px solid var(--ink);border-radius:4px;scroll-snap-type:x proximity}
+.map-tap{position:relative;width:720px;height:480px;scroll-snap-align:center}
+.map-tap input{display:block;cursor:crosshair;background:var(--raised)}
+.map-tap input:focus-visible{outline-offset:-5px}
+.map-tap .map-view{position:absolute;inset:0;pointer-events:none}
+.map-canvas{width:720px;scroll-snap-align:center}
+.map-view{display:block;max-width:none;overflow:hidden}
+.map-credit{margin:.25rem 0 0;color:var(--muted);font-size:.95rem}
+.map-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+[aria-busy=true]{opacity:.6}
+.pin path{fill:#b3261e;stroke:#fff;stroke-width:2.5}
+.pin circle{fill:#fff}
+.pin text{fill:#fff;font-weight:700;font-size:16px}
+.pin--closed path{fill:#fff;stroke:#1c1b19}
+.pin--closed text{fill:#1c1b19}
+a.pin:focus-visible{outline:0}
+a.pin:focus-visible path{stroke:#0b57d0;stroke-width:6}
+.report-list,.body>section>.report-list{list-style:none;margin:1.25rem 0 0;padding:0;border-top:1px solid var(--line)}
+.report-list li{position:relative;display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:.9rem;padding-block:.8rem;border-bottom:1px solid var(--line)}
+.report-list :is(h3,p){margin:0}
+.report-list a{color:var(--ink);text-decoration-color:var(--accent)}
+.report-list a::after{content:"";position:absolute;inset:0}
+.report-list a:focus-visible{outline:0}
+.report-list li:has(a:focus-visible){outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+.report-number{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:#b3261e;color:#fff;font-weight:700}
+.report-list li:has(.report-state--done,.report-state--passed_on,.report-state--no_action) .report-number{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.report-state{font-weight:700;margin-right:.35rem}
+.report-list+.pager{margin-top:1.25rem}
+.report-near{list-style:none;margin:0 0 2rem;padding:0;border-top:1px solid var(--line)}
+.report-near li{padding-block:1.1rem;border-bottom:1px solid var(--line)}
+.report-near h2{font-size:1.25rem;margin-bottom:.2em}
+.report-near p{margin-bottom:.6rem}
+.report-more{align-self:center;padding-block:.5rem}
+.report-photos,.body>section>.report-photos{display:flex;flex-wrap:wrap;gap:1rem;list-style:none;margin:1rem 0;padding:0}
+.report-photos img{display:block;max-width:100%;max-height:18rem;border-radius:4px}
+.report-count{margin-top:.75rem}
+.answers+.map{margin-top:1.25rem}
+@media print{.map-buttons{display:none}}
+
+/* forced colours, for example high contrast in Windows: what only a background or shadow says needs a line */
+@media (forced-colors:active){
+  .nav a[aria-current]{text-decoration:underline;text-decoration-thickness:4px}
+  :is(.switch,.stages) a[aria-current]{forced-color-adjust:none;background:Highlight;color:HighlightText}
+  .state.free::before,.opening.yes::before{forced-color-adjust:none;border-color:CanvasText;background:CanvasText}
+  .combo-box li[aria-selected=true]{outline-color:Highlight}
+}

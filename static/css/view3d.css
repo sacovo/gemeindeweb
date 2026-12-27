@@ -12,7 +12,7 @@
 .open p{margin:0;max-width:34rem}
 .how{max-width:46rem;margin:1rem auto;text-align:center}
 .relief>nav{display:flex;justify-content:center;margin-top:1rem}
-.relief .switch{margin:0;flex-wrap:nowrap}
+.relief .switch{margin:0}
 .relief .switch a{padding-inline:clamp(.55rem,3vw,1rem)}
 .words{margin-top:var(--section)}
 .words+.time{margin-top:var(--section)}
@@ -83,4 +83,5 @@
 @media (max-width:30rem){.viewer button{padding-inline:.7rem}.scene{height:min(68vh,120vw)}.labels span{font-size:.875rem}}
 @media (max-width:24rem){.years{justify-content:flex-start}}
 @media (max-height:30rem){.viewer:modal .goto,.viewer:modal .now{display:none}.viewer:modal .tools{padding-block:.3rem}}
+@media (forced-colors:active){.years a[aria-current],.goto button[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media print{.open,.how,.relief>nav,.slide,.viewer{display:none}}

@@ -3,7 +3,9 @@ import io
 import json
 import re
 import shutil
+import subprocess
 import threading
+import time
 import zipfile
 from datetime import timedelta
 from pathlib import Path
@@ -27,7 +29,7 @@ from apps.forms import spam
 from apps.forms.crypto import Unreadable
 from apps.forms.models import AccessLog
 from apps.notices.models import Notice
-from apps.permits import archive, hooks, inspection, prepare, services, storage, tasks
+from apps.permits import archive, hooks, inspection, prepare, services, storage, tasks, views
 from apps.permits.models import Dossier, DossierFile, Mail, PermitSettings, PreparedDraft, ProjectKind, Snapshot, hashed
 from apps.publications import pdf
 from apps.services.models import Service
@@ -118,6 +120,9 @@ def staff(*codenames):
     client = Client()
     client.force_login(user)
     return client
+
+
+real = subprocess.Popen
 
 
 def on_disk():
@@ -906,3 +911,132 @@ def test_demo_content(demo):
 def test_private_folder_is_not_public(settings):
     assert not Path(settings.PRIVATE_ROOT).is_relative_to(settings.MEDIA_ROOT)
     assert shutil.disk_usage(settings.PRIVATE_ROOT).free > 0
+
+
+# Cheap requests with a large effect
+
+
+def test_announced_files_take_no_space_from_others(client, settings):
+    settings.PERMITS_MAX_BYTES = 60 * 1024 * 1024
+    for dossier in (make(), make()):
+        facts = {"name": "plan.pdf", "groesse": 50 * 1024 * 1024}
+        assert client.post(url(dossier, "permit_upload_begin"), facts).status_code == 200
+    assert put(client, make(), PNG).json()["done"]
+
+
+def test_limit_for_all_dossiers_holds_while_parts_arrive(client, settings, monkeypatch):
+    monkeypatch.setattr(storage, "PART", 100)
+    settings.PERMITS_MAX_BYTES = 350
+    first, second = make(), make()
+    begun = client.post(url(second, "permit_upload_begin"), {"name": "a.png", "groesse": 300}).json()
+    assert put(client, first, PNG + b"0" * 100).json()["done"]
+    path = url(second, "permit_upload_part", begun["id"], 0)
+    codes = [
+        client.post(path.replace("/0/", f"/{n}/"), PNG[:100], content_type="application/octet-stream").status_code
+        for n in range(2)
+    ]
+    assert codes == [200, 507]
+
+
+def test_endless_answers_are_cut(client):
+    dossier = make()
+    answer = client.post(url(dossier, "permit_step", "anfrage"), {**INQUIRY, "titel": "x" * 500_000, "stand": 0})
+    assert answer.status_code == 422
+    assert len(Dossier.objects.get().data["fields"]["titel"]) == 20_000
+
+
+def test_long_descriptions_become_a_pdf_in_time():
+    """The server gives up after 30 seconds, and until then nobody else gets this process."""
+    text = ("Wir bauen einen Wintergarten an der Südseite des Hauses. " * 100)[:5000]
+    dossier = make(2, {"beschrieb": text})
+    started = time.monotonic()
+    document = services.render_pdf(services.content_of(dossier, []), "0" * 64, timezone.now())
+    assert document.startswith(b"%PDF-")
+    assert time.monotonic() - started < 10
+
+
+def test_many_files_in_one_request_share_the_time(client, monkeypatch):
+    clock = iter(range(0, 1000, 3))
+    monkeypatch.setattr(inspection.time, "monotonic", lambda: next(clock))
+    looked = []
+    monkeypatch.setattr(inspection.subprocess, "Popen", lambda *a, **k: looked.append(1) or real(*a, **k))
+    dossier = make()
+    files = [SimpleUploadedFile(f"{n}.png", PNG) for n in range(5)]
+    client.post(url(dossier, "permit_upload"), {"datei": files})
+    assert dossier.files.count() == 5
+    assert 0 < len(looked) < 5
+
+
+def test_every_file_counts_for_the_limit(client, monkeypatch):
+    monkeypatch.setattr(views, "FILES_PER_HOUR", 2)
+    monkeypatch.setattr(inspection, "inspect", lambda *a: {})
+    dossier = make()
+    files = [SimpleUploadedFile(f"{n}.png", PNG) for n in range(4)]
+    assert client.post(url(dossier, "permit_upload"), {"datei": files}).status_code == 422
+    assert dossier.files.count() == 2
+
+
+def test_demo_has_limits_too(client, settings, monkeypatch):
+    settings.DEMO_FOLDER = "demo/musterwil"
+    monkeypatch.setattr(views, "DEMO_STARTS_PER_HOUR", 2)
+    page = client.get("/baugesuch/beginnen/voranfrage/").content.decode()
+    data = {"seite": re.search(r'name="seite" value="([^"]+)"', page)[1], "email": "rosa@example.org"}
+    answers = [client.post("/baugesuch/beginnen/voranfrage/", data) for _ in range(3)]
+    assert [a.status_code for a in answers] == [302, 302, 429]
+
+
+def test_demo_draws_the_pdf_once(settings, monkeypatch):
+    settings.DEMO_FOLDER = "demo/musterwil"
+    drawn = []
+    monkeypatch.setattr(services, "render_pdf", lambda *a: drawn.append(1) or b"%PDF-")
+    dossier = make()
+    dossier.submitted_at = timezone.now()
+    assert [services.demo_pdf(dossier) for _ in range(3)] == [b"%PDF-"] * 3
+    assert len(drawn) == 1
+
+
+def test_new_links_do_not_flood_a_mailbox(client):
+    """The address may belong to somebody else: nobody has confirmed it."""
+    dossier = make()
+    path, codes = url(dossier, "permit_renew"), []
+    for _ in range(8):
+        answer = client.post(path)
+        codes.append(answer.status_code)
+        if answer.status_code == 302:
+            step = f"{answer['Location']}anfrage/"
+            client.post(step, {**INQUIRY, "email": "fremd@example.org", "stand": len(codes) - 1})
+            path = f"{answer['Location']}link/"
+    assert codes == [302] * 5 + [429] * 3
+    assert Mail.objects.filter(kind="link").count() == 1 + 5
+    # The last link still works, and the page says so.
+    assert "gilt weiter" in answer.content.decode()
+    assert client.get(path.removesuffix("link/")).status_code == 200
+
+
+@pytest.mark.django_db(transaction=True)
+def test_a_file_during_sending_does_not_slip_in(client, monkeypatch):
+    dossier = make()
+    put(client, dossier, PNG)
+    draw, answers = services.render_pdf, []
+
+    def upload():
+        try:
+            late = SimpleUploadedFile("spaet.png", PNG + b"1")
+            answers.append(Client().post(url(dossier, "permit_upload"), {"datei": late}).status_code)
+        finally:
+            connection.close()
+
+    late = threading.Thread(target=upload)
+
+    def slowly(*args):
+        late.start()
+        late.join(1.5)
+        return draw(*args)
+
+    monkeypatch.setattr(services, "render_pdf", slowly)
+    sent = send(dossier)
+    late.join()
+    assert answers == [422]
+    assert sent.files.count() == sent.files.filter(is_sent=True).count() == 1
+    answer = staff("permits.view_dossier").get(f"/admin/permits/dossier/{dossier.pk}/zip/")
+    assert zipfile.ZipFile(io.BytesIO(b"".join(answer.streaming_content))).testzip() is None

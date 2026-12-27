@@ -1,0 +1,1 @@
+{% if to %}<button class="quiet" name="schritt" value="ansicht-{{ to.key }}" formaction="{% url 'report_new' %}#karte" data-map>{% if arrow %}<span aria-hidden="true">{{ arrow }}</span><span class="vh">{{ text }}</span>{% else %}{{ text }}{% endif %}</button>{% endif %}

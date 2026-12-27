@@ -41,6 +41,8 @@ def tool_get_service(request, site, args):
         action_url = abs_url(request, service.online_form.get_absolute_url())
     elif is_enabled("rooms") and service.room_settings.exists():
         action_url = abs_url(request, reverse("rooms"))
+    elif is_enabled("reports") and service.report_settings.exists():
+        action_url = abs_url(request, reverse("reports"))
     elif service.action_url:
         action_url = service.action_url
 

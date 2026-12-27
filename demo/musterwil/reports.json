@@ -1,0 +1,31 @@
+{
+ "about": "Erfundene Meldungen. Die Orte liegen auf der Karte von Guttannen, siehe maps.json.",
+ "settings": {
+  "service": "schaden-an-strasse-oder-beleuchtung-melden",
+  "department": "werkhof",
+  "not_ours": [
+   "Kantonsstrassen: Schäden an der Hauptstrasse meldet man dem Kanton. Wir leiten Ihre Meldung sonst weiter.",
+   "Telefon, Internet und Post: Bitte melden Sie sich direkt beim Anbieter."
+  ]
+ },
+ "categories": [
+  {"key": "light", "name": "Beleuchtung", "help_text": "Lampe brennt nicht oder flackert"},
+  {"key": "road", "name": "Strasse, Trottoir und Weg", "help_text": "Schlagloch, lose Platte, Glatteis"},
+  {"key": "waste", "name": "Abfall", "help_text": "Voller Abfalleimer, liegen gelassener Abfall"},
+  {"key": "green", "name": "Spielplatz und Grünfläche", "help_text": "Defektes Spielgerät, abgebrochener Ast"},
+  {"key": "water", "name": "Brunnen und Wasser", "help_text": "Leck, verstopfter Schacht"},
+  {"key": "graffiti", "name": "Graffiti und Vandalismus", "help_text": "Besprayte Wand, zerstörte Bank"},
+  {"key": "sign", "name": "Schilder und Signale", "help_text": "Schild fehlt oder ist nicht lesbar", "department": "bauverwaltung"},
+  {"key": "other", "name": "Etwas anderes", "help_text": ""}
+ ],
+ "reports": [
+  {"category": "light", "day": 0, "time": "07:10", "place": [2665208, 1167510], "text": "Die Lampe bei der Brücke brennt seit gestern nicht mehr.", "contact": {"name": "Erika Muster", "email": "erika.muster@example.org", "phone": ""}},
+  {"category": "waste", "day": -1, "time": "18:35", "place": [2665129, 1167548], "text": "Neben dem Abfalleimer liegen drei Säcke. Ich glaube, die sind von Hans Muster am Beispielweg 11.", "seen": 2},
+  {"category": "green", "day": -3, "time": "15:20", "place": [2664986, 1167482], "status": "progress", "public_text": "Am Zaun beim Sportplatz ist ein Pfosten locker.", "answer": "Der Werkhof ersetzt den Pfosten diese Woche. Bis dahin ist die Stelle abgesperrt.", "seen": 4},
+  {"category": "road", "day": -5, "time": "11:05", "place": [2665061, 1167394], "status": "progress", "public_text": "Schlagloch am Rand der Strasse, etwa 30 cm breit.", "answer": "Wir flicken das Loch, sobald es trocken ist.", "seen": 1},
+  {"category": "sign", "day": -8, "time": "16:40", "place": [2665153, 1167412], "status": "passed_on", "closed": -6, "public_text": "Das Schild an der Hauptstrasse ist verbogen.", "answer": "Das ist eine Kantonsstrasse. Wir haben die Meldung dem Kanton geschickt."},
+  {"category": "water", "day": -9, "time": "08:15", "text": "Aus dem Schacht läuft Wasser über den Weg.", "words": "Fussweg am Bach, unterhalb der Mühle", "status": "done", "closed": -7, "answer": "Der Schacht war verstopft und ist jetzt gereinigt."},
+  {"category": "light", "day": -14, "time": "20:50", "place": [2664927, 1167578], "status": "done", "closed": -11, "public_text": "Die Lampe flackert.", "answer": "Wir haben das Leuchtmittel ersetzt.", "seen": 3},
+  {"category": "other", "day": -2, "time": "12:00", "place": [2665100, 1167450], "is_public": false, "status": "no_action", "closed": -1, "text": "Mein Nachbar mäht am Sonntag den Rasen.", "answer": "Das ist kein Schaden an einer öffentlichen Anlage. Bitte sprechen Sie zuerst miteinander."}
+ ]
+}

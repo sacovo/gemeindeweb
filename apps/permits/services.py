@@ -7,9 +7,10 @@ from contextlib import contextmanager
 from pathlib import PurePath
 
 from django.conf import settings
+from django.core.cache import cache
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import DatabaseError, transaction
-from django.db.models import Sum
+from django.db.models import BigIntegerField, Case, F, Sum, When
 from django.utils import timezone
 
 from apps.core.models import SiteConfig
@@ -163,7 +164,9 @@ def _check_size(dossier, size):
 
 
 def _check_room(size):
-    total = DossierFile.objects.aggregate(total=Sum("size"))["total"] or 0
+    """Counts what has arrived. Announcing files costs nothing, so it must not take the space of others."""
+    arrived = Case(When(is_complete=True, then=F("size")), default=F("parts") * storage.PART)
+    total = DossierFile.objects.aggregate(total=Sum(arrived, output_field=BigIntegerField()))["total"] or 0
     if not storage.has_room(size) or total + size > settings.PERMITS_MAX_BYTES:
         raise Refused(FULL, 507)
 
@@ -175,8 +178,11 @@ FULL = (
 WRONG_TYPE = "Diese Datei ist kein PDF, JPG oder PNG. Speichern Sie Pläne als PDF, Fotos als JPG."
 
 
+@transaction.atomic
 def begin_upload(dossier, name, size, slot, mark=""):
     """Starts an upload, or finds the same one again after an interruption."""
+    # Waits while the dossier is being sent. A file that slips in would be missing in what was sent.
+    dossier.status = Dossier.objects.select_for_update().values_list("status", flat=True).get(pk=dossier.pk)
     if not may_upload(dossier):
         raise Refused("Dieses Dossier ist schon gesendet.", 409)
     mark = hashlib.sha256(f"{mark}:{name}:{size}:{slot}".encode()).hexdigest()
@@ -192,7 +198,7 @@ def begin_upload(dossier, name, size, slot, mark=""):
     return file
 
 
-def add_part(dossier, file_pk, index, data):
+def add_part(dossier, file_pk, index, data, until=None):
     """Returns the file. Parts arrive in order; one that is there already does no harm."""
     if not may_upload(dossier):
         raise Refused("Dieses Dossier ist schon gesendet.", 409)
@@ -204,6 +210,7 @@ def add_part(dossier, file_pk, index, data):
             raise Wait(file.parts)
         wrong = index == 0 and not uploads.detect(data[:16])[0]
         if not wrong:
+            _check_room(len(data))
             try:
                 storage.write(file, index, data)
             except storage.Full as error:
@@ -217,23 +224,23 @@ def add_part(dossier, file_pk, index, data):
         remove_file(dossier, file)
         raise Refused(WRONG_TYPE, 415)
     if file.parts == storage.parts_of(file.size):
-        _finish_upload(file)
+        _finish_upload(file, until)
     return file
 
 
-def _finish_upload(file):
+def _finish_upload(file, until=None):
     digest = hashlib.sha256()
     for part in storage.read(file):
         digest.update(part)
     file.sha256, file.is_complete = digest.hexdigest(), True
-    file.info = inspection.inspect(storage.read(file))
+    file.info = inspection.inspect(storage.read(file), until)
     try:
         file.save(force_update=True)
     except DatabaseError as error:  # Removed or sent without it in the meantime
         raise Refused("Diese Datei wurde inzwischen entfernt.", 409) from error
 
 
-def add_whole(dossier, upload, slot):
+def add_whole(dossier, upload, slot, until=None):
     """An ordinary file field, for browsers without JavaScript. `upload` comes from LimitedUploadHandler."""
     if not may_upload(dossier):
         raise Refused("Dieses Dossier ist schon gesendet.", 409)
@@ -241,12 +248,12 @@ def add_whole(dossier, upload, slot):
         raise Refused("Die Datei ist zu gross. Ohne JavaScript sind 10 MB pro Datei und 30 MB zusammen möglich.", 413)
     _check_size(dossier, upload.size)
     if is_demo():
-        return _pretend(dossier, upload, slot)
+        return _pretend(dossier, upload, slot, until)
     file = begin_upload(dossier, upload.name, upload.size, slot, mark=f"{timezone.now()}")
     try:
         for index in range(storage.parts_of(upload.size)):
             upload.seek(index * storage.PART)
-            file = add_part(dossier, file.pk, index, upload.read(storage.PART))
+            file = add_part(dossier, file.pk, index, upload.read(storage.PART), until)
     except Refused as error:
         if DossierFile.objects.filter(pk=file.pk).exists():
             remove_file(dossier, file)
@@ -254,7 +261,7 @@ def add_whole(dossier, upload, slot):
     return file
 
 
-def _pretend(dossier, upload, slot):
+def _pretend(dossier, upload, slot, until=None):
     """Looks at the file, remembers name and size, and forgets the content."""
     content = upload.open().read()
     mime, ending = uploads.detect(content)
@@ -262,7 +269,7 @@ def _pretend(dossier, upload, slot):
         raise Refused(WRONG_TYPE, 415)
     file = DossierFile(size=upload.size, content_type=mime, requirement=_requirement(dossier, slot), is_complete=True)
     file.name = with_ending(clean_name(upload.name), mime, ending)
-    file.sha256, file.info = hashlib.sha256(content).hexdigest(), inspection.inspect([content])
+    file.sha256, file.info = hashlib.sha256(content).hexdigest(), inspection.inspect([content], until)
     dossier.demo_files.append(file)
     return file
 
@@ -350,7 +357,7 @@ def _snapshot(dossier, message=""):
     canonical = Snapshot.canonical(content)
     checksum = hashlib.sha256(canonical).hexdigest()
     document = render_pdf(content, checksum, now, number)
-    dossier.files.update(is_sent=True)
+    dossier.files.filter(pk__in=[f.pk for f in rows]).update(is_sent=True)
     return Snapshot.objects.create(
         dossier=dossier,
         number=number,
@@ -399,7 +406,13 @@ def supplement(dossier, message):
 def demo_pdf(dossier):
     content = content_of(dossier, files(dossier)) | {"number": 1, "sent_at": dossier.submitted_at.isoformat()}
     checksum = hashlib.sha256(Snapshot.canonical(content)).hexdigest()
-    return render_pdf(content, checksum, dossier.submitted_at)
+    # Nothing changes after sending, and drawing it is a lot of work for a click.
+    key = f"permits:demo-pdf:{checksum}"
+    document = cache.get(key)
+    if document is None:
+        document = render_pdf(content, checksum, dossier.submitted_at)
+        cache.set(key, document, demo.SECONDS)
+    return document
 
 
 def read_snapshot(snapshot):

@@ -40,21 +40,36 @@ class Answer:
     headers: dict = field(default_factory=dict)
 
 
-def _connect_public(address, timeout, source_address=None):
-    """Checked on the open connection, so that a name cannot point somewhere else a moment later."""
-    connection = socket.create_connection(address, timeout, source_address)
-    ip = ipaddress.ip_address(connection.getpeername()[0].partition("%")[0])
-    if not (getattr(ip, "ipv4_mapped", None) or ip).is_global:
-        connection.close()
+NAT64 = ipaddress.ip_network("64:ff9b::/96")
+
+
+def is_public(value):
+    ip = ipaddress.ip_address(value.partition("%")[0])
+    if ip.version == 6 and ip in NAT64:
+        ip = ipaddress.ip_address(int(ip) & 0xFFFFFFFF)  # Stands for the IPv4 address in its last part
+    ip = getattr(ip, "ipv4_mapped", None) or ip
+    return ip.is_global and not ip.is_multicast and not ip.is_reserved
+
+
+def connect_public(address, timeout, source_address=None):
+    """Looks the name up once, checks what came back and connects to exactly that, so nothing inside is ever touched."""
+    host, port = address
+    found = list(dict.fromkeys(row[4][0] for row in socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)))
+    if not found or not all(is_public(ip) for ip in found):
         raise OSError("not a public address")
-    return connection
+    for number, ip in enumerate(found, 1):
+        try:
+            return socket.create_connection((ip, port), timeout, source_address)
+        except OSError:
+            if number == len(found):
+                raise
 
 
 def _send(host, path, headers, timeout, limit):
     """One GET request. Tests replace this function."""
     deadline = time.monotonic() + timeout
     connection = http.client.HTTPSConnection(host, timeout=timeout, context=ssl.create_default_context())
-    connection._create_connection = _connect_public
+    connection._create_connection = connect_public
     try:
         connection.request("GET", path, headers=headers)
         # The time counts for the whole request, not for each piece of it.

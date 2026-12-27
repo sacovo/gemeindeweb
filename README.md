@@ -30,6 +30,7 @@ Entstanden ist es am 26. Dezember 2026. Für die erste Version brauchten KI-Agen
 - **Personendaten**: Wer etwas publiziert, sagt, ob es Personendaten enthält und wann sie gelöscht werden. Sieht der Text trotz «Nein» danach aus, fragt die Verwaltung einmal nach
 - **Was gilt für mein Grundstück?** (Modul): Zone, Schutzgebiete und Naturgefahren zu einer Adresse, aus amtlichen Quellen
 - **Räume und Hallen** (Modul): sehen, wann eine Halle frei ist, und sie anfragen. Die Gemeinde bestätigt, führt Serien wie das wöchentliche Training und sieht Konflikte
+- **Schaden melden** (Modul): defekte Lampe oder Schlagloch auf der Karte zeigen und sehen, was schon gemeldet ist. Text und Fotos sind erst öffentlich, wenn die Gemeinde sie freigibt
 - **Schulferien** (Modul): nächste Ferien, Feiertage und schulfreie Tage pro Schule, auch zum Abonnieren
 - **Baugesuche** (Modul): Voranfrage stellen oder ein Gesuch vorbereiten, mit Plänen, Vergleich mit der Bauordnung und PDF zum Unterschreiben
 - **Abstimmungsresultate** (Modul): eidgenössische und kantonale Resultate der eigenen Gemeinde, automatisch vom Bundesamt für Statistik
@@ -44,7 +45,7 @@ Jede Gemeinde schaltet nur die Module ein, die sie braucht. Die Website zählt k
 
 ![Übersicht der Verwaltung mit häufigen Aufgaben und offenen Punkten](.github/images/admin.png)
 
-Die Übersicht zeigt häufige Aufgaben und was Aufmerksamkeit braucht. Bei jeder Mitteilung steht, ob sie Entwurf, geplant, öffentlich oder abgelaufen ist. Wer etwas veröffentlicht oder hochlädt, muss sagen, ob Personendaten darin stehen, und wann sie gelöscht werden. Alle melden sich mit einem zweiten Faktor an und haben eine Rolle. Auf Wunsch veröffentlicht immer eine zweite Person. Einen neuen Abfallkalender liest das Programm aus dem PDF und zeigt die Unterschiede, auch ohne KI.
+Die Übersicht zeigt häufige Aufgaben und was Aufmerksamkeit braucht. Bei jeder Mitteilung steht, ob sie Entwurf, geplant, öffentlich oder abgelaufen ist. Wer etwas veröffentlicht oder hochlädt, muss sagen, ob Personendaten darin stehen, und wann sie gelöscht werden. Alle melden sich mit einem zweiten Faktor an und haben eine Rolle. Auf Wunsch veröffentlicht immer eine zweite Person. Den neuen Abfallkalender tippt man ein, zum Beispiel «jeden Dienstag», oder fügt ihn als Liste ein. Das Programm prüft ihn und zeigt die Unterschiede zum bisherigen.
 
 In der öffentlichen Demo ist dieser Bereich abgeschaltet; auf dem eigenen Computer lässt er sich ausprobieren.
 
@@ -81,15 +82,100 @@ docker compose exec web python manage.py createsuperuser
 
 Website: http://localhost:8090, Verwaltung: http://localhost:8090/admin/
 
+Die Verwaltung verlangt beim ersten Anmelden eine Authenticator-App als zweiten Faktor. Ist der Port besetzt, setzen Sie `PORT` in `.env`. Mails erscheinen lokal nur im Protokoll: `docker compose logs worker`.
+
 ## Für die eigene Gemeinde
 
-Pro Gemeinde läuft eine Installation. Kopieren Sie `demo/musterwil`, passen Sie die JSON-Dateien an und laden Sie den Ordner mit `load_commune`. Name, Farbe, Kontakt und Öffnungszeiten stehen in `site.json`. Danach pflegen Sie alles in der Verwaltung.
+Pro Gemeinde läuft eine Installation. Kopieren Sie `demo/musterwil`, zum Beispiel nach `demo/quellmatt`, und passen Sie die JSON-Dateien an. Der neue Ordner steht in `.gitignore` und kommt nicht in Ihr Repository: Sichern Sie ihn selbst.
+
+1. **Löschen, was nur zur Demo gehört:** `geo.json`, `geo/`, `votes.json`, `votes_bfs.json`, `permits.json`, `precheck.json` (erfundene Bauregeln), `notices.json`, `publications.json`, `politics.json`, `news.json`, `events.json`, `pages.json` und `media/`. Das alles erfassen Sie später in der Verwaltung. Nur `site.json` ist Pflicht.
+2. **Module wählen:** `modules` in `site.json` nennt sie. `votes.json`, `permits.json`, `rooms.json`, `school.json` und `mcp.json` schalten ihr Modul zusätzlich selbst ein. Löschen Sie auch diese Dateien, wenn Sie das Modul nicht wollen.
+3. **`site.json` ausfüllen:** Name, Kontakt, Öffnungszeiten (Wochentag 0 ist Montag) und Farbe. Sie muss auf Weiss gut lesbar sein. `example_place` löschen, bei `bfs_number` die eigene Nummer eintragen oder `null`.
+4. **Abteilungen, Themen, Dienstleistungen, Formulare und Abfall anpassen.** Die Dateien verweisen mit Kurznamen aufeinander: Aus «Gemeindebüro» in `departments.json` wird `gemeindebuero`. Suchen Sie am Schluss nach «Musterwil» und `example.org`.
+
+```sh
+docker compose exec web python manage.py load_commune demo/quellmatt --reset
+docker compose exec web python manage.py sync_roles
+```
+
+**`--reset` löscht alle Inhalte**, auch Einträge in Formularen. Beim ersten Mal braucht es das, sonst bleibt Musterwil daneben stehen. Danach pflegen Sie alles in der Verwaltung und laden den Ordner nicht mehr: Auch ohne `--reset` überschreibt er Änderungen und ersetzt alle Sammeltage.
+
+**Konten:** Unter «Benutzer» bekommt jede Person eine oder mehrere Rollen. Den zweiten Faktor richtet sie beim ersten Anmelden selbst ein. Verliert sie das Gerät und die Ersatzcodes: `python manage.py reset_2fa NAME`.
+
+**Vor dem Start der echten Website:** Unter «Gemeinde», «Einstellungen», den «Prototyp» ausschalten. Bis dahin steht oben «ist erfunden», und Suchmaschinen sind ausgesperrt. Ein Impressum gibt es nicht als Vorlage, legen Sie dafür eine Seite an.
 
 Für das Modul «Was gilt für mein Grundstück?» lassen Sie `geo.json` und den Ordner `geo` weg, tragen die BFS-Nummer ein und starten `python manage.py geo_update`. Danach laufen die Daten jede Nacht nach. Mit den erfundenen Daten der Demo fragt die Website nie bei Kanton oder Bund an, auch nicht nach Abstimmungsresultaten.
 
 Adressen auf `example.org` sind Platzhalter und führen zu einer Erklärung. Alte Adressen lassen sich auf neue Seiten weiterleiten.
 
-Für einen Server: `DEBUG=0`, ein zufälliger `SECRET_KEY`, `ALLOWED_HOSTS` und `CSRF_TRUSTED_ORIGINS` setzen, ein eigenes Datenbankpasswort wählen und einen Proxy mit TLS davorstellen. `compose.yaml` ist für die Entwicklung gedacht.
+### Auf einem Server
+
+`compose.yaml` ist nur für die Entwicklung. Für einen Server gibt es `compose.production.yaml`, mit Gunicorn, eigenen Volumes und Caddy, das die TLS-Zertifikate holt. Der Name der Website muss schon auf den Server zeigen, und die Ports 80 und 443 müssen offen sein. Mit Firewall, WAF, CrowdSec und verschlüsseltem Backup richtet [deploy/ansible](deploy/ansible/README.md) einen ganzen Server ein.
+
+```sh
+cp .env.example .env
+openssl rand -hex 32                          # SECRET_KEY
+openssl rand -base64 32 | tr '+/' '-_'        # FORMS_KEY
+openssl rand -hex 24                          # POSTGRES_PASSWORD
+```
+
+Tragen Sie die drei Werte und `DOMAIN=www.gemeinde.example` in `.env` ein, dazu die Angaben zum Mailserver. Ohne ihn verschickt die Website keine Bestätigungen, obwohl sie welche ankündigt. `.env` darf nur für Sie lesbar sein. Die übrigen Einstellungen für den Betrieb setzt die Compose-Datei.
+
+```sh
+alias gw='docker compose -f compose.production.yaml'
+gw build
+gw run --rm web python manage.py migrate
+gw run --rm web python manage.py load_commune demo/quellmatt
+gw run --rm web python manage.py sync_roles
+gw run --rm web python manage.py createsuperuser
+gw up -d
+```
+
+Der Ordner der Gemeinde muss vor `gw build` auf dem Server liegen, denn er kommt ins Image. Es braucht Docker Compose ab 2.23.1. Mit einem eigenen Proxy lassen Sie den Dienst `proxy` weg. Setzen Sie dann `X-Forwarded-Proto` und `X-Forwarded-For`. Die Website antwortet auf `127.0.0.1:8000`. Hat das Datenbankpasswort Sonderzeichen, gehören sie in der `DATABASE_URL` als `%40` und so weiter geschrieben.
+
+**Sichern.** Drei Dinge gehören dazu: die Datenbank, die Dateien und `.env`. Bewahren Sie `.env` getrennt auf. Ohne `FORMS_KEY` sind Formulareinträge und Baugesuche auch mit Backup verloren. Mit Schlüssel und Backup zusammen kann sie jeder lesen.
+
+```sh
+gw exec -T db pg_dump -U gemeinde -Fc gemeinde > db.dump
+gw run --rm -T --no-deps web tar -cz -C / media private > dateien.tar.gz
+```
+
+**Wiederherstellen**, in eine leere Installation mit derselben `.env` und derselben Version des Codes, ohne vorher `migrate` zu starten:
+
+```sh
+gw up -d --wait db
+gw exec -T db pg_restore -U gemeinde -d gemeinde --no-owner --exit-on-error < db.dump
+gw run --rm -T --no-deps web tar -xz -C / < dateien.tar.gz
+gw up -d
+```
+
+Prüfen Sie danach in der Verwaltung, ob sich ein Formulareintrag öffnen lässt. Einträge, deren Frist seit dem Backup abgelaufen ist, löscht die nächste Nacht.
+
+**Aktualisieren.** Zuerst sichern, dann:
+
+```sh
+git fetch --tags && git checkout v0.4.0       # die gewünschte Version
+gw build
+gw run --rm web python manage.py migrate
+gw run --rm web python manage.py sync_roles
+gw up -d
+```
+
+Was neu ist und welche Einstellungen dazukommen, steht in den [Releases](https://github.com/sacovo/gemeindeweb/releases). `sync_roles` legt neue Rollen an und lässt Ihre Anpassungen stehen.
+
+### Einstellungen
+
+Der Proxy muss jede Anfrage ganz entgegennehmen, bevor er sie weitergibt, und auch die Antwort zwischenspeichern. Sonst blockieren wenige langsame Verbindungen die ganze Website. In `compose.production.yaml` ist das eingerichtet. Für einen eigenen Proxy: nginx macht es von sich aus, dort genügt `client_max_body_size 40m`. Bei Caddy braucht es diese Angaben:
+
+```
+request_body {
+	max_size 40MB
+}
+reverse_proxy 127.0.0.1:8000 {
+	request_buffers 40MB
+	response_buffers 25MB
+}
+```
 
 | Einstellung | Wirkung |
 |---|---|
@@ -97,6 +183,7 @@ Für einen Server: `DEBUG=0`, ein zufälliger `SECRET_KEY`, `ALLOWED_HOSTS` und 
 | `ADMIN_ENABLED=0` | Schaltet die Verwaltung ab, für eine öffentliche Demo |
 | `FORMS_KEY` | Verschlüsselt die Einträge der Online-Formulare. Ohne Schlüssel lässt sich kein Formular veröffentlichen, und **ohne ihn sind Einträge verloren**. Getrennt vom Backup der Datenbank aufbewahren. Wechsel: neuen Schlüssel voranstellen, `neu,alt`, und den alten 180 Tage behalten, mit dem Modul Baugesuche so lange, bis alle älteren Dossiers gelöscht sind |
 | `TRUST_PROXY_HEADER=1` | Nötig hinter einem Proxy, der `X-Forwarded-For` setzt. Sonst zählen alle Besucher zusammen als eine Person, und Formulare sind nach 20 Einträgen pro Stunde gesperrt |
+| `SECURE_HSTS_SECONDS` | Browser rufen die Website so viele Sekunden lang nur noch über HTTPS auf, zum Beispiel 31536000 für ein Jahr. Erst setzen, wenn TLS sicher läuft: Es lässt sich nicht rasch zurücknehmen. Nicht nötig, wenn schon der Proxy diese Angabe macht |
 | `PRIVATE_ROOT` | Ordner für Pläne und Fotos der Baugesuche, verschlüsselt. Er braucht ein eigenes Volume, gehört ins Backup und nie in einen Ordner, den der Webserver ausliefert |
 | `PERMITS_MAX_GB` | So viel Platz dürfen alle Baudossiers zusammen brauchen, ohne Angabe 20 |
 | `SITE_URL`, `EMAIL_*`, `DEFAULT_FROM_EMAIL` | Mails über neue Einträge, siehe `.env.example` |
@@ -141,7 +228,31 @@ Vor dem Einschalten der Räume erfassen Sie Gebäude, Räume, Nutzergruppen und 
 - Anfragen brauchen `FORMS_KEY`. Ohne Schlüssel zeigt das Modul nur, was frei ist. Behalten Sie einen alten Schlüssel, bis die längste Serie abgelaufen und gelöscht ist
 - Private Links stehen in der Adresse. Schreiben Sie im Proxy keine Adressen unter `/raeume/anfrage/` und `/raeume/hauswart/` ins Protokoll
 - Die Migration legt die PostgreSQL-Erweiterung `btree_gist` an. Der Datenbankbenutzer braucht dafür das Recht `CREATE` auf der Datenbank
-- Bestehende Installationen starten einmal `python manage.py sync_roles`, damit die Rollen «Räume» und «Schulkalender» entstehen
+
+### Schaden melden
+
+Einwohnerinnen und Einwohner melden Schäden ohne Konto. Sie tippen auf die Karte, suchen eine Adresse oder beschreiben den Ort. Vor dem Senden sehen sie, was in der Nähe schon gemeldet ist.
+
+**Sofort öffentlich sind nur Kategorie, Ort und Stand.** Text und Fotos gibt jemand aus der Verwaltung frei, nach der Frage, ob Personendaten zu erkennen sind. Kontaktangaben sind freiwillig und nie öffentlich. Von Fotos bleibt nur eine Kopie ohne Angaben zu Ort, Zeit und Gerät.
+
+Vor dem Einschalten legen Sie unter «Schadenmeldungen» die Kategorien mit den zuständigen Stellen an und prüfen die Einstellungen:
+
+| Einstellung | Vorgabe |
+|---|---|
+| Neue Meldungen sofort zeigen | Ja. Ohne Häkchen erscheint eine Meldung erst, wenn Sie sie öffentlich zeigen |
+| Fotos möglich | Ja, höchstens drei |
+| Erledigte Meldungen zeigen | 30 Tage |
+| Meldungen löschen nach | 90 Tage nach dem Abschluss |
+| Kontakt spätestens löschen nach | 365 Tage nach Eingang, auch wenn die Meldung noch offen ist |
+
+- Karten, Luftbilder und Adressen brauchen die BFS-Nummer und einmal `python manage.py geo_update`, auch ohne das Modul «Was gilt für mein Grundstück?». Vorher fragt das Formular nur nach einer Beschreibung
+- Karten und Luftbilder holt der Server bei swisstopo und behält sie bis zu 180 Tage. Der Browser fragt nie dort an
+- Meldungen brauchen `FORMS_KEY`. Ohne Schlüssel zeigt das Modul nur, was schon gemeldet ist. Behalten Sie einen alten Schlüssel, bis alle älteren Meldungen gelöscht sind
+- Private Links stehen in der Adresse. Schreiben Sie im Proxy keine Adressen unter `/schaden-melden/stand/` ins Protokoll
+- Der Proxy muss Anfragen bis 35 MB durchlassen
+- Bestehende Installationen starten einmal `python manage.py sync_roles`, damit die Rolle «Schadenmeldungen» entsteht
+
+Die Demo zeigt Karten von Guttannen (© swisstopo) mit erfundenen Meldungen. Die Kartenbilder liegen in `demo/musterwil/geo` und stehen nicht unter der EUPL. Neu holen: `python manage.py snapshot_maps demo/musterwil`. Wer die Demo als Vorlage nimmt, löscht `maps.json` und in `reports.json` die Beispiele unter `reports`.
 
 ### 3D-Ansicht
 
@@ -163,7 +274,11 @@ python manage.py install_view3d https://…/view3d-782-2027-01-05.tar.gz --sha25
 
 ### KI-Hilfe für die Verwaltung
 
-Freiwillig und ausgeschaltet, bis ein Superuser sie unter «KI-Hilfe» einschaltet. Sie macht Vorschläge, entscheiden muss immer eine Person. Zwei Aufgaben gibt es: den neuen Abfallkalender aus einem PDF einlesen und eine Kurzbeschreibung für ein Geschäft vorschlagen. Der Abfallkalender lässt sich auch ganz ohne KI einlesen, einfügen oder tippen und mit dem bisherigen vergleichen.
+Freiwillig und ausgeschaltet, bis ein Superuser sie unter «KI-Hilfe» einschaltet. Sie macht Vorschläge, entscheiden muss immer eine Person. Zwei Aufgaben gibt es: den neuen Abfallkalender aus einem PDF einlesen und eine Kurzbeschreibung für ein Geschäft vorschlagen. Ohne KI tippen Sie den Abfallkalender ein oder fügen ihn als Liste ein. Beides prüft das Programm und vergleicht es mit dem bisherigen.
+
+**Ein PDF ohne KI einzulesen ist nur ein Versuch.** Er passt für deutsche Kalender mit einer Tabelle voller Daten, etwa Monate gegen Abfallarten. Kalenderblätter mit Symbolen oder Farben, Bilder und Merkblätter in mehreren Spalten liest das Programm nicht; meistens merkt es das und sagt es. In einem Test mit zwölf Kalendern, die es nicht kannte, fand es 22 % der Termine. Seither liest es Tabellen besser und lässt Unsicheres eher weg, neu gemessen ist das aber nicht.
+
+Angekreuzt ist ohne KI nur, was ein früheres Jahr auf der Website bestätigt: gleiche Abfallart und Zone, gleiche Wochentage, gleich viele Tage. Alles andere kreuzen Sie an, nachdem Sie es mit dem Kalender verglichen haben. Ob es mit einem KI-Anbieter besser geht, ist nicht gemessen.
 
 Jeder Anbieter mit einer Schnittstelle im Format von OpenAI ist möglich, auch ein eigener Server mit Ollama oder llama.cpp. Für Scans kann ein Dokumentleser dazukommen (Format von Mistral OCR). Schlüssel stehen nur in der Umgebung.
 

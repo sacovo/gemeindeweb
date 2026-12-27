@@ -112,6 +112,14 @@ body:has(.tal) .foot{position:relative;z-index:1}
   .height b{display:block;font-size:1.2rem}
   .live a{font-size:.95rem;padding-bottom:.25rem}
 }
-@media (max-width:26rem){.live a{font-size:.8rem}}
-@media print{.tal-sky,.course{display:none}.stop{min-height:0;padding:0}.stop+.stop{margin-top:1rem}.ask h1{color:#000;text-shadow:none}}
+@media (max-width:26rem){.course a{font-size:.8rem}}
+@media (max-width:24rem){.height{display:none}.course ul{flex-wrap:wrap}}
+/* little height, as with strong zoom or a phone on its side: the bar would cover what one reads */
+@media (max-height:26rem){:root{scroll-padding-bottom:1rem}.course{position:relative}}
+@media (forced-colors:active){
+  .sign:focus-visible{outline:3px solid Highlight;outline-offset:3px}
+  .course a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
+  .profile .line{stroke:CanvasText}
+}
+@media print{body:has(.tal){background:none}body:has(.tal) .head :is(.brand,.brand small){color:#000}.tal::before,.tal-sky,.course{display:none}.start>.wrap{gap:1rem}.board{box-shadow:none}.sign{filter:none}.stop{min-height:0;padding:0}.stop+.stop{margin-top:1rem}.ask h1{color:#000;text-shadow:none}}
 @media (max-width:56rem) and (max-height:42rem){.start>.wrap{gap:3rem}}

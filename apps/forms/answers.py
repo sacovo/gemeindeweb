@@ -12,10 +12,12 @@ from django.utils import timezone
 from django.utils.formats import date_format
 
 from . import uploads
-from .models import Upload
+from .models import MAX_OPTIONS, Upload
 
 KEPT_SALT = "forms.kept"
 DEFAULT_FILES = 3
+# Far above every limit of a field, so that people still see what they typed and how much too long it is.
+LONGEST_RAW = 20_000
 ADDRESS = [
     ("strasse", "Strasse und Hausnummer", "address-line1", "text", 120),
     ("plz", "PLZ", "postal-code", "numeric", 5),
@@ -24,11 +26,11 @@ ADDRESS = [
 
 
 def one_line(text):
-    return " ".join(re.sub(r"[\x00-\x1f\x7f]", " ", text).split())
+    return " ".join(re.sub(r"[\x00-\x1f\x7f]", " ", text[:LONGEST_RAW]).split())
 
 
 def many_lines(text):
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = text[:LONGEST_RAW].replace("\r\n", "\n").replace("\r", "\n")
     return re.sub(r"[\x00-\x09\x0b-\x1f\x7f]", " ", text).strip()
 
 
@@ -93,7 +95,7 @@ class Question:
         if self.kind == "address":
             self.raw = {name: one_line(post.get(f"{self.key}-{name}", "")) for name, *_ in ADDRESS}
         elif self.kind == "multi":
-            self.raw = [one_line(v) for v in post.getlist(self.key)]
+            self.raw = [one_line(v) for v in post.getlist(self.key)[: MAX_OPTIONS + 1]]
         elif self.kind == "file":
             removed = post.getlist(f"{self.key}-weg")
             for token in dict.fromkeys(post.getlist(f"{self.key}-datei")):
@@ -236,11 +238,19 @@ class Question:
         if self.required and not self.errors and not self.kept and not self.new:
             self.error(f"Bitte wählen Sie eine Datei: {self.label}")
 
+    def forget_files(self):
+        """New files that nobody has checked must not be stored. True if there were any."""
+        found, self.new = bool(self.new), []
+        return found
+
     def keep_files(self, form, store):
         """Browsers forget chosen files when a form comes back, so they stay on the server until it is sent.
 
         Without store (demo, draft) only the name is remembered, inside the page."""
         for file in self.new:
+            if store and not uploads.has_room(file.size):
+                self.error(uploads.FULL)
+                break
             name = uploads.stored_name(file)
             pk = uploads.store(file, form, self.key).pk if store else None
             token = signing.dumps([pk, form.pk, self.key, name, file.size], salt=KEPT_SALT)
@@ -393,12 +403,14 @@ class Entry:
         if not parent:
             return q.check()
         if parent.errors:
+            q.forget_files()
             return  # The earlier answer comes first. Until then nothing can be said about this one.
         chosen = parent.value if isinstance(parent.value, list) else [parent.value]
         q.shown = parent.shown and q.spec["show_if_value"] in chosen
         if q.shown:
             q.check()
         elif q.filled:
+            q.forget_files()
             q.error(
                 f"«{q.label}» gilt nur, wenn bei «{parent.label}» die Antwort «{q.spec['show_if_value']}» "
                 "gewählt ist. Bitte leeren Sie das Feld oder ändern Sie die Antwort."
@@ -427,6 +439,11 @@ class Entry:
     def clear_errors(self):
         for q in self.questions:
             q.errors = []
+
+    def forget_files(self):
+        for q in self.questions:
+            if q.forget_files():
+                q.error("Bitte wählen Sie die Dateien nochmals.")
 
     def keep_files(self, store):
         for q in self.questions:

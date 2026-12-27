@@ -1,5 +1,6 @@
 {% load votes_tags %}
 <div id="abstimmungen-archiv">
+    <p class="vh" data-say>{{ history_count }} Vorlage{{ history_count|pluralize:"n" }} gefunden</p>
     {% for yr, items in history_years %}
         <h3 class="year">{{ yr }}</h3>
         <ul class="list">

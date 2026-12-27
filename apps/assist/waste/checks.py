@@ -4,11 +4,12 @@ STOP keeps a group from being applied, DOUBT marks it and it is not preselected,
 """
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 
 from .dates import MAIN, MONTHS, WEEKDAYS, holiday_near, holidays
 from .groups import families, iso, mentions, mentions_zone, weekly_days, whole_year
-from .source import IRREGULAR, SHEET
+from .source import FOREIGN, IRREGULAR, SHEET, SYMBOLS
 
 STOP, DOUBT, INFO = "stop", "doubt", "info"
 # "22.–26. März": a period, of which only the ends are printed
@@ -62,6 +63,20 @@ def check_group(group, groups, source, year, old=None, zones=()):
         findings += _old(group, old, year)
     if source.is_scan and not group.by_hand:
         findings.append(Finding(DOUBT, "Aus einem Bild gelesen. Vergleichen Sie jedes Datum mit der Seite."))
+    if FOREIGN in source.warnings and not group.by_hand:
+        findings.append(
+            Finding(DOUBT, "Nicht auf Deutsch, darum vielleicht unvollständig. Vergleichen Sie jeden Monat.")
+        )
+    if not group.by_hand:
+        cited = [line for line in source.lines if line.number in group.lines]
+        if any(line.mixed for line in cited):
+            findings.append(
+                Finding(
+                    DOUBT, "Nicht sicher, was hier zusammengehört. Passen die Termine zur Abfallart, und sind es alle?"
+                )
+            )
+        if SYMBOLS in source.warnings and not any(line.from_table for line in cited):
+            findings.append(Finding(DOUBT, "Der Kalender arbeitet mit Symbolen, darum fehlen hier vielleicht Termine."))
     if source.year and source.year != year:
         findings.append(Finding(DOUBT, f"Das Dokument scheint vom Jahr {source.year} zu sein."))
     order = {STOP: 0, DOUBT: 1, INFO: 2}
@@ -157,7 +172,7 @@ def _rhythm(group, source, year):
     for i, rule in enumerate(group.weekly):
         days = set(weekly_days(rule))
         for other in group.weekly[i + 1 :]:
-            together = any({rule["weekday"], other["weekday"]} <= line.weekdays() for line in lines)
+            together = any(line.names_both(rule["weekday"], other["weekday"]) for line in lines)
             if rule["weekday"] != other["weekday"] and together:
                 continue  # "Dienstag und Freitag"
             if days and set(weekly_days(other)) and rule["from"] <= other["to"] and other["from"] <= rule["to"]:
@@ -268,6 +283,12 @@ def _attribution(group, lines, printed, days, zones):
         if foreign:
             text = f"Diese Tage stehen in einer Zeile ohne «{group.type_name}»: {listed(foreign)}."
             result.append(Finding(DOUBT, text, tuple(foreign)))
+    for line in lines:
+        # "Häckseldienst | Die Christbäume werden am 12. Januar mitgenommen"
+        sentence = line.text.partition(" | ")[2]
+        others, own = families(sentence), families(group.type_name)
+        if line.dates and not line.from_table and own and others and not own & others:
+            result.append(Finding(DOUBT, "Neben dem Datum steht eine andere Abfallart. Gehört es dazu?"))
     named = {zone for zone in zones for line in lines if mentions_zone(zone, line.text)}
     if named and group.zone_name not in named:
         result.append(Finding(DOUBT, f"In der Quellzeile steht {' und '.join(sorted(named))}."))
@@ -296,6 +317,8 @@ def _weekly_source(group, lines):
         naming = [line for line in lines if rule["weekday"] in line.weekdays()]
         if not naming:
             result.append(Finding(DOUBT, f"In der Quellzeile steht kein {name}."))
+        elif not any(line.says_weekly(rule["weekday"]) for line in naming):
+            result.append(Finding(DOUBT, f"Gilt das wirklich jeden {name}? Die Quellzeile sagt es nicht ausdrücklich."))
         span = [rule["from"], rule["to"]]
         year = int(rule["from"][:4])
         by_table = any(span in line.ranges for line in naming)
@@ -305,7 +328,7 @@ def _weekly_source(group, lines):
             result.append(Finding(DOUBT, f"{text} Er steht so nicht im Dokument."))
         if not by_table and any(IRREGULAR.search(line.text) for line in naming):
             result.append(Finding(DOUBT, "Vielleicht nicht jede Woche: Lesen Sie die Quellzeile."))
-        ranges = [r for line in lines for r in line.ranges]
+        ranges = [r for line in lines for r in line.ranges if r != list(whole_year(year).values())]
         if whole and ranges:
             result.append(Finding(DOUBT, "Im Dokument gilt der Rhythmus nur für einen Teil des Jahres."))
         printed = {day for line in lines for day in line.days() if day.weekday() == rule["weekday"]}
@@ -346,6 +369,25 @@ def _old(group, old, year):
     elif before:
         result.append(Finding(INFO, "Der bisherige Kalender deckt nicht das ganze Jahr ab, die Anzahl sagt wenig."))
     return result
+
+
+def same_rhythm(before, after):
+    """Do two years have the same number of collections on the same weekdays?
+
+    A weekday comes 52 or 53 times a year, so a weekly or fortnightly collection may differ by one day per weekday,
+    and only that. With fewer than 24 days in the year (twice a month) every single one has to be there.
+    A day that a holiday has moved counts for its usual weekday, because holidays move from year to year.
+    """
+    old, new = _by_weekday(before), _by_weekday(after)
+    if not old or set(old) != set(new):
+        return False
+    few = min(len(before), len(after)) < 24
+    return all(abs(old[weekday] - new[weekday]) <= (0 if few else 1) for weekday in old)
+
+
+def _by_weekday(days):
+    usual = {day.weekday() for day in days if not holiday_near(day)} or {day.weekday() for day in days}
+    return Counter(min(usual, key=lambda w: min((w - day.weekday()) % 7, (day.weekday() - w) % 7)) for day in days)
 
 
 def used_days(group):

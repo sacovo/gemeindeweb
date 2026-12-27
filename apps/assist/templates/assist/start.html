@@ -1,20 +1,21 @@
 {% extends "assist/base.html" %}
 {% block step %}
-<form method="post" enctype="multipart/form-data" class="pb-form" novalidate>{% csrf_token %}<input type="hidden" name="way" value="pdf">
-<section aria-labelledby="way-pdf"><h2 id="way-pdf">Aus einem PDF</h2>
-<p>{% if writer %}Das Programm liest den Text hier auf dem Server. Die Zeilen mit Terminen ordnet eine KI den Abfallarten zu: <strong>{{ writer }}</strong>.{% else %}Das Programm liest den Text hier auf dem Server und sucht die Termine nach festen Regeln.{% endif %}</p>
-{% include "assist/_field.html" with field=pdf.file %}{% include "assist/_field.html" with field=pdf.year %}{% include "assist/_field.html" with field=pdf.personal several=True %}
-{% if pdf.use_reader %}{% include "assist/_field.html" with field=pdf.use_reader check=True %}<p class="pb-quiet">Dokumentleser: {{ reader }}. Er erhält das ganze Dokument. Vorher fragen wir Sie noch einmal.</p>{% endif %}
-<div class="pb-actions assist-gap"><button class="pb-button pb-primary">Einlesen</button></div></section></form>
+<form method="post" class="pb-form" novalidate>{% csrf_token %}<input type="hidden" name="way" value="hand">
+<section aria-labelledby="way-hand"><h2 id="way-hand">Eintippen</h2><p>Pro Abfallart geben Sie den Wochentag oder die einzelnen Daten ein. Für eine wöchentliche Abfuhr genügt eine Angabe, zum Beispiel «Dienstag». Das Programm prüft alles und vergleicht es mit dem bisherigen Kalender.</p>
+{% include "assist/_field.html" with field=hand.year %}
+<div class="pb-actions assist-gap"><button class="pb-button pb-primary">Eintippen</button></div></section></form>
 <form method="post" class="pb-form assist-gap" novalidate>{% csrf_token %}<input type="hidden" name="way" value="text">
-<section aria-labelledby="way-text"><h2 id="way-text">Text einfügen</h2><p>Der Text bleibt auf dem Server.</p>
+<section aria-labelledby="way-text"><h2 id="way-text">Liste einfügen</h2><p>Wenn Sie die Termine schon in Word, Excel oder einer Mail haben. Der Text bleibt auf dem Server.</p>
 {% include "assist/_field.html" with field=text.text %}
 <p class="pb-quiet">Zum Beispiel:</p><pre class="assist-example">Kehricht Dorf: jeden Dienstag, 30.03.2027 statt 29.03.2027
 Altpapier: 09.01.2027, 13.03.2027, 12.06.2027</pre>
 {% include "assist/_field.html" with field=text.year %}
-<div class="pb-actions assist-gap"><button class="pb-button">Text einlesen</button></div></section></form>
-<form method="post" class="pb-form assist-gap" novalidate>{% csrf_token %}<input type="hidden" name="way" value="hand">
-<section aria-labelledby="way-hand"><h2 id="way-hand">Von Hand erfassen</h2><p>Sie tippen die Termine ein, das Programm prüft sie und vergleicht mit dem bisherigen Kalender.</p>
-{% include "assist/_field.html" with field=hand.year %}
-<div class="pb-actions assist-gap"><button class="pb-button">Von Hand beginnen</button></div></section></form>
+<div class="pb-actions assist-gap"><button class="pb-button">Liste einfügen</button></div></section></form>
+<form method="post" enctype="multipart/form-data" class="pb-form assist-gap" novalidate>{% csrf_token %}<input type="hidden" name="way" value="pdf">
+<section aria-labelledby="way-pdf"><h2 id="way-pdf">Versuch mit einem PDF</h2>
+<p>Das passt für Kalender mit einer Tabelle voller Daten, zum Beispiel mit einer Zeile pro Monat und einer Spalte pro Abfallart. Symbole, Farben und Merkblätter mit mehreren Textspalten kann das Programm nicht lesen. Auch bei Tabellen macht es Fehler: Vergleichen Sie jeden Eintrag mit dem Kalender.</p>
+<p>{% if writer %}Das Programm liest den Text hier auf dem Server. Die Zeilen mit Terminen ordnet eine KI den Abfallarten zu: <strong>{{ writer }}</strong>.{% else %}Gelesen wird hier auf dem Server, nach festen Regeln und ohne KI.{% endif %}</p>
+{% include "assist/_field.html" with field=pdf.file %}{% include "assist/_field.html" with field=pdf.year %}{% include "assist/_field.html" with field=pdf.personal several=True %}
+{% if pdf.use_reader %}{% include "assist/_field.html" with field=pdf.use_reader check=True %}<p class="pb-quiet">Dokumentleser: {{ reader }}. Er erhält das ganze Dokument. Vorher fragen wir Sie noch einmal.</p>{% endif %}
+<div class="pb-actions assist-gap"><button class="pb-button">PDF versuchen</button></div></section></form>
 {% endblock %}

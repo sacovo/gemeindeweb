@@ -23,5 +23,11 @@ for (const embed of document.querySelectorAll("[data-embed]")) {
     }
     embed.classList.toggle("is-open", Boolean(frame));
   });
+  // Firefox and Safari do not tell the page that the cursor is inside a frame.
+  for (const type of ["blur", "focus"]) {
+    window.addEventListener(type, () => {
+      setTimeout(() => stage.classList.toggle("has-focus", Boolean(frame) && document.activeElement === frame));
+    });
+  }
   embed.classList.add("is-ready");
 }

@@ -57,7 +57,7 @@ def check_image(upload):
     _open(upload)
 
 
-def _to_srgb(image):
+def to_srgb(image):
     """Phones store other colour spaces. The profile is dropped with the rest, so convert first."""
     profile = image.info.get("icc_profile")
     mode = "RGBA" if image.mode in ("RGBA", "LA", "PA") or "transparency" in image.info else "RGB"
@@ -72,7 +72,7 @@ def _to_srgb(image):
 
 def resized(upload):
     """[(width, height, file)] from small to large. Only pixels survive: no EXIF, no location, no original."""
-    image = _to_srgb(ImageOps.exif_transpose(_open(upload)))
+    image = to_srgb(ImageOps.exif_transpose(_open(upload)))
     image.info.clear()
     widths = [w for w in WIDTHS if w < image.width] + [min(image.width, WIDTHS[-1])]
     result = []

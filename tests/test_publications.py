@@ -5,6 +5,7 @@ from datetime import timedelta
 
 import pytest
 from django.contrib.auth.models import Permission, User
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import connection
@@ -287,3 +288,23 @@ def test_draft_is_marked():
 def test_demo_has_issues(demo, client):
     page = client.get("/mitteilungen/ausgaben/").content.decode()
     assert page.count("Ausgabe ") >= 2
+
+
+def test_check_refuses_large_files_unread_and_has_a_limit(client, monkeypatch):
+    from apps.publications import views
+
+    class Unread:
+        def read(self, *args):
+            raise AssertionError("The body was read")
+
+        readline = read
+
+    url = reverse("issue_check")
+    facts = {"CONTENT_TYPE": "multipart/form-data; boundary=x", "HTTP_COOKIE": f"csrftoken={'a' * 32}"}
+    strict = Client(enforce_csrf_checks=True)
+    answer = strict.generic("POST", url, CONTENT_LENGTH=str(16 * 1024 * 1024), **{**facts, "wsgi.input": Unread()})
+    assert answer.status_code == 413 and "zu gross" in answer.content.decode()
+    assert strict.post(url, {}).status_code == 403
+    monkeypatch.setattr(views, "CHECKS_PER_HOUR", 1)
+    cache.clear()
+    assert [client.post(url).status_code for _ in range(2)] == [200, 429]

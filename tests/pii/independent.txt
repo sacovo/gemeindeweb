@@ -1,0 +1,563 @@
+### p1-12 private untouched
+HERZLICHE GRATULATION ZUR EISERNEN HOCHZEIT! AM 12. MAI FEIERN {n:WALTER} UND {n:KLARA TSCHUDI-GASSER} (JG. {b:1938} UND {b:1940}), {a:ROSENGASSE 19, 4499 BUCHENMOOS}, IHREN 65. HOCHZEITSTAG. DER GEMEINDERAT UND GEMEINDEPRÄSIDENT {o:H. P. STEINER} ÜBERBRINGEN DIE BESTEN WÜNSCHE UND EINEN BLUMENSTRAUSS VON BLUMEN GERBER.
+### p1-3 private untouched
+Einbürgerungsgesuche zuhanden der Gemeindeversammlung Föhrenbach vom 14. Mai 2026
+
+Folgende Personen haben das Gesuch um Aufnahme in das Gemeindebürgerrecht von Föhrenbach gestellt:
+
+Name | Geburtsdatum | Wohnadresse | Bisherige Staatsangehörigkeit
+{n:Thirunavukkarasu, Kavitha} | {b:09.11.1987} | {a:Mühleweg 23, 6299 Föhrenbach} | Sri Lanka
+{n:Ferreira da Silva Tiago} | {b:22.04.1994} | {a:Rebhalde 8a, 6299 Föhrenbach} | Portugal
+{n:Zielińska, Agnieszka} | {b:03.07.1981} | {a:Pestalozzistrasse 17, 6299 Föhrenbach} | Polen
+{n:Tesfay Gebremariam, Dawit} | {b:18.01.1999} | {a:Bahnhofstrasse 41, 6299 Föhrenbach} | Eritrea
+
+Allfällige Hinweise aus der Bevölkerung nimmt Gemeindeschreiber {o:Lukas Inauen} bis am 28. April 2026 schriftlich oder per E-Mail an kanzlei@foehrenbach.example entgegen.
+### p1-8 private untouched
+Herzliche Glückwünsche im Oktober – Gemeinde Kälberried
+
+Geburtstage:
+- 80. Geburtstag: {n:Ch. Bouchard}, geb. {b:02.10.1946}, {a:Seestrasse 62}
+- 85. Geburtstag: {n:Hedy Frei Käser}, geb. {b:11.10.1941}, {a:Obere Matt 4}
+- 90. Geburtstag: {n:W. Nowak}, geb. {b:19.10.1936}, Alterszentrum Birkenhof, {a:Birkenweg 10}
+
+Hochzeitsjubiläen:
+- Goldene Hochzeit (50 Jahre): {n:Dario} und {n:Silvia Bernasconi}, {a:Rebbergweg 27, 4199 Kälberried}
+- Diamantene Hochzeit (60 Jahre): {n:Josef} und {n:Vreni Imboden}, {a:Dorfstrasse 8}
+
+Falls Sie künftig keine Veröffentlichung Ihres Jubiläums im Gemeindeblatt wünschen, melden Sie dies bitte rechtzeitig der Einwohnerkontrolle bei {o:Beatrice Senn}.
+### p2-2 private untouched
+Fundbüro: Fundgegenstände im Monat Mai
+
+Folgende Gegenstände wurden auf der Gemeindekanzlei Hinterfeld abgegeben:
+– Kinderjacke dunkelblau, Gr. 128 (Turnhalle Dorf)
+– Schlüsselbund mit 3 Schlüsseln und Anhänger «FC Moosbach»
+– Portemonnaie braun mit Identitätskarte, lautend auf {n:Kandiah Tharshan}; der Eigentümer konnte bisher nicht erreicht werden
+– Lesebrille in rotem Etui, abgegeben von Frau {n:R. Schöni}
+– Damenvelo «Villiger», grau, ohne Schloss
+
+Gegenstände, die nicht innert sechs Monaten abgeholt werden, gehen an die Finderin oder den Finder oder werden einem Hilfswerk übergeben. Öffnungszeiten Kanzlei: Mo–Fr 8.00–11.30 Uhr.
+### p2-3 private untouched
+Schülerlauf Grabenhof 2026, Kategorie U14 gemischt, 2.4 km
+
+Rang | Name | Jg | Wohnort | Zeit
+1 | {n:Hasler Nino} | {b:2012} | Grabenhof | 8:04.3
+2 | {n:Gashi Arbnor} | {b:2013} | Grabenhof | 8:11.9
+3 | {n:da Silva Tiago} | {b:2012} | Unterbach | 8:26.0
+4 | {n:Wyrsch-Lötscher Lea} | {b:2012} | Ebnetswil | 8:30.4
+5 | {n:Tesfamariam Senait} | {b:2013} | Grabenhof | 8:41.7
+6 | {n:Bärtschi Jonas} | {b:2013} | Moosbach | 8:44.2
+7 | {n:Ferrari Giulia} | {b:2012} | Unterbach | 8:52.8
+DNF | {n:Schmid L.} | {b:2012} | Grabenhof | –
+### p2-4 private untouched
+Gemeinderat vergibt Sanierung der Wasserleitung Bachstrasse
+
+Der Gemeinderat hat an seiner letzten Sitzung die Sanierung der Wasserleitung in der Bachstrasse an die Bauunternehmung Käser AG vergeben (Fr. 184'300.–). Es gingen fünf Offerten ein. Die Arbeiten beginnen voraussichtlich am 12. April und dauern rund acht Wochen. In dieser Zeit ist die Bachstrasse zwischen der Einmündung Kirchweg und der Brücke nur einseitig befahrbar.
+
+Der Gemeinderat hat zudem das Gesuch von {n:Monika Zurbriggen}, {a:Egghalde 7}, um einen Beitrag an eine Hochstamm-Obstwiese mit Sorten wie Boskoop und Gravensteiner gutgeheissen. Sie erhält aus dem Naturschutzfonds Fr. 1'200.–. Die Malerarbeiten am Werkhof gehen an das Malergeschäft Ferraro & Söhne.
+### p3-10 private untouched
+Öffentliche Auflage — Gesuch um Reklamebewilligung in Tobelbrunn
+
+Gesuchstellerin: Optik & Hörberatung Meierhans GmbH, Marktplatz 4, 9489 Tobelbrunn
+Grundeigentümerschaft: {n:Verena} und {n:Hans-Rudolf Abegglen-Wyss}, {a:Berglistrasse 33, 9489 Tobelbrunn}
+Bauvorhaben: Montage eines beidseitig hinterleuchteten Fassadenauslegers (0.85 × 0.60 m) mit Markenschriftzug «Rodenstock» sowie einer unbeleuchteten Schaufensterbeschriftung am Gebäude Vers.-Nr. 412, Parzelle Nr. 207, Marktplatz 4
+Auflagefrist: 28. November bis 18. Dezember 2026 auf der Bauverwaltung Tobelbrunn (bauamt@tobelbrunn.example, Tel. 071 555 22 10, Sachbearbeiter {o:Sandro Castiglioni}). Begründete Einsprachen sind innert der Auflagefrist schriftlich an den Gemeinderat Tobelbrunn einzureichen.
+### p3-14 private untouched
+Gemäss Anzeige des Grundbuchamtes ging das unüberbaute Wieslandgrundstück Parzelle Nr. 519 am Römerhang in Weidenegg per 1. Dezember 2026 von {n:Elif Öztürk}, wohnhaft {a:Brunnmattstrasse 24, 3679 Weidenegg}, in das Alleineigentum von {n:Dragan Kovačević}, wohnhaft {a:Lindenhof 3, 6469 Felsmatt}, über.
+### p3-18 private untouched
+Gleich zwei junge Erwachsene aus Felsmatt haben ihre Berufslehre diesen Sommer im Ehrenrang mit einer Gesamtnote über 5.3 abgeschlossen und dafür die kommunale Anerkennungsprämie von je 300 Franken erhalten. {n:Fatma Yilmaz} ({a:Birkenweg 5, 6469 Felsmatt}) erzielte als Laborantin EFZ Fachrichtung Chemie die herausragende Note 5.6; {n:Leandro Pereira dos Santos} ({a:Mühlegasse 14, 6469 Felsmatt}) schloss seine Ausbildung zum Zimmermann EFZ mit 5.4 ab. An der kleinen Feier im Singsaal überreichten Gemeindepräsidentin {o:Rita von Rotz} und Kreisschulleiter {o:Stefan Hugentobler} die Urkunden. {n:Fatma} beginnt im Herbst ein Teilzeitstudium an der Fachhochschule, während {n:Leandro} bereits auf einer Baustelle im Nachbardorf im Einsatz steht.
+### p4-1 private untouched
+Zur geplanten Sanierung der Dorfstrasse
+
+Es kann doch nicht sein, dass wir Anwohner aus der Zeitung erfahren, was vor unserer Haustür passiert! Ich wohne seit 41 Jahren am Rebweg und habe in dieser Zeit schon drei Baustellen miterlebt, aber noch nie hat jemand vorher angeklopft. Der Gemeinderat soll uns bitte vor dem Entscheid an einen Tisch holen, sonst gibt es Einsprachen.
+
+{n:Hanspeter Zbinden-Rüegg}, {a:Rebweg 7, Rütiswil}
+
+### p4-13 private untouched
+hallo zusammen, melde mich wegen dem fundhund. hab ihn am sonntag bei der sagi gefunden, brauner kleiner mit weissem fleck, kein halsband. frau {n:berisha} hat gesagt sie kennt ihn evtl. ruft mich an oder schreibt: {p:0795551187} oder {n:arben.berisha}@... nein quatsch das ist die nummer von {n:Fatma Kaya}, also meine. danke!!
+### p5-3 private untouched
+Zivilstandskreis Wattenikon – Trauungen im März 2026 (Lokal: Schlosskapelle Wattenikon / Apéro im Gasthof Linde)
+Datum	Eheleute	Wohnort nach Trauung
+06.03.2026	{n:Arben} und {n:Liridona Krasniqi}	Wattenikon
+13.03.2026	{n:Tiago Oliveira dos Santos} / {n:Camille Bovay}	Brügelsdorf
+20.03.2026	{n:Priya Balachandran} / {n:Marc Pelletier}	Wattenikon
+27.03.2026	{n:K. H. Meier-Kopp} / {n:Elena Petrović}	Mösliwil
+### p5-5 private untouched
+MITTEILUNG KINDES- UND ERWACHSENENSCHUTZBEHÖRDE (KESB)
+
+GEMÄSS VERFÜGUNG VOM 18.02.2026 WURDE FÜR {n:KAMINSKI, PIOTR}, JG. {b:1954}, {a:DORFMATT 12, 9204 KÖNIGSWIL}, EINE VERTRETUNGSBEISTANDSCHAFT MIT VERMÖGENSVERWALTUNG (ART. 394/395 ZGB) ERRICHTET.
+
+ALS BEISTÄNDIN ERNANNT: {o:SILVIA CATHOMEN}, AMTSBEISTANDSCHAFT KÖNIGSWIL.
+ZUSTÄNDIGE PRÄSIDENTIN: {o:URSULA ZOBRIST}.
+
+DRITTMITTEILUNGEN BETREFFEND DIE FINANZIELLE VERTRETUNG SIND AN DIE AMTSSTELLE ZU RICHTEN.
+### p1-1 private seen
+Gemeinde Sägenwil – Öffentliche Planauflage
+
+Bauherrschaft: {n:Besim} und {n:Flutura Krasniqi}, {a:Haldenweg 14, 8991 Sägenwil}
+Projektverfasser: Keller & Söhne Architekten AG, Sachbearbeitung {o:Reto Baumann}
+Bauvorhaben: Ersatz der bestehenden Ölheizung durch eine aussen aufgestellte Luft-Wasser-Wärmepumpe (Marke Stiebel Eltron)
+Grundstück: Parzelle Nr. 318, Wohnzone W2
+
+Die Gesuchsunterlagen liegen während 20 Tagen bei der Bauverwaltung am Dorfplatz 1 öffentlich auf. Auskünfte erteilt Bauverwalterin {o:Claudia Moser} unter Tel. 041 555 40 12. Schriftliche und begründete Einsprachen sind innert der Auflagefrist beim Gemeinderat Sägenwil einzureichen.
+### p1-2 private seen
+Der Gemeinderat Dornikon gratuliert Frau {n:Margrit von Allmen-Bühlmann} (geb. {b:14.02.1936}), wohnhaft an der {a:Gartenstrasse 5}, ganz herzlich zum 90. Geburtstag und wünscht ihr weiterhin viel Freude und Gesundheit.
+### p1-4 private seen
+Wir nehmen Abschied von
+
+{n:Gian-Luca Cattaneo}
+geboren am {b:27. Mai 1941}
+
+Er ist am 19. November 2026 im Pflegezentrum St. Martin friedlich eingeschlafen. Die Urnenbeisetzung findet am Freitag, 27. November 2026, um 14.00 Uhr auf dem Friedhof Mooriken statt; anschliessend folgt die Abdankungsfeier in der Kirche St. Peter unter der Leitung von Pfarrerin {o:Sibylle Gschwend}.
+
+Traueradresse: {n:Rosa Cattaneo}, {a:Lindenhofweg 9, 3199 Mooriken}
+
+Anstelle von Blumen bitten wir um eine Spende an die Stiftung Kinderhilfe, PC 30-44819-2, Vermerk «{n:Gian-Luca Cattaneo}».
+### p2-1 private seen
+Gemeinde Oberwilen-Hasli
+Auszug aus dem Protokoll der 14. Sitzung vom 3. Juni 2026
+Vorsitz: {o:Ruth Gubler-Zbinden}, Gemeindepräsidentin
+Protokoll: {o:Marco Ineichen}, Gemeindeschreiber
+
+Traktandum 5: Baugesuch Gartenhaus, Parzelle 1182
+Gesuchsteller ist {n:Dragan Petrović}, {a:Lindenweg 14}. Gegen das Projekt hat {n:Elisabeth Ammann-Vogt}, {a:Lindenweg 16}, Einsprache erhoben. Sie rügt, der Grenzabstand werde nicht eingehalten. Der Bauverwalter {o:Thomas Ritz} hat vor Ort nachgemessen. Der Abstand beträgt 2.10 m statt der vorgeschriebenen 2.50 m.
+
+Beschluss:
+1. Das Baugesuch wird zur Überarbeitung zurückgewiesen.
+2. Der Gesuchsteller wird eingeladen, bis 30. Juni 2026 einen angepassten Situationsplan einzureichen.
+3. Die Einsprecherin wird über diesen Entscheid schriftlich orientiert.
+### p2-6 private seen
+Aus der Schule Matt
+
+Nach 31 Jahren im Schuldienst tritt {o:Heidi Zgraggen} Ende Schuljahr in den Ruhestand. Generationen von Erstklässlerinnen und Erstklässlern haben bei ihr lesen und schreiben gelernt. Ihre Klasse übernimmt ab August {o:Nicolas Gaillard}, der bisher in Unterbach unterrichtet hat. «Wir verlieren eine erfahrene Kollegin und gewinnen einen engagierten neuen Kollegen», sagt Schulleiterin {o:Andrea Kälin Schuler}.
+
+Erfreuliches gibt es auch vom kantonalen Mathematik-Wettbewerb: {n:Aleksandra Wiśniewska} aus der 6b erreichte den 3. Platz. {n:Thivya Sivakumar} und {n:Noah Gwerder} erhielten ein Diplom. Wir gratulieren!
+### p2-9 private seen
+fundsache!! am sonntag nach dem dorffest beim festzelt gefunden: schwarzes samsung handy mit roter hülle und ein kinderrucksack (paw patrol). wer vermisst?? bitte melden bei {n:hans-ruedi käch} tel {p:079 555 88 03} oder einfach vorbeikommen {a:mattenweg 9}. sonst bring ichs nächste woche aufs fundbüro gemeinde
+### p3-1 private seen
+Der Gemeinderat Bärenmoos gratuliert {n:Margrit} und {n:Hans-Ulrich Nyffenegger} an der {a:Rainhalde 6, 3549 Bärenmoos} herzlich zur diamantenen Hochzeit, zu welcher Gemeindepräsidentin {o:Regula Brunner Kälin} dem Jubelpaar heute Vormittag persönlich die Glückwünsche sowie ein Präsent überbrachte.
+### p3-3 private seen
+Eigentumsübertragungen Oktober / November 2026 in der Gemeinde Steigwilen:
+
+Grundstück | Fläche / Objekt | Veräussernde Partei | Erwerbende Partei
+GB-Nr. 618, Flur «St. Martinsacker» | 2'410 m², Wiesland | {n:Alois Brülisauer}, {a:Hinterdorf 3, 8579 Steigwilen} | Hugentobler Holzbau AG, Sägereistrasse 11, 8579 Steigwilen
+GB-Nr. 1204, Gottfried-Keller-Weg 2 | 685 m², Lagerhalle | Erbengemeinschaft des {n:Karl Zbinden}, p.A. {n:Ruth Zbinden-Keller}, {a:Birkenhalde 19, 8549 Krähenriet} | {n:Emre} und {n:Ayse Demirci}, {a:Bahnhofmatte 8, 8579 Steigwilen}
+GB-Nr. 935, Rebberg «Kaiserhalde» | 890 m², Reben | {n:Giov. De Luca}, {a:Haldenrain 27, 8219 Rebhalden} | {n:Katarzyna Kowalska}, {a:Sonnenbergstrasse 44, 8579 Steigwilen}
+### p3-6 private seen
+Vier Jugendliche aus Surbrugg haben diesen Sommer ihr Qualifikationsverfahren erfolgreich gemeistert. Bildungsverantwortliche Gemeinderätin {o:Claudia Kellerhals Studer} durfte am vergangenen Freitag anlässlich des Sommerapéros folgende junge Berufsleute ehren:
+
+• {n:Priyatharsini Tharmalingam} (Jg. {b:2006}, {a:Weidenweg 4}), Kauffrau EFZ, Lehrbetrieb Treuhand Wyss & Partner AG
+• {n:Gonçalo Pereira da Costa} (Jg. {b:2005}, {a:Dorfmatte 17}), Automobil-Mechatroniker EFZ Fachrichtung Nutzfahrzeuge (Spezialisierung Mercedes-Benz), Lehrbetrieb Nutzfahrzeugtechnik Surbrugg AG
+• {n:Senait Gebremedhin} (Jg. {b:2007}, {a:Schulrain 9}), Fachfrau Gesundheit EFZ, Lehrbetrieb Pflegezentrum St. Anna
+• {n:Gian-Marco Inderbitzin} (Jg. {b:2006}, {a:Obermatt 2}), Gärtner EBA Baumschule (Vertiefungsarbeit zum Hochstamm-Apfel «Jakob Lebel»), Lehrbetrieb Baumschule Rickenbach GmbH
+
+Wir wünschen allen vier Lehrabgängerinnen und Lehrabgängern viel Freude im Berufsleben!
+### p4-2 private seen
+Für die vielen Zeichen der Anteilnahme, die Blumen, Karten und die stillen Händedrücke beim Abschied von unserem lieben Vater und Grossvater {n:Alois Tresch} danken wir von Herzen. Ein besonderer Dank gilt Pfarrer {o:Markus Gisler} für die tröstenden Worte, dem Team der Spitex Oberes Tal sowie dem Musikverein für das Spiel am Grab.
+
+Die Trauerfamilie:
+{n:Verena Tresch-Gisler}
+{n:Reto Tresch} mit {n:Ana} und den Kindern
+
+Niederrohrbach, im November
+### p4-4 private seen
+GR-Sitzung 12.3., 19.30 Uhr, Sitzungszimmer
+Anw.: Gemeindepräsident {o:Ruedi Anderegg}, Vize {o:Katharina Schmid}, GR {o:Beat Tschudi}, {o:Mirjam Bühlmann}; Prot. {o:Peter Hunkeler}
+Entschuldigt: {o:L. Wicki}
+
+– Trakt. 1: Protokoll 5.2. genehmigt, einstimmig
+– Trakt. 2: Baugesuch Fam. {n:Dos Santos}, {a:Hauptstr. 22}, Wintergarten. Einsprache {n:Küng} abgewiesen, Rechtsmittel an Regierungsstatthalteramt.
+– Trakt. 3: Kredit Feuerwehrmagazin, Fr. 84'000.–, genehmigt 4:1
+– Trakt. 4: Div. Hundetaxe, Mahnung an {n:J. Zbinden} erneut versenden
+Schluss 21.10 Uhr
+### p5-1 private seen
+In der Gemeinde Rümlisbach wurde am {b:14. März 2026} {n:Lukas} als Sohn von {n:Mirjam} und {n:Daniele Bernasconi-Keller} geboren.
+### p5-2 private seen
+Todesfall in der Gemeinde Haldenried
+
+Am 2. April 2026 ist {n:Margrit Zwyssig-Nyffenegger}, geboren am {b:9. Oktober 1938}, ehemals wohnhaft am {a:Brunnerweg 14, 6289 Haldenried}, verstorben. Die Abdankungsfeier findet am Donnerstag, 9. April 2026, um 14.00 Uhr in der reformierten Kirche Haldenried statt und wird von Pfarrerin {o:Salome Hägeli} geleitet. Im Sinne der Verstorbenen wird anstelle von Kränzen um Berücksichtigung von Blumen Rose oder des Bestattungsdienstes Gerber AG gebeten.
+### o1-13 official untouched
+Während der Sommerferien von Pfarrer {o:Lukas Frei} übernimmt Seelsorgerin {o:Giulia Marchetti} die amtlichen Stellvertretungen und Beerdigungsdienste in der Pfarrei Niederbach.
+### o1-2 official untouched
+Gemeinderat Tannhalden – Legislatur 2026–2030
+
+Amt | Name | Partei | Ressort | Tel. Gemeinde
+Gemeindepräsident | {o:Hanspeter Wyss} | FDP | Präsidiales, Finanzen | 052 555 10 01
+Vizepräsidentin | {o:Flutura Berisha-Hoxha} | SP | Bildung, Kultur | 052 555 10 02
+Gemeinderat | {o:Matteo Bernasconi} | Mitte | Hochbau, Raumplanung | 052 555 10 03
+Gemeinderätin | {o:Céline Rochat-Bovet} | GLP | Soziales, Alter | 052 555 10 04
+Gemeinderat | {o:Pradeepan Sivakumar} | parteilos | Tiefbau, Werke, Umwelt | 052 555 10 05
+### o1-5 official untouched
+werkhof gemiende unterhalden:ab sofort gilt der neue piketplan für den winterdienst. leitung werkbetrieb:{o:reto gasser},tel.062 555 41 10. stellvertrettung schneeräumung:{o:marco pellegrini} und {o:ilija stojanovic},erreichbar über pikettnummer werkhof 062 555 41 99 oder werkhof@unterhalden.example. bitte strassenmeldungen ausschliesslich an die piketnummer richten.
+### o1-9 official untouched
+Für den vakanten Sitz im Gemeinderat Schattenwil ging innert Frist lediglich ein gültiger Wahlvorschlag ein, weshalb {o:Afrim Bajrami} als in stiller Wahl gewählt erklärt wird. Das Wahlbüro unter der Leitung von {o:Monika Siegenthaler} hat das Ergebnis am 14. Oktober formell bestätigt.
+### o2-11 official untouched
+Erweiterung Schulanlage Feldmoos: Rohbau steht
+
+Nach knapp neun Monaten Bauzeit ist der Rohbau des neuen Klassentrakts fertig. Am 4. Dezember feierten Baukommission, Lehrpersonen und Handwerker die Aufrichte. Baukommissionspräsident {o:Gian-Reto Caduff} zeigte sich erleichtert: Trotz des nassen Frühlings liege man im Zeitplan, und die Kosten bewegten sich innerhalb des bewilligten Kredits von 7,8 Millionen Franken.
+
+Der Holzbau mit sechs Klassenzimmern, zwei Gruppenräumen und einer Tagesstruktur soll auf das Schuljahr 2027/28 bezugsbereit sein. Architektin {o:Fabienne Grandjean} vom Büro atelier pré AG erklärte den Anwesenden, weshalb die Fassade aus unbehandelter Weisstanne bewusst grau werden darf.
+
+Schulleiterin {o:Daniela Bianchi} freut sich vor allem auf mehr Platz: «Seit drei Jahren unterrichten zwei Klassen im Provisorium. Das hat nun bald ein Ende.» Im Frühling folgen Innenausbau und Umgebungsarbeiten. Während dieser Zeit bleibt der Pausenplatz Süd gesperrt.
+### o2-12 official untouched
+Gemeindeverwaltung Seewilen – Direktwahl
+
+Abteilung	Name	Telefon	E-Mail
+Gemeindeschreiber	{o:Thomas Wüthrich}	031 555 20 01	thomas.wuethrich@seewilen.example
+Einwohnerdienste	{o:Lejla Hodžić}	031 555 20 10	einwohner@seewilen.example
+Finanzen/Steuern	{o:João Pereira da Silva}	031 555 20 20	finanzen@seewilen.example
+Bauverwaltung	{o:Marc-Antoine Rossier}	031 555 20 30	bau@seewilen.example
+Soziale Dienste	{o:Priya Selvarajah}	031 555 20 40	soziales@seewilen.example
+Werkhof	{o:Bruno Kälin}	079 555 47 15	werkhof@seewilen.example
+### o2-14 official untouched
+Nach 34 Jahren in den Ruhestand
+
+Ende Januar verlässt uns ein Urgestein: Werkhofchef {o:Ernst Stucki} geht in Pension. 1993 als Strassenarbeiter eingetreten, übernahm er 2008 die Leitung des Werkhofs. In seine Zeit fallen der Neubau des Werkhofgebäudes an der Industriestrasse, die Umstellung auf elektrische Kleinfahrzeuge und unzählige Winternächte auf dem Schneepflug. Wer im Dorf eine verstopfte Rinne oder eine kaputte Sitzbank meldete, konnte sicher sein, dass «dr Ernscht» sich noch am gleichen Tag darum kümmerte.
+
+Gemeindepräsident {o:Marc-André Favre} würdigte an der Personalfeier vor allem die Verlässlichkeit von {o:Stucki}: «Er hat nie viel Aufhebens um seine Arbeit gemacht, aber man hat sie überall gesehen.»
+
+Die Nachfolge tritt per 1. Februar {o:Besnik Rexhepi} an, der seit 2015 als Stellvertreter im Werkhof tätig ist. Der Gemeinderat und das ganze Verwaltungsteam wünschen {o:Ernst Stucki} alles Gute für den neuen Lebensabschnitt.
+### o2-18 official untouched
+Sicher unterwegs zu Hause – Sturzprävention im Alter
+
+Ein Sturz ist schnell passiert, und die Folgen können das selbständige Wohnen gefährden. Am öffentlichen Vortrag der Spitex Mettlenbach zeigen die Physiotherapeutin {o:Valentina Esposito-Huber} und der Pflegeexperte {o:Senthuran Thevarajah}, wie man Stolperfallen in der Wohnung erkennt, welche Hilfsmittel sich bewähren und mit welchen einfachen Übungen man Kraft und Gleichgewicht trainiert.
+
+Mittwoch, 27. Januar 2027, 14.30 Uhr
+Kirchgemeindehaus Mettlenbach, grosser Saal
+Eintritt frei, anschliessend Kaffee und Kuchen
+
+Pfarrerin {o:Regula Baumgartner-Lopes} stellt zum Schluss den neuen Besuchsdienst der Kirchgemeinde vor. Anmeldung erwünscht bis 22. Januar bei der Spitex, Tel. 055 555 30 70.
+### o1-1 official seen
+Per 1. August übernimmt {o:Dragan Kovačević} die Leitung der Gemeindekanzlei Wiesbüel von {o:Nadia Baumann}, die nach siebzehn Amtsjahren in den Ruhestand tritt.
+### o1-3 official seen
+Baukommission Bächliwil – Sitzung Nr. 07/2026, 19. Mai, 18.30 Uhr, Sitzungszimmer 2
+Anw.: {o:R. Kälin} (Präs.), {o:M. Ferreira}, {o:S. Zgraggen} (Protokoll), {o:T. Markovic} (Bauverwalter)
+Entsch.: {o:L. Cattaneo}
+
+1. Werkleitung Gotthelfstrasse 14–28
+- {o:Markovic} legt Offerte der Brunner Tiefbau AG (CHF 148'500.– inkl. MwSt.) vor.
+- {o:Ferreira} verlangt verbindliches Umleitungskonzept für Schulbus vor Baubeginn.
+- {o:Kälin} klärt Terminabstimmung mit dem Werkhof bis 26. Mai ab.
+- Beschl.: Vergabe an Brunner Tiefbau AG einstimmig beantragt z. H. Gemeinderat.
+
+2. Baugesuchsanzeigen / Varia
+- Keine weiteren Anträge. Nächste Sitzung: 16. Juni, 18.30 Uhr.
+
+Protokoll: {o:SZ} | Visum: {o:RK}
+### o1-4 official seen
+GEMEINDE KALTENRÜTI
+Amtliche Publikation
+Erneuerungswahl Rechnungsprüfungskommission (RPK)
+vom 27. September 2026
+
+Stimmberechtigte: 2'140
+Eingegangene Wahlzettel: 912
+Stimmbeteiligung: 42,6 %
+Absolutes Mehr: 418
+
+Gewählt sind (5 Sitze):
+1. {o:Beatrice Zgraggen-Bühler} (bisher)
+   714 Stimmen
+2. {o:Arben Krasniqi} (bisher)
+   662 Stimmen
+3. {o:João Paulo Oliveira} (neu)
+   589 Stimmen
+4. {o:Kanthasamy Ratnam} (bisher)
+   541 Stimmen
+5. {o:Ursula Nyffenegger} (neu)
+   497 Stimmen
+
+Rechtsmittelbelehrung: Gegen dieses Ergebnis kann
+innert 3 Tagen beim Regierungsrat Beschwerde
+erhoben werden.
+
+Für das Wahlbüro Kaltenrüti:
+{o:P. Studer}, Wahlbüropräsident
+
+Gemeinde Kaltenrüti | Seite 2 von 2
+### o1-7 official seen
+Feuerwehr Haselwang – Kaderverzeichnis 2026
+Grad	Funktion	Name	Abteilung
+Hptm	Kommandant	{o:Bänziger, Christoph}	Stab
+Oblt	Vizekommandant	{o:Nikolic, Goran}	Stab
+Oblt	Zugführer 1	{o:De Luca, Sandro}	Einsatz
+Lt	Zugführer 2	{o:Pereira, Rui}	Einsatz
+Four	Fourierin	{o:Amstutz, Rahel}	Administration
+Wm	Materialwart	{o:Subramaniam, Ramesh}	Logistik
+Kpl	Atemschutz-Ausbildner	{o:Vuilleumier, Marc}	Ausbildung
+
+Hinweis: Wartungsmeldungen für das TLF Magirus bitte direkt an den Logistikverantwortlichen (feuerwehr@haselwang.example).
+### o2-2 official seen
+Die Gemeinde Erlenried (rund 3400 Einwohnerinnen und Einwohner) sucht per 1. April 2027 oder nach Vereinbarung eine/n
+
+Mitarbeiter/in Werkhof 100 %
+
+Ihre Aufgaben
+– Unterhalt von Gemeindestrassen, Plätzen und Grünanlagen
+– Winterdienst inkl. Pikettdienst
+– Betreuung der Sammelstelle, Mithilfe bei Anlässen
+
+Ihr Profil
+– abgeschlossene Berufslehre, vorzugsweise im Bau- oder Gartenbereich
+– Führerausweis Kat. B, Kat. C von Vorteil
+– Wohnsitz innert 15 Minuten Fahrzeit (Pikett)
+
+Wir bieten ein kleines, eingespieltes Team, moderne Fahrzeuge und fortschrittliche Anstellungsbedingungen.
+
+Auskünfte erteilt Ihnen gerne unser Werkhofleiter {o:Dragan Petrović}, Tel. 041 555 22 61. Ihre vollständige Bewerbung senden Sie bis 31. Januar 2027 an: Gemeindeverwaltung Erlenried, Personaldienst, z. Hd. {o:Sandra Kägi-Moser}, Schulhausweg 2, 6274 Erlenried, oder an personal@erlenried.example.
+### o2-3 official seen
+Gemeindepräsidentin {o:Tharshini Sivakumar} hält am Samstag, 16. Januar, von 9 bis 11 Uhr im Sitzungszimmer der Gemeindeverwaltung eine offene Sprechstunde ab, eine Voranmeldung ist nicht nötig.
+### o2-4 official seen
+schriftlich Rekurs erhoben werden. Die Rekursschrift
+muss einen Antrag und dessen Begründung enthalten.
+Der angefochtene Entscheid ist beizulegen. Die Kosten
+des Rekursverfahrens trägt die unterliegende Partei.
+
+Bärschwand, 2. November 2026
+
+GEMEINDERAT BÄRSCHWAND
+
+Der Präsident                    Die Gemeindeschreiberin
+
+{o:Luca Bernasconi}                  {o:Corinne Jaquier}
+
+
+Mitteilung an:
+– Gesuchsteller (eingeschrieben)
+– Bausekretariat, {o:F. Gonçalves}
+– Feuerpolizei Bärschwand
+– Amt für Raumentwicklung, Abt. Baubewilligungen
+
+                                                    Seite 3 von 3
+### o2-5 official seen
+Teilrevision des Gesetzes über die Pflegefinanzierung – Stellungnahme der Gemeinde Rietlingen
+
+Sehr geehrte Damen und Herren
+
+Wir danken Ihnen für die Gelegenheit zur Stellungnahme und äussern uns wie folgt:
+
+1. Grundsätzlich begrüssen wir das Ziel, die Restkosten der ambulanten Pflege kantonsweit einheitlicher zu regeln.
+2. Die vorgesehene Verschiebung der Kosten für Wegzeiten auf die Gemeinden lehnen wir ab. Gerade ländliche Gemeinden mit weitläufigem Siedlungsgebiet würden dadurch übermässig belastet.
+3. Die Übergangsfrist von zwölf Monaten ist zu kurz. Die Leistungsvereinbarungen mit der Spitex laufen in unserer Gemeinde bis Ende 2028.
+4. Wir regen an, die Gemeinden bei der Festlegung der Normkosten frühzeitig einzubeziehen.
+
+Freundliche Grüsse
+
+Gemeinderat Rietlingen
+
+{o:Hanspeter Wyss}			{o:Edona Berisha}
+Gemeindepräsident			Gemeindeschreiberin-Stv.
+
+Sachbearbeitung: {o:Mirjam Stalder-Nguyen}, Abteilung Gesellschaft
+### n1-11 none untouched
+Auszug aus dem Beschluss des Gemeinderats vom 2. Oktober
+Die Arbeiten für die Sanierung der Mehrzweckhalle Kirchmatt werden wie folgt vergeben:
+1. Baumeisterarbeiten: Schmid & Söhne Bau AG, Fr. 214'300.–
+2. Elektroinstallationen: Weber Elektro GmbH, Fr. 87'950.–
+3. Umgebung und Bepflanzung: Gartenbau Huber, Fr. 31'200.–
+4. Flachdach: Gebrüder Zimmermann Bedachungen AG, Fr. 102'480.–
+Die Vergabe erfolgt unter Vorbehalt des unbenützten Ablaufs der Beschwerdefrist von 10 Tagen. Alle Beträge verstehen sich inklusive Mehrwertsteuer. Die übrigen Offerten werden den nicht berücksichtigten Anbietern schriftlich mitgeteilt.
+### n1-5 none untouched
+Mitteilungen der Gemeindever-
+waltung Unterhofen
+
+Die Schalter der Einwohnerkon-
+trolle bleiben am Freitag, 29. Mai,
+wegen eines Betriebsausflugs ge-
+schlossen. Dringende Anliegen kön-
+nen am Donnerstag bis 18.00 Uhr
+erledigt werden. Das Fundbüro ist
+von der Schliessung nicht betrof-
+fen und wie gewohnt im Gemeinde-
+haus Sonne, Eingang Kirchgasse,
+geöffnet.
+### n1-9 none untouched
+Gemeindebibliothek Hirschberg
+Montag	geschlossen
+Dienstag	14.00–18.00
+Mittwoch	09.00–11.30 / 14.00–18.00
+Donnerstag	14.00–19.30
+Freitag	geschlossen
+Samstag	09.00–12.00
+Ausleihe von Spielen und Tonies. Kinderlesestunde jeden ersten Mittwoch im Monat.
+### n2-1 none untouched
+Wegen Belagsarbeiten mit dem Fertiger von Vögele bleibt die Martinsbrücke zwischen dem Katharinenhof und dem Meierweg am Donnerstag, 14. Mai 2026, von 07.30 bis 17.00 Uhr für den gesamten Verkehr gesperrt.
+### n2-7 none untouched
+Musterformular – Gesuch um Benützung gemeindeeigener Räume (Gemeinde Kaltenmoos)
+
+Gewünschte Lokalität: [x] Mehrzweckhalle Martinsfeld   [ ] Gemeindesaal Kronenhof   [ ] Waldschür Dietrichsholz
+Veranstalter (Verein / Behörde / Institution): Musikgesellschaft Alpenrose Kaltenmoos
+Rechnungsadresse: Postfach 18, 5912 Kaltenmoos
+Anlass: Frühlingskonzert und Hauptprobe
+Datum / Zeit: 24.04.2026, 17.00 Uhr bis 25.04.2026, 23.30 Uhr
+Benötigte Infrastruktur:
+[x] Bühne inkl. Beleuchtung   [x] Mischpult Yamaha   [x] Beamer Epson
+[ ] Flügel Steinway   [x] Kaffeemaschine Jura   [x] Geschirrspüler Miele   [x] Kühlschrank Liebherr
+Parkplatzbedarf: [x] Parkplatz Schulhaus Süd (ca. 60 Fahrzeuge)
+Bemerkungen: Abgabe Schlüssel erfolgt durch den Werkhof am Freitagmorgen.
+### n2-8 none untouched
+Sitzung Baukommission Mühlenmoos – 22.04.2026, 18.15 Uhr, Sitzungszimmer Gemeindehaus
+
+1. Erschliessung Quartier Jakobsberg
+- Kanalisationsarbeiten durch Keller Tiefbau AG abgeschlossen
+- Gussdeckel von Von Roll versetzt, Dichtheitsprüfung i. O.
+- Schlussabnahme durch Ingenieurbüro Roth AG auf KW 21 terminiert
+
+2. Sanierung Kirchendach St. Georg
+- Gerüststellung ab 11. Mai, Spenglerarbeiten durch Spenglerei Graf GmbH
+- Farbkonzept mit kantonaler Denkmalpflege bereinigt
+
+3. Pumpwerk Brunnerbach
+- Ersatz alte Kreiselpumpe: Grundfos statt Wilo gewählt
+- Steuerung Siemens Simatic mit Frequenzumrichter Danfoss bestellt
+- Lieferfrist aktuell +3 Wochen; provisorischer Betrieb gesichert
+
+4. Fussweg Annaviertel – Fischerhütte
+- Umrüstung auf LED-Leuchten Zumtobel; Offerte Elektro Suter AG liegt vor (CHF 18'400)
+- Antrag an Gemeinderat geht raus
+
+5. Pendenzen / Varia
+- Baugesuch Käserei Bächler Genossenschaft (Parz. 614, Erweiterung Kühlraum) prüfen
+- Zuständigkeit sämtlicher Folgeabklärungen: Bauamt Mühlenmoos
+### n3-4 none untouched
+Gemeinderat Hinterbüel – Protokoll Nr. 23/2026
+Sitzung vom 1. Dezember 2026, 18.30–21.10 Uhr, Sitzungszimmer Gemeindehaus
+Anwesend: 5 Mitglieder, Gemeindeschreiberin (Protokoll)
+Entschuldigt: –
+
+1. Protokoll Nr. 22 → genehmigt, ohne Änderungen
+2. Strassenbenennung Quartier Sonnhalde
+ – Vorschläge Ortsplanungskommission: Margritenweg, Erikaweg, Veilchenweg
+ – «Erikaweg» verworfen (Verwechslungsgefahr mit Erlenweg)
+ – Beschluss: Margritenweg + Veilchenweg; Publikation Amtsblatt KW 51
+3. Gesuch um Erwerb Grundstück GB Nr. 1187 durch Person im Ausland
+ – Prüfung nach BewG («Lex Koller») → Zuständigkeit Kanton, GR nimmt Kenntnis
+4. Bericht GPK zur Jahresrechnung 2025 – Rückfragen RPK zu Konto 3130.01
+ – Abklärung durch Finanzverwaltung bis nächste Sitzung
+5. Zweitwohnungen Weiler Oberegg: Abklärung, ob Ausnahmen nach ZWG («Lex Weber») gelten → Bauverwaltung
+6. Verschiedenes
+ – Chlausmarkt 5.12.: Strom über Werkhof gesichert
+ – Neujahrsapéro 7.1.2027 abgesagt (Saal Rössli in Renovation)
+
+Nächste Sitzung: 15.12.2026
+### n3-6 none untouched
+Baupublikation Nr. 2026-
+087
+Bauherrschaft: Wohnbaugenossenschaft Sonn-
+matt, Postfach 22, 8467 Ober-Ehrlingen
+Projektverfasser: Graf + Wüest Architekten
+AG, Bahnhofstrasse 3, 8400 Winterthur
+Bauvorhaben: Neubau Mehrfamilien-
+haus mit 8 Wohnungen und Tiefgarage,
+Abbruch Ökonomiegebäude Vers.-Nr. 214
+Lage: Hansenacker, Parzelle Kat.-Nr.
+2291, Zone W2
+Auflage: 4. bis 24. Januar 2027, Bau-
+verwaltung, Schulstrasse 1, 2. OG
+Einsprachen sind schriftlich und begrün-
+det innert der Auflagefrist an den Ge-
+meinderat Ober-Ehrlingen zu richten.
+### n1-1 none seen
+Baugesuch: Müller Holzbau AG, Neubau Einfamilienhaus mit Doppelgarage, Parzelle Nr. 1187, Rosenweg 12, 8473 Oberwil. Die Pläne liegen vom 3. bis 22. Mai 2025 bei der Bauverwaltung öffentlich auf. Einsprachen sind schriftlich und im Doppel an den Gemeinderat zu richten.
+### n1-2 none seen
+Abfuhrdaten Mai | Gebiet | Abfallart | Hinweis
+06.05. | Dorf, Mühlegasse, Annagasse | Kehricht | Sack bis 07.00 Uhr bereitstellen
+13.05. | Dorf, Marienstrasse, Josefstrasse | Karton | gebündelt, nicht in Tüten
+20.05. | Aussenwachten Hinterberg | Grüngut | Container der Keller Entsorgung GmbH
+27.05. | alle Gebiete | Papier | Schnur, kein Klebeband
+### n1-3 none seen
+Der Wochenmarkt auf dem Pestalozziplatz findet bei jeder Witterung statt.
+### n1-4 none seen
+Protokoll Gemeinderat, Sitzung vom 14.3.
+Traktanden:
+- Protokoll der letzten Sitzung: genehmigt
+- Kredit Sanierung Schulhausstrasse: 1. Lesung, Rückweisung an Bauamt
+- Wasserleitung Lindenhof: Offerten Hefti Leitungsbau und Brunner & Co. liegen vor, Entscheid vertagt
+- Strassenbeleuchtung Gotthelfweg: LED, Kosten ca. Fr. 48'000.–
+- Verschiedenes: Räbeliechtliumzug, Standaktion Samariterverein
+Nächste Sitzung: 11.4., 19.30 Uhr, Sitzungszimmer 2
+### n2-2 none seen
+Bestandesliste Kommunalfahrzeuge und Grossgeräte der Gemeinde Tannmoos (Stand Januar 2026):
+
+Inventar-Nr. | Fahrzeug / Gerät | Hersteller / Modell | Standort | Nächste MFK / Prüfung
+WH-01 | Transporter 4x4 | Aebi Terratrac TT281 | Werkhof Erlenweg | 09/2026
+WH-02 | Wischmaschine | Bucher CityCat V20 | Depot Petersmatte | 11/2026
+WH-03 | Traktor | John Deere 6130R | Werkhof Erlenweg | 03/2027
+WH-04 | Schneepflug | Schmidt Tarron MS 32 | Magazin Schmidgasse | 10/2026
+WH-05 | Heisswasserreiniger | Kärcher HDS 10/21-4 M | Werkhof Erlenweg | 06/2026
+WH-06 | Motorsäge | Stihl MS 462 C-M | Forsthaus Konradswald | 08/2026
+WH-07 | Grossflächenmäher | Husqvarna P 525DX | Sportplatz Viktoria | 04/2027
+WH-08 | Vibrationsplatte | Wacker Neuson DPU 6555 | Depot Petersmatte | 01/2027
+### n2-4 none seen
+achtung am mittwoch abend ab19.00uhr findet eine hauptuebung der feuerwehr buchenried rund um das paulushaus und die st.anna-kapelle statt.es kommen die neue drehleiter von magirus,das tankloeschfahrzeug von rosenbauer,die tragkraftspritze von brändle sowie atemschutzgeraete von draeger zum einsatz.an der weberstrasse und im kellertobel kann es kurzfristig zu druckschwankungen im wassernetz kommen.bitte signalisation beachten danke fuers verstaendnis
+### n2-6 none seen
+GEMEINDE GSTEIGHOFEN – ENTSORGUNGSKALENDER 2026
+Seite 2 / 4
+
+Verschiebedaten Kehricht-
+abfuhr und Grüngut
+An folgenden Feiertagen findet keine Abfuhr statt:
+Auffahrt (Donnerstag, 14. Mai) -> Nachholtermin
+Freitag, 15. Mai
+Pfingstmontag (25. Mai) -> Nachholtermin Dienstag,
+26. Mai
+Fronleichnam (4. Juni) -> keine Verschiebung im
+Quartier Ritterhaus
+Mariä Himmelfahrt (15. August) -> Samstag, regulär
+Stephanstag (26. Dezember) und Berchtoldstag
+(2. Januar) -> jeweils am darauf folgenden Werktag
+
+Sammelstellen Glas, Alu, Weissblech und Altöl:
+- Sammelstelle Ritterhaus (Othmarplatz)
+- Werkhof Moserhof (Zufahrt Bäckerweg)
+- Parkplatz Alterszentrum St. Verena (Fridolinstrasse)
+- Containerplatz Krämerbrücke (nur Glas und PET)
+
+Bitte beachten: Einwurfzeiten Mo–Sa 07.00–20.00 Uhr.
+An Sonn- und Feiertagen bleiben alle Standorte aus
+Rücksicht auf die Nachbarschaft geschlossen.
+### n3-1 none seen
+Christbaumabfuhr und Sturmschäden
+
+Die Christbäume werden am Mittwoch nach dem Dreikönigstag, 13. Januar 2027, im ganzen Gemeindegebiet eingesammelt. Stellen Sie die Bäume bis 7.00 Uhr gut sichtbar an den Strassenrand. Bitte entfernen Sie vorher sämtlichen Schmuck, Lametta und Kerzenhalter. Plastiktannen nimmt der Werkhof nicht mit.
+
+Viele kennen den Wald am Chapfhang noch aus der Zeit vor Sturm «Lothar» im Jahr 1999. Auch das Sturmtief «Burglind» hat dort später grosse Lücken hinterlassen. Seit dem letzten Novembersturm ist der Waldweg zwischen Gattermatt und Rütiwald wegen umgestürzter Fichten gesperrt. Der Forstbetrieb Tannegg-Rüti räumt den Weg bis voraussichtlich Ende Februar. Halten Sie sich bitte an die Absperrungen, auch wenn sie am Wochenende niemand bewacht.
+
+Werkhof Tannegg-Rüti, Industriestrasse 14
+Tel. 052 555 12 70 (Mo–Fr 7.00–11.45 Uhr)
+werkhof@tannegg-rueti.example
+### n3-2 none seen
+Hochstamm-Obstbäume zum halben Preis
+
+Auch dieses Jahr unterstützt die Gemeinde Lützelried die Pflanzung von Hochstamm-Obstbäumen auf Privatgrund. Erhältlich sind alte und robuste Sorten, die sich in unserer Region bewährt haben:
+
+Äpfel: Boskoop, Gravensteiner, Berner Rose, Glockenapfel, Sauergrauech, Jakob Fischer
+Birnen: Williams, Gelbmöstler, Schweizer Wasserbirne, Gute Luise
+Kirschen: Dolleseppler, Basler Langstieler
+Zwetschgen: Fellenberg, Hauszwetschge
+
+Zum Schluss ein Hinweis für Pflanzkartoffeln: Die Sorten «Charlotte», «Agria» und «Laura» können wieder im Hofladen Brunnenhof vorbestellt werden. Bezahlt wird bei der Abholung.
+
+Bestellschluss für die Bäume ist der 15. Februar 2027. Ausgeliefert wird am Samstag, 20. März, beim Feuerwehrmagazin. Die Bäume stammen aus der Baumschule Gebr. Hofstetter AG in Wilerau. Pro Haushalt werden höchstens fünf Bäume subventioniert.
+
+Bestellformular: www.luetzelried.example/hochstamm oder am Schalter der Gemeindekanzlei.
+### n3-3 none seen
+ANMELDUNG HUND / HUNDEKONTROLLE 2027
+Gemeinde Altwisen – Einwohnerdienste
+
+Halterin / Halter
+Name: ______________________ Vorname: ______________________
+Geburtsdatum: __.__.____
+Strasse / Nr.: ______________________________
+PLZ / Ort: ________ ____________________
+Telefon: ______________________ E-Mail: ______________________
+
+Hund
+Name des Hundes: ______________________
+Rasse / Mischling: ______________________ (z. B. Berner Sennenhund, Bernhardiner, Jack Russell Terrier)
+Geschlecht: ☐ Rüde ☐ Hündin  Kastriert: ☐ ja ☐ nein
+Mikrochip-Nr. (15-stellig): ___ ___ ___ ___ ___
+AMICUS-Registrierung vorhanden: ☐ ja ☐ nein
+
+Hundesteuer pro Jahr: CHF 120.–, für jeden weiteren Hund CHF 150.–
+
+Ort, Datum: ____________________ Unterschrift: ____________________

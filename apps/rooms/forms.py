@@ -186,10 +186,15 @@ class RequestForm(forms.Form):
     def problems(self):
         """[(field id, label, text)] for the summary on top."""
         return [
-            (f"f-{name}", self.fields[name].label if name in self.fields else "", text)
+            (self.first_input(name), self.fields[name].label if name in self.fields else "", text)
             for name, texts in self.errors.items()
             for text in texts
         ]
+
+    def first_input(self, name):
+        """Where a link to a question leads: a group of choices cannot take the focus, its first choice can."""
+        widget = self.fields[name].widget if name in self.fields else None
+        return f"id_{name}_0" if isinstance(widget, forms.RadioSelect) else f"f-{name}"
 
     def request(self, calendar):
         """An unsaved request with the answers."""

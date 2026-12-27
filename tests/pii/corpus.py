@@ -3,6 +3,9 @@
 Files: private.txt (private persons), official.txt (only people in office), none.txt (no personal data, many traps).
 `### genre` starts a text, `{n:...}` marks a passage. Two of five texts were used while writing the rules ("dev"),
 the other three only for the final measurement ("test").
+
+independent.txt has texts by language models that knew nothing about the rules, so its numbers are closer to real use.
+Its heading is `### id label split`. "seen" texts were used to improve the rules, "untouched" ones only to measure.
 """
 
 import re
@@ -33,21 +36,38 @@ class Document:
     marks: tuple  # (category, start, end)
 
 
+def _read(marked, keep=True):
+    """The text without marks, and the marks as positions."""
+    text, marks, end = "", [], 0
+    for match in re.finditer(r"\{([nobapeivk]):([^}]*)\}", marked):
+        text += marked[end : match.start()]
+        if keep:
+            marks.append((MARKS[match.group(1)], len(text), len(text) + len(match.group(2))))
+        text += match.group(2)
+        end = match.end()
+    return (text + marked[end:]).rstrip("\n"), tuple(marks)
+
+
+def _parts(name):
+    content = (Path(__file__).parent / f"{name}.txt").read_text(encoding="utf-8")
+    for block in re.split(r"^### ", content, flags=re.M)[1:]:
+        heading, _, marked = block.partition("\n")
+        yield heading, marked
+
+
 def load():
     for label in ("private", "official", "none"):
-        content = (Path(__file__).parent / f"{label}.txt").read_text(encoding="utf-8")
-        for number, block in enumerate(re.split(r"^### ", content, flags=re.M)[1:]):
-            genre, _, marked = block.partition("\n")
-            text, marks, end = "", [], 0
-            for match in re.finditer(r"\{([nobapeivk]):([^}]*)\}", marked):
-                text += marked[end : match.start()]
-                if label != "none":  # numbers in negative texts are marked for their checksum only
-                    marks.append((MARKS[match.group(1)], len(text), len(text) + len(match.group(2))))
-                text += match.group(2)
-                end = match.end()
-            text = (text + marked[end:]).rstrip("\n")
+        for number, (genre, marked) in enumerate(_parts(label)):
+            # Numbers in negative texts are marked for their checksum only.
+            text, marks = _read(marked, keep=label != "none")
             split = "dev" if number % 5 < 2 else "test"
-            yield Document(f"{label}-{number + 1}", label, genre, split, text, tuple(marks))
+            yield Document(f"{label}-{number + 1}", label, genre, split, text, marks)
+
+
+def load_independent():
+    for heading, marked in _parts("independent"):
+        name, label, split = heading.split()
+        yield Document(name, label, "", split, *_read(marked))
 
 
 def measure(check, documents):
