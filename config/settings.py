@@ -34,6 +34,8 @@ ADMIN_RATE_LIMIT_ACCOUNT_ATTEMPTS = int(os.environ.get("ADMIN_RATE_LIMIT_ACCOUNT
 ADMIN_RATE_LIMIT_OTP_ACCOUNT_ATTEMPTS = int(os.environ.get("ADMIN_RATE_LIMIT_OTP_ACCOUNT_ATTEMPTS", "10"))
 ADMIN_RATE_LIMIT_WINDOW = int(os.environ.get("ADMIN_RATE_LIMIT_WINDOW", "900"))
 OTP_TOTP_THROTTLE_FACTOR = 0
+# Everybody logs in again after a working day, see apps.accounts.middleware.
+SESSION_COOKIE_AGE = 12 * 60 * 60
 # Nobody sees the second factor of somebody else, not even a superuser. Resetting it is possible and leaves a trace.
 OTP_ADMIN_HIDE_SENSITIVE_DATA = True
 DEMO_FOLDER = os.environ.get("DEMO_FOLDER", "")

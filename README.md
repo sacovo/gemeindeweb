@@ -154,7 +154,7 @@ Prüfen Sie danach in der Verwaltung, ob sich ein Formulareintrag öffnen lässt
 **Aktualisieren.** Zuerst sichern, dann:
 
 ```sh
-git fetch --tags && git checkout v0.4.0       # die gewünschte Version
+git fetch --tags && git checkout v0.4.1       # die gewünschte Version
 gw build
 gw run --rm web python manage.py migrate
 gw run --rm web python manage.py sync_roles

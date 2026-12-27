@@ -4,7 +4,7 @@
 domain: www.gemeinde.example
 redirect_domains: [gemeinde.example]    # These lead to the domain above. Their DNS must point here too
 acme_email: informatik@gemeinde.example # Let's Encrypt writes here when something is wrong with a certificate
-app_version: v0.4.0                     # Tag of a release. Change it to update or to go back
+app_version: v0.4.1                     # Tag of a release. Change it to update or to go back
 app_repository: https://github.com/sacovo/gemeindeweb.git
 permits_max_gb: 20                      # Space for all building dossiers together
 

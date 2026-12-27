@@ -1,7 +1,7 @@
 """Reports about damage to public infrastructure.
 
-What is public at once: category, place on the map, street and state. Text and photos only after a clerk released them.
-Who reported it is never public. Public pages read reports only through `Report.objects.public()`.
+What is public at once: category, rough place on the map, street and state. Text and photos only after a clerk
+released them. Who reported it is never public. Public pages read reports only through `Report.objects.public()`.
 """
 
 from datetime import timedelta
@@ -18,6 +18,9 @@ from apps.core.models import SiteConfig
 from apps.forms.models import Submission
 from apps.permits.secret import Secret, SecretModel
 from apps.rooms.models import hashed, new_token
+
+# Metres. The public point is the middle of a square of this size, so that it does not name a single house.
+PUBLIC_GRID = 20
 
 
 def days(name, default, most, help_text):
@@ -49,8 +52,8 @@ class ReportSettings(models.Model):
     show_at_once = models.BooleanField(
         "Neue Meldungen sofort zeigen",
         default=True,
-        help_text="Öffentlich sind dann Kategorie, Ort und Stand. Text und Fotos geben Sie immer zuerst frei. "
-        "Ohne Häkchen erscheint eine Meldung erst, wenn Sie sie öffentlich zeigen.",
+        help_text="Öffentlich sind dann Kategorie, ungefährer Ort und Stand. Text und Fotos geben Sie immer zuerst "
+        "frei. Ohne Häkchen erscheint eine Meldung erst, wenn Sie sie öffentlich zeigen.",
     )
     takes_photos = models.BooleanField("Fotos möglich", default=True)
     public_days = days("Erledigte Meldungen zeigen (Tage)", 30, 365, "Danach sind sie nicht mehr öffentlich.")
@@ -172,7 +175,7 @@ class Report(SecretModel):
 
     category = models.ForeignKey(Category, models.PROTECT, related_name="reports", verbose_name="Kategorie")
     status = models.CharField("Stand", max_length=10, choices=Status, default=Status.NEW)
-    # LV95, whole metres. Empty if somebody only described the place.
+    # LV95, whole metres. Empty if somebody only described the place. Public pages use `public_point`.
     east = models.IntegerField(null=True, blank=True)
     north = models.IntegerField(null=True, blank=True)
     street = models.CharField("Strasse", max_length=120, blank=True, help_text="Aus dem Adressregister, ohne Nummer.")
@@ -221,6 +224,11 @@ class Report(SecretModel):
     @property
     def is_on_map(self):
         return self.east is not None and self.north is not None
+
+    @property
+    def public_point(self):
+        """Always the same for the same place. Chance would give the exact place away to whoever asks often enough."""
+        return tuple(value // PUBLIC_GRID * PUBLIC_GRID + PUBLIC_GRID // 2 for value in (self.east, self.north))
 
     @property
     def title(self):

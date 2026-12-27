@@ -24,7 +24,7 @@ from apps.geo import client as geo_client
 from apps.geo import maps
 from apps.geo.models import Address, GeoState, MapSheet
 from apps.pii.models import Confirmation
-from apps.reports import photos, tasks, views
+from apps.reports import photos, services, tasks, views
 from apps.reports.models import Category, Report, ReportPhoto, ReportSettings
 from apps.rooms.models import Mail
 from apps.search.engine import rebuild, search
@@ -210,6 +210,26 @@ def test_nearby_reports_come_before_the_form(client):
     found = [r.pk for r, _ in response.context["found"]]
     assert near.pk in found and done.pk in found and far.pk not in found and hidden.pk not in found
     assert "beschreibung" in client.post(NEW, data | {"schritt": "neu"}).content.decode()
+
+
+def test_public_pages_know_only_the_rough_place(client):
+    """Two places in the same square of 20 m look the same to everybody but the clerk and who reported it."""
+    one, two = make(east=2602001, north=1201501), make(east=2602019, north=1201518)
+    assert one.public_point == two.public_point == (2602010, 1201510)
+    pins = {r.pk: place for r, *place in client.get(reverse("reports")).context["pins"]}
+    assert pins[one.pk] == pins[two.pk]
+    public = [client.get(r.public_path()).context for r in (one, two)]
+    assert public[0]["pin"] == public[1]["pin"] and public[0]["view"].key == public[1]["view"].key
+    private = [client.get(r.private_path()).context["pin"] for r in (one, two)]
+    assert private[0] != private[1]
+
+
+def test_nearby_does_not_give_the_exact_place_away():
+    make(east=2602001, north=1201501)
+    make(east=2602019, north=1201518)
+    for east in range(2601880, 2602150, 7):
+        found = services.nearby(east, 1201510)
+        assert len(found) in (0, 2) and len({metres for _, metres in found}) < 2
 
 
 def test_seen_too_counts_once_and_keeps_nothing(client):

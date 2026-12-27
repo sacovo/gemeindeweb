@@ -1,3 +1,5 @@
+import time
+
 from celery.schedules import crontab
 from django.apps import AppConfig
 from django.conf import settings
@@ -71,6 +73,7 @@ class AccountsConfig(AppConfig):
         from django.db.models.signals import post_save, pre_save
 
         from .forms import RateLimitedAdminAuthenticationForm
+        from .middleware import LOGIN_AT_SESSION_KEY
         from .models import AccountSecurity, SecurityEvent
         from .services import invalidate_user_sessions
 
@@ -81,6 +84,7 @@ class AccountsConfig(AppConfig):
                 return
             security = AccountSecurity.for_user(user)
             request.session["accounts_epoch"] = security.session_epoch
+            request.session[LOGIN_AT_SESSION_KEY] = time.time()
 
         user_logged_in.connect(_sync_session_epoch, dispatch_uid="accounts_sync_session_epoch")
 

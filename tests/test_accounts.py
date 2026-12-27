@@ -19,7 +19,7 @@ from django_otp.plugins.otp_totp.models import TOTPDevice
 
 from apps.accounts.apps import check_require_2fa
 from apps.accounts.decorators import staff_verified_required
-from apps.accounts.middleware import RECOVERY_CREATED_AT_KEY, RECOVERY_SESSION_KEY
+from apps.accounts.middleware import LOGIN_AT_SESSION_KEY, RECOVERY_CREATED_AT_KEY, RECOVERY_SESSION_KEY
 from apps.accounts.models import AccountSecurity, RecoveryCode, SecurityEvent
 from apps.accounts.ratelimit import clear_failures, client_ip, is_rate_limited, record_failure
 from apps.accounts.roles import sync_roles
@@ -883,6 +883,25 @@ def test_published_notice_official_fields_are_readonly_until_withdrawn(commune):
     assert edit_resp.status_code == 302
     notice.refresh_from_db()
     assert notice.title == "Nach Rückzug geändert"
+
+
+def test_everybody_logs_in_again_after_twelve_hours(settings):
+    """Counted from the login, so working does not prolong it. Sessions from before this rule end at once."""
+    assert settings.SESSION_COOKIE_AGE == 12 * 60 * 60
+    user = User.objects.create_user("lang", password="ein-sicheres-passwort", is_staff=True, is_superuser=True)
+    client, _ = _make_verified_client(user)
+    for hours, status in ((11.9, 200), (12.1, 302), (None, 302)):
+        if status == 302:
+            client.force_login(user)
+        session = client.session
+        session[LOGIN_AT_SESSION_KEY] = time.time() - (hours or 0) * 3600
+        if hours is None:
+            del session[LOGIN_AT_SESSION_KEY]
+        session.save()
+        response = client.get("/admin/")
+        assert response.status_code == status
+        assert (LOGIN_AT_SESSION_KEY in client.session) == (status == 200)
+    assert response.url.startswith("/admin/login/")
 
 
 def test_recovery_codes_expire_from_session_after_ten_minutes():

@@ -8,6 +8,7 @@ from django.http import HttpResponse, HttpResponseRedirect
 from .models import AccountSecurity
 from .services import get_confirmed_totp_device
 
+LOGIN_AT_SESSION_KEY = "accounts_login_at"
 RECOVERY_SESSION_KEY = "accounts_recovery_codes_once"
 RECOVERY_CREATED_AT_KEY = "accounts_recovery_codes_at"
 RECOVERY_SESSION_MAX_AGE = 600
@@ -55,7 +56,10 @@ def require_verified_staff_response(request, *, require_login=False):
 
     security = AccountSecurity.objects.filter(user_id=request.user.pk).first()
     session_epoch = request.session.get("accounts_epoch")
-    if security is not None and session_epoch is not None and session_epoch != security.session_epoch:
+    is_ended = security is not None and session_epoch is not None and session_epoch != security.session_epoch
+    # Django counts from the last change to a session, so working would prolong it. Without a time it is an old one.
+    is_expired = time.time() - request.session.get(LOGIN_AT_SESSION_KEY, 0) > settings.SESSION_COOKIE_AGE
+    if is_ended or is_expired:
         logout(request)
         target = f"{login_url}?{next_query}" if require_login else login_url
         return _redirect_or_htmx(request, target)

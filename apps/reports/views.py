@@ -66,16 +66,18 @@ def index(request):
 
 def _pins(view, reports):
     """From north to south, so that a pin in front covers the one behind it."""
-    found = [(r, view.pixel(r.east, r.north)) for r in reports if r.is_on_map]
+    found = [(r, view.pixel(*r.public_point)) for r in reports if r.is_on_map]
     return sorted(((r, *place) for r, place in found if place), key=lambda row: row[2])
 
 
-def _map_of(report):
+def _map_of(report, exact=False):
+    """Exact only behind the private link."""
     area = maps.Area.load()
     if not area or not report.is_on_map:
         return {}
-    view = area.view_at(1, report.east, report.north)
-    return {"view": view, "pin": view.pixel(report.east, report.north), "area": area}
+    point = (report.east, report.north) if exact else report.public_point
+    view = area.view_at(1, *point)
+    return {"view": view, "pin": view.pixel(*point), "area": area}
 
 
 def _public(pk):
@@ -301,7 +303,7 @@ def _demo_report(token):
 @require_GET
 def status(request, token):
     report = opened(token)
-    context = base(report=report, **_map_of(report))
+    context = base(report=report, **_map_of(report, exact=True))
     context["department"] = report.category.office
     if not services.is_demo():
         context["photos"] = report.photos.only("pk", "is_public")

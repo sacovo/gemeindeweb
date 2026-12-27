@@ -16,6 +16,6 @@
 {% else %}<p>{% if state %}Hier gibt es zurzeit keine Meldungen.{% else %}Zurzeit ist nichts gemeldet.{% endif %} Haben Sie etwas gesehen? <a href="{% url 'report_new' %}">Neue Meldung</a></p>{% endif %}</section>
 {% if conf.not_ours_list %}<section aria-labelledby="andere"><h2 id="andere">Dafür sind andere zuständig</h2><ul>{% for line in conf.not_ours_list %}<li>{{ line }}</li>{% endfor %}</ul></section>{% endif %}
 <section aria-labelledby="oeffentlich"><h2 id="oeffentlich">Was andere sehen</h2>
-<p>{% if conf.show_at_once %}Öffentlich sind sofort nur Kategorie, Ort und Stand.{% else %}Öffentlich ist eine Meldung erst, wenn wir sie angeschaut haben.{% endif %} Text{% if conf.takes_photos %} und Fotos{% endif %} zeigen wir erst, wenn wir sie geprüft haben. Wer etwas gemeldet hat, steht nie auf der Website.</p>
+<p>{% if conf.show_at_once %}Öffentlich sind sofort nur Kategorie, ungefährer Ort und Stand.{% else %}Öffentlich ist eine Meldung erst, wenn wir sie angeschaut haben.{% endif %} Text{% if conf.takes_photos %} und Fotos{% endif %} zeigen wir erst, wenn wir sie geprüft haben. Wer etwas gemeldet hat, steht nie auf der Website.</p>
 <p>Erledigtes bleibt {{ conf.public_days }} Tage sichtbar.</p></section></div>
 {% include "_contact.html" %}</div>{% endblock %}

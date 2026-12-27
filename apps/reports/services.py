@@ -13,7 +13,7 @@ from apps.core.personal_data import erase
 from apps.forms import crypto
 from apps.rooms import mails
 
-from .models import Report, ReportPhoto, ReportSettings
+from .models import PUBLIC_GRID, Report, ReportPhoto, ReportSettings
 
 NEARBY = 100  # Metres
 
@@ -94,13 +94,17 @@ def also_seen(report):
 
 
 def nearby(east, north, category=None):
-    """[(report, metres)] of what is public around a point: the same category first, then the closest."""
-    box = Q(east__range=(east - NEARBY, east + NEARBY), north__range=(north - NEARBY, north + NEARBY))
+    """[(report, metres)] of what is public around a point: the same category first, then the closest.
+
+    Measured to the public point. Otherwise a few questions from different places would give the exact one away.
+    """
+    reach = NEARBY + PUBLIC_GRID
+    box = Q(east__range=(east - reach, east + reach), north__range=(north - reach, north + reach))
     rows = []
     for report in Report.objects.public().filter(box).select_related("category"):
-        distance = math.hypot(report.east - east, report.north - north)
+        distance = math.dist(report.public_point, (east, north))
         if distance <= NEARBY:
-            rows.append((report, round(distance / 10) * 10))
+            rows.append((report, round(distance / PUBLIC_GRID) * PUBLIC_GRID))
     return sorted(rows, key=lambda row: (row[0].category != category, row[1]))[:8]
 
 
